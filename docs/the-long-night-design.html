@@ -1,0 +1,276 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <meta name="description" content="《长夜纪元》设计检查点：有限干预的文明生存策略、首个可玩切片与本地实验记录。">
+  <title>长夜纪元 · The Long Night | AI Society 设计记录</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      --ground: #10171b;
+      --panel: #182228;
+      --line: #36464e;
+      --ink: #f1f1eb;
+      --muted: #b8c5c8;
+      --ice: #a9dbd7;
+      --amber: #f3cc8d;
+      --lilac: #d4c5eb;
+      --width: 70rem;
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-padding-block-start: 1rem; }
+    body {
+      margin: 0;
+      background: var(--ground);
+      color: var(--ink);
+      font: 1rem/1.72 system-ui, "Microsoft YaHei UI", "PingFang SC", sans-serif;
+    }
+    a { color: var(--ice); text-underline-offset: .22em; }
+    a:hover { color: var(--ink); }
+    :focus-visible { outline: 2px solid var(--amber); outline-offset: 4px; }
+    h1, h2, h3, p, ol, ul, figure, dl, dd { margin: 0; }
+    h1, h2, h3 { line-height: 1.25; }
+    h2 { font-size: clamp(1.7rem, 3.8vw, 2.5rem); }
+    h3 { font-size: 1.13rem; }
+    p, li, dd { overflow-wrap: anywhere; }
+    .frame { max-inline-size: var(--width); margin-inline: auto; padding-inline: clamp(1rem, 4vw, 3rem); }
+    .skip { position: absolute; z-index: 2; inset: .5rem auto auto .5rem; padding: .5rem 1rem; background: var(--panel); }
+    .skip:not(:focus) { clip-path: inset(50%); }
+    .hero { border-block-end: 1px solid var(--line); background: #141e23; }
+    .hero-grid { display: grid; grid-template-columns: 1.2fr 1fr; gap: clamp(1.5rem, 5vw, 4rem); align-items: center; padding-block: clamp(2.4rem, 8vw, 5.4rem); }
+    .kicker, .status, .map-title { font-size: .8rem; font-weight: 700; letter-spacing: .08em; }
+    .kicker { color: var(--ice); }
+    .hero h1 { margin-block-start: .6rem; font-size: clamp(2.65rem, 7.5vw, 5.6rem); letter-spacing: .035em; }
+    .hero h1 span { display: block; margin-block-start: .42rem; color: var(--ice); font-size: .37em; font-weight: 550; letter-spacing: .08em; }
+    .lead { margin-block-start: 1.5rem; max-inline-size: 34em; font-size: clamp(1rem, 2.3vw, 1.17rem); }
+    .hero-note { margin-block-start: .75rem; color: var(--muted); font-size: .9rem; }
+    .map {
+      position: relative;
+      isolation: isolate;
+      overflow: hidden;
+      aspect-ratio: 4 / 3;
+      border: 1px solid #466064;
+      border-radius: .65rem;
+      background:
+        linear-gradient(90deg, #8fa7ad13 1px, transparent 1px) 0 0 / 1.65rem 1.65rem,
+        linear-gradient(#8fa7ad13 1px, transparent 1px) 0 0 / 1.65rem 1.65rem,
+        radial-gradient(ellipse at 78% 14%, #305058, transparent 58%),
+        linear-gradient(155deg, #23353a, #182829 68%, #233336);
+    }
+    .map::before, .map::after { position: absolute; z-index: -1; content: ""; }
+    .map::before {
+      inset: -55% -25%;
+      transform: rotate(-25deg);
+      background: repeating-radial-gradient(ellipse at 80% 38%, transparent 0 11px, #93cecb30 12px 13px, transparent 14px 19px);
+      mask-image: linear-gradient(90deg, transparent 8%, #000 48%);
+    }
+    .map::after { inset: 26% -10% 42% 26%; transform: rotate(-34deg); border-block-end: 1px dashed #eaca83a8; }
+    .map-title { position: absolute; inset: .7rem auto auto .8rem; color: var(--ink); background: #17282c; padding: .15rem .48rem; border: 1px solid #557279; border-radius: .25rem; }
+    .point { position: absolute; display: flex; align-items: center; gap: .38rem; padding: .18rem .46rem; border-radius: .25rem; background: #152126; color: var(--ice); border: 1px solid #48686e; font-size: .81rem; white-space: nowrap; }
+    .point::before { content: ""; flex: 0 0 .43rem; block-size: .43rem; background: currentColor; rotate: 45deg; }
+    .point-core { inset: 49% auto auto 34%; color: var(--amber); border-color: #9e7b4c; }
+    .point-edge { inset: 23% 8% auto auto; }
+    .point-archive { inset: auto auto 14% 12%; }
+    .section-nav { border-block-end: 1px solid var(--line); }
+    .section-nav ul { display: flex; flex-wrap: wrap; gap: .15rem 1.45rem; padding-block: .58rem; list-style: none; }
+    .section-nav a { display: inline-block; padding-block: .32rem; font-weight: 650; }
+    main > section { padding-block: clamp(1.9rem, 5vw, 3.3rem); border-block-end: 1px solid var(--line); }
+    .status { display: inline-block; color: var(--ice); margin-block-end: .48rem; }
+    .proposal { color: var(--amber); }
+    .unknown { color: var(--lilac); }
+    .intro { max-inline-size: 50em; margin-block-start: .85rem; }
+    .subheading { margin-block: 1.55rem .7rem; }
+    .theme-note { margin-block-start: .55rem; }
+    .flow, .phases { display: grid; list-style: none; padding: 0; }
+    .flow { grid-template-columns: repeat(6, minmax(0, 1fr)); gap: .8rem; margin-block: 1.25rem .5rem; }
+    .flow li, .phases li, .note { padding: .9rem; background: var(--panel); border: 1px solid var(--line); border-radius: .45rem; }
+    .flow li { position: relative; }
+    .flow li:not(:last-child)::after { content: ""; position: absolute; z-index: 1; inset: 48% -.65rem auto auto; inline-size: .5rem; block-size: .5rem; border-block-start: 2px solid var(--ice); border-inline-end: 2px solid var(--ice); rotate: 45deg; }
+    .flow strong { display: block; color: var(--ice); line-height: 1.35; }
+    .flow span { display: block; margin-block-start: .4rem; }
+    .flow span, .return, .quiet, .phases p + p, .source { color: var(--muted); }
+    .return { margin-block: .55rem 1.2rem; font-size: .9rem; }
+    .return span { margin-inline-end: .35rem; color: var(--ice); }
+    .principles { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; }
+    .principles div { border-block-start: 2px solid #52757b; padding-block-start: .68rem; }
+    .principles dt { font-weight: 750; }
+    .principles dd { color: var(--muted); margin-block-start: .3rem; }
+    .routes { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .55rem 1.25rem; padding: 0; list-style: none; }
+    .routes li { padding: .6rem 0; border-block-start: 1px solid var(--line); }
+    .routes strong { color: var(--ice); }
+    .scope { display: flex; flex-wrap: wrap; gap: .4rem 1rem; margin-block: 1rem 1.2rem; padding: 0; list-style: none; }
+    .scope li { padding: .35rem .65rem; border: 1px solid #755f43; border-radius: .32rem; color: var(--amber); background: #2b261e; font-weight: 680; }
+    .phases { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .75rem; }
+    .phases li { border-block-start: 2px solid #9b7647; }
+    .phases p { margin-block-start: .48rem; }
+    .note { margin-block-start: .85rem; }
+    .note p + p { margin-block-start: .56rem; }
+    .bullets { padding-inline-start: 1.2rem; }
+    .bullets li + li { margin-block-start: .42rem; }
+    .division, .evidence { margin-block-start: .85rem; }
+    .division > div, .evidence > div { display: grid; grid-template-columns: minmax(10rem, .31fr) minmax(0, 1fr); gap: .25rem 1rem; padding-block: .68rem; border-block-start: 1px solid var(--line); }
+    .division dt, .evidence dt { color: var(--ink); font-weight: 720; }
+    .division dd, .evidence dd { color: var(--muted); }
+    .source { display: block; margin-block-start: .24rem; font-size: .875rem; }
+    .roadmap { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .5rem 1.5rem; padding-inline-start: 1.4rem; margin-block: .65rem 1rem; }
+    .roadmap li::marker { color: var(--ice); }
+    footer { padding-block: 1.2rem 1.65rem; color: var(--muted); font-size: .9rem; }
+    @media (max-width: 56rem) {
+      .flow { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+      .flow li:nth-child(3)::after { display: none; }
+    }
+    @media (max-width: 43rem) {
+      .hero-grid { grid-template-columns: 1fr; }
+      .map { aspect-ratio: 16 / 9; }
+      .point-archive { inset-block-end: 10%; }
+      .principles, .phases, .routes { grid-template-columns: 1fr; }
+      .roadmap { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .division > div, .evidence > div { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 30rem) {
+      .flow { grid-template-columns: 1fr; }
+      .flow li { padding: .6rem .8rem; }
+      .flow li:nth-child(3)::after { display: block; }
+      .flow li:not(:last-child)::after { inset: auto auto -.65rem 1rem; rotate: 135deg; }
+      .roadmap { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body id="top">
+  <a class="skip" href="#main">跳到正文</a>
+  <header class="hero">
+    <div class="frame hero-grid">
+      <div>
+        <p class="kicker">AI Society · 设计检查点</p>
+        <h1>长夜纪元 <span lang="en">The Long Night</span></h1>
+        <p class="lead">下一方向是可反复游玩的文明生存与发展策略游戏。玩家以有限权力改变局势，社会自行行动。玩法的重心是判断何时出手，以及如何承担文明留下的后果。</p>
+        <p class="hero-note">暂定主题 · 已确认玩法方向 · 首个可玩切片待验证</p>
+      </div>
+      <figure class="map">
+        <figcaption class="map-title">拟议地图示意</figcaption>
+        <span class="point point-edge">外缘聚落</span>
+        <span class="point point-core">供热枢纽</span>
+        <span class="point point-archive">知识档案点</span>
+      </figure>
+    </div>
+  </header>
+  <nav class="section-nav" aria-label="文档目录">
+    <ul class="frame">
+      <li><a href="#play">玩家循环</a></li>
+      <li><a href="#slice">首个切片</a></li>
+      <li><a href="#system">实现路线</a></li>
+      <li><a href="#evidence">实验事实</a></li>
+      <li><a href="#unknowns">待验证</a></li>
+    </ul>
+  </nav>
+  <main class="frame" id="main">
+    <section id="play" aria-labelledby="play-title">
+      <p class="status">已确认方向</p>
+      <h2 id="play-title">观察局势，决定是否介入</h2>
+      <p class="intro">项目从观察 AI 社会转向由玩家作取舍的 god strategy 游戏。玩家设定开局规则与文明目标，在关键时刻使用有限干预；居民和组织保有自己的行动权，可能响应、变通或抵制。AI 自主性服务于这些可玩的取舍。</p>
+      <ol class="flow" aria-label="核心游玩循环">
+        <li><strong>设定开局</strong><span>选择规则与目标</span></li>
+        <li><strong>看清局势</strong><span>威胁、机会与人物故事</span></li>
+        <li><strong>决定是否出手</strong><span>有限干预，或主动观望</span></li>
+        <li><strong>社会自行响应</strong><span>居民与组织推进自己的行动</span></li>
+        <li><strong>结算阶段</strong><span>呈现目标结果、代价与成就</span></li>
+        <li><strong>承接遗产</strong><span>带着成果与损失进入下一挑战</span></li>
+      </ol>
+      <p class="return"><span aria-hidden="true">↶</span>下一阶段从新的局势开始，直至明确结局。结局后可选择继续沙盒。</p>
+      <dl class="principles">
+        <div><dt>生存看延续</dt><dd>保住人、知识、关键基础设施，以及能继续分工与协作的社会。</dd></div>
+        <div><dt>发展看能力</dt><dd>进步解锁实际可用的行动，并在地图上留下可见变化。例如传下维修知识后，外缘据点也能维护自己的热源。</dd></div>
+        <div><dt>重玩看局势</dt><dd>资源、关系和历史改变取舍。风险有可读信号，合理准备能减轻后果，不同路线各有适用条件。</dd></div>
+      </dl>
+      <h3 class="subheading">长夜纪元的世界</h3>
+      <p>环境逐渐恶化，文明先求生与准备，再面对能源、组织和技术同时承压，最后尝试建立能渡过长夜的持久能力。《冰汽时代》（Frostpunk）、RimWorld，以及刘慈欣的《三体》和《流浪地球》提供主题灵感。世界、角色与情节采用原创设定。</p>
+      <p class="quiet theme-note">RimWorld 中围绕财富值压低威胁的玩法说明了固定攻略的风险。这里让同一决策的价值随处境变化，例如集中供热在维护人员齐备时划算，失去维护队后则暴露单点风险。</p>
+      <h3 class="subheading">地图优先的阅读方式</h3>
+      <p>采用现代深色策略界面。主地图突出区域变化、当前生存风险与阶段里程碑。点选区域或关键人物，查看谁做了什么、出于哪些可见条件、造成什么影响。时间线支持追溯到具体事件，原始日志用于进一步核查。</p>
+      <h3 class="subheading">拟议路线与各自代价</h3>
+      <ul class="routes">
+        <li><strong>公民协作</strong>靠互助与协议共享储备，需要信任与协调时间。</li>
+        <li><strong>集中基础设施</strong>把热源与技术集中在枢纽，维护效率高，停摆波及面大。</li>
+        <li><strong>分散生存聚落</strong>用多个据点分担风险，需要更多运输与重复建设。</li>
+        <li><strong>环境适应与迁徙</strong>改造生存方式或迁往可居地，过渡期间承受搬迁与断供压力。</li>
+      </ul>
+    </section>
+
+    <section id="slice" aria-labelledby="slice-title">
+      <p class="status proposal">切片提案</p>
+      <h2 id="slice-title">先做一局有始有终的长夜</h2>
+      <p class="intro">用一张地图跑通设置、观察、干预、自治和结局。首轮试玩聚焦能形成不同取舍的路线，全量路线留待后续评估。</p>
+      <ul class="scope" aria-label="切片拟议规模">
+        <li>30–50 人</li><li>1 张地图</li><li>3 个阶段</li><li>20–30 分钟目标</li>
+      </ul>
+      <ol class="phases" aria-label="拟议阶段与达成条件">
+        <li><h3>备冬</h3><p>在首次严寒前储备基本口粮，并让一处庇护所获得稳定供热。</p><p>库存、可用床位与供热状态显示准备结果。</p></li>
+        <li><h3>能源危机</h3><p>寒潮期间维持最低供热，并把关键维修知识交接给可接班的人。</p><p>保住的人员、知识与设施决定转型选项。</p></li>
+        <li><h3>文明转型</h3><p>建成并运行可维护的越冬体系，让知识、补给和协作机制随之延续。</p><p>结局回顾形成的能力与带入未来的代价。</p></li>
+      </ol>
+      <div class="note">
+        <p><strong>干预示例。</strong>寒潮前只能动用一次应急储备。玩家可优先保中央热网，也可保外缘据点，或把储备留到更冷时。组织可能接受分配，也可能因不满而调走维修队。地图和时间线应显示供热中断与人员调动的先后因果。</p>
+        <p><strong>胜负提案。</strong>终局检验可维持的供热与补给、可传承的关键知识，以及能接手维护的社会组织。达成这些条件即进入胜利结算。生存链断裂且已无可行恢复方案，或危机期限结束仍未满足终局目标，则进入失败结算。数值阈值和干预次数待试玩校准，结局后的可选沙盒沿用结算世界。</p>
+      </div>
+    </section>
+
+    <section id="system" aria-labelledby="system-title">
+      <p class="status">已确认实现方向</p>
+      <h2 id="system-title">规则结算世界，模型表达偏好</h2>
+      <dl class="division">
+        <div><dt>确定性引擎</dt><dd>按固定规则处理世界物理、行动合法性、顺序与状态结算，保证过程可追溯、可复现。</dd></div>
+        <div><dt>CfC 偏好模型</dt><dd>训练模型依据居民可见的处境、资源、经历和关系调整候选行动优先级，表现人格差异与适应。</dd></div>
+        <div><dt>有界决策规划（Bounded Planner）</dt><dd>高风险任务用显式数据表达前置条件、成本和期限。规划器须验证规则与候选路径，信息不足时保留不作判断的分支。任意文本的理解由独立入口处理。</dd></div>
+        <div><dt>模板与复现</dt><dd>高自定义和扩展性以版本化数据模板为基础。记录 seed、模型标识与版本、逐轮 journal，供核查与重放。进入决策 harness 的游戏输入统一使用英文，玩家界面可本地化。</dd></div>
+      </dl>
+      <h3 class="subheading">开发顺序</h3>
+      <ol class="roadmap">
+        <li>世界与区域数据、小型纵切片</li><li>分阶段文明目标</li><li>世代与知识传承</li>
+        <li>组织、项目、制度</li><li>玩家干预与完整循环</li><li>Unity 地图与视觉表现</li>
+      </ol>
+      <p>第一步就以轻量界面或原型交互跑通一次干预与结算。第 5 步再完善干预体系与整局反馈。Ashlands 保留为行为、性能和复现基准。</p>
+      <div class="note">
+        <p class="status proposal">远期方案</p>
+        <p>发展尺度从聚落、小镇、城市延伸至文明与时代。模拟考虑世界、区域、组织、个体四层，采用局部可见性、组织级决策与批量 CfC。</p>
+        <p>之后可让玩家用自然语言描述想要的世界，由可选的大型 LLM 在开局前转换为通过验证的数据模板。运行中的居民决策沿用本地模拟，模板入口无需为每位居民逐轮发出云调用。</p>
+      </div>
+    </section>
+
+    <section id="evidence" aria-labelledby="evidence-title">
+      <p class="status">已核对事实</p>
+      <h2 id="evidence-title">Ashlands 与受控实验记录</h2>
+      <dl class="evidence">
+        <div>
+          <dt>100 轮 Ashlands · CPU</dt>
+          <dd>seed 61，20 人开局，上限 50。v1（默认）核心耗时 <strong>3.392 s</strong>，结束时 47 人存活；v2（显式启用）<strong>3.574 s</strong>，41 人存活。各一次独立轨迹，核心耗时只含引擎与模型。<span class="source"><a href="ashlands-cfc-v2.md">v2 对照报告</a> · <a href="ashlands-population-pressure.md">v1 压力记录</a></span></dd>
+        </div>
+        <div>
+          <dt>历史 40 轮 · GPU 设备</dt>
+          <dd>Gemma <strong>292.925 s / 13.77 Wh</strong>，CfC v1 <strong>2.205 s / 0.00409 Wh</strong>。时长为各自游戏测量区间，电量为 GPU 板卡采样积分，含设备后台活动。CPU 推理的 CfC 也在同一设备上采样，整机耗电未测。<span class="source"><a href="ashlands-cfc-v2.md">实测汇总</a> · <a href="../experiments/liquid_pocs/four_way/GPU_BENCHMARK.md">采样方法</a></span></dd>
+        </div>
+        <div>
+          <dt>短程人格探针</dt>
+          <dd>固定条件下，v2 通过 <strong>16/20</strong> 项，v1 通过 <strong>8/20</strong> 项。探针检查人格、经历和关系带来的分差或选择变化。<span class="source"><a href="ashlands-cfc-v2.md">受控探针对照</a></span></dd>
+        </div>
+        <div>
+          <dt>旧逻辑卡与规划 POC</dt>
+          <dd>旧场景 11 张目标动作卡，Gemma <strong>7/11</strong>，CfC v1 <strong>1/11</strong>，v2 <strong>3/11</strong>。宽版 CfC 加规则辅助四步规划的路径在旧卡 <strong>11/11</strong>（含 3 张回退），新冻结任务 <strong>72/72</strong>，新卡 CPU 端到端 <strong>p95 0.65 ms</strong>。这些分数限于题卡与评分规则，正式 Ashlands 压力局当时回退为宽版排序。<span class="source"><a href="../experiments/logic_benchmark_run/report.md">旧逻辑卡报告</a> · <a href="../experiments/cfc_reasoning/RESULTS.zh-CN.md">规划 POC 结果</a></span></dd>
+        </div>
+      </dl>
+    </section>
+
+    <section id="unknowns" aria-labelledby="unknowns-title">
+      <p class="status unknown">待验证能力</p>
+      <h2 id="unknowns-title">下一次试玩要回答的问题</h2>
+      <ul class="bullets intro">
+        <li><strong>可玩性。</strong>玩家能否从地图与人物事件读出风险，主动介入或有理由地观望，并在结算时说清楚自己的选择改变了什么？</li>
+        <li><strong>重玩价值。</strong>不同 seed 或开局条件是否会让至少两条路线各有适用情境？重玩时，优势路线的切换能否由可见资源和社会关系解释？</li>
+        <li><strong>模拟能力。</strong>有界规划能否处理切片中的真实项目约束？扩大人口、按组织分层和批量 CfC 后，能否维持可读性、响应时间与重放一致性？</li>
+      </ul>
+    </section>
+  </main>
+  <footer class="frame"><a href="#top">返回顶部</a></footer>
+</body>
+</html>
