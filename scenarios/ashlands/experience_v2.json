@@ -1,0 +1,22 @@
+{
+  "version": "ashlands-experience-v2",
+  "step": 0.08,
+  "round_cap": 0.08,
+  "anchor_resistance": 0.6,
+  "witness_weight": 0.25,
+  "group_weight": 0.55,
+  "relationship_weight": 0.25,
+  "affiliation_weight": 0.2,
+  "events": {
+    "aid": {"direct": "target", "traits": {"generosity": 1.0, "compassion": 0.15}},
+    "reserve_aid": {"direct": "actor", "source_group": "target", "traits": {"compassion": 0.65}},
+    "mutual_aid": {"direct": "actor", "source_group": "target", "traits": {"compassion": 0.75, "integrity": 0.45}},
+    "faction_public_aid": {"direct": "target", "source_group": "actor", "traits": {"compassion": 0.65, "generosity": 0.35}},
+    "contribution": {"group": "target", "traits": {"generosity": 0.35}},
+    "betrayal": {"group": "target", "traits": {"integrity": -1.0}},
+    "diplomatic_aid": {"group": "target", "source_group": "actor", "traits": {"generosity": 0.4}},
+    "pact_relief": {"group": "target", "source_group": "actor", "traits": {"integrity": 0.7}},
+    "faction_dispute": {"group": "target", "source_group": "actor", "traits": {"integrity": -0.25}},
+    "deprivation": {"direct": "actor", "evidence": -0.25, "traits": {"compassion": 0.2}}
+  }
+}

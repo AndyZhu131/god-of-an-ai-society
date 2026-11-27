@@ -1,0 +1,643 @@
+{
+  "arm": "wide",
+  "model": {
+    "version": "experiment-life-32",
+    "feature_schema": "cfc-features-v2",
+    "weights_sha256": "f7bce60efc5b0216ba637045087915a4cafb7a418b4356924061ad166805c578",
+    "device": "cpu",
+    "hidden_size": 32
+  },
+  "seed": 61,
+  "initial_population": 20,
+  "cap": 50,
+  "requested_rounds": 100,
+  "completed_rounds": 100,
+  "final_active": 44,
+  "max_active": 50,
+  "max_active_plus_reserved": 50,
+  "average_active": 44.57,
+  "initial_groups": [
+    "F-MUTUAL",
+    "F-IRON",
+    "F-ARK"
+  ],
+  "group_rounds": {
+    "F-MUTUAL": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19,
+      20,
+      21,
+      22,
+      23,
+      24,
+      25,
+      26,
+      27,
+      28,
+      29,
+      30,
+      31
+    ],
+    "F-IRON": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19,
+      20,
+      21,
+      22,
+      23,
+      24,
+      25,
+      26
+    ],
+    "F-ARK": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19,
+      20,
+      21,
+      22,
+      23,
+      24,
+      25,
+      26,
+      27,
+      28,
+      29,
+      30,
+      31,
+      32,
+      33,
+      34,
+      35,
+      36,
+      37,
+      38,
+      39,
+      40,
+      41,
+      42,
+      43,
+      44,
+      45,
+      46,
+      47
+    ]
+  },
+  "initial_group_last_active_round": 47,
+  "final_groups": 0,
+  "deaths": {
+    "energy_shortage": 34,
+    "natural_lifespan": 106
+  },
+  "arrivals": {
+    "random": 13,
+    "scheduled": 151
+  },
+  "events": {
+    "resource_spawned": 109,
+    "diplomatic_aid": 27,
+    "pact_offered": 4,
+    "joint_production": 56,
+    "resource_contested": 422,
+    "resource_collected": 67,
+    "personality_change": 959,
+    "aid": 1150,
+    "new_resident": 164,
+    "faction_pact": 2,
+    "relationship_changed": 93,
+    "allocation_denied": 484,
+    "resource_expired": 41,
+    "contribution": 13,
+    "deprivation": 187,
+    "equipment_used": 1,
+    "leader_changed": 5,
+    "leader_confirmed": 13,
+    "skill_level_up": 261,
+    "death": 140,
+    "alliance_joined": 9,
+    "aging": 123,
+    "faction_policy": 1,
+    "faction_dues_changed": 1,
+    "membership_dues": 3
+  },
+  "examples": {
+    "joint_production": [
+      {
+        "id": "E00005",
+        "round": 1,
+        "kind": "joint_production",
+        "actor": "R01",
+        "target": "F-MUTUAL",
+        "text": "R01 earned a joint production bonus."
+      },
+      {
+        "id": "E00006",
+        "round": 1,
+        "kind": "joint_production",
+        "actor": "R02",
+        "target": "F-MUTUAL",
+        "text": "R02 earned a joint production bonus."
+      },
+      {
+        "id": "E00007",
+        "round": 1,
+        "kind": "joint_production",
+        "actor": "R03",
+        "target": "F-MUTUAL",
+        "text": "R03 earned a joint production bonus."
+      }
+    ],
+    "resource_contested": [
+      {
+        "id": "E00011",
+        "round": 1,
+        "kind": "resource_contested",
+        "actor": "R08",
+        "target": "P001",
+        "text": "R08's request for P001 did not win the draw."
+      },
+      {
+        "id": "E00012",
+        "round": 1,
+        "kind": "resource_contested",
+        "actor": "R09",
+        "target": "P001",
+        "text": "R09's request for P001 did not win the draw."
+      },
+      {
+        "id": "E00013",
+        "round": 1,
+        "kind": "resource_contested",
+        "actor": "R10",
+        "target": "P001",
+        "text": "R10's request for P001 did not win the draw."
+      }
+    ],
+    "personality_change": [
+      {
+        "id": "E00024",
+        "round": 1,
+        "kind": "personality_change",
+        "actor": "R01",
+        "target": "generosity",
+        "text": "R01's generosity changed from 1.800 to 1.825.",
+        "details": {
+          "before": 1.8,
+          "after": 1.825
+        }
+      },
+      {
+        "id": "E00025",
+        "round": 1,
+        "kind": "personality_change",
+        "actor": "R02",
+        "target": "generosity",
+        "text": "R02's generosity changed from 1.800 to 1.803.",
+        "details": {
+          "before": 1.8,
+          "after": 1.803
+        }
+      },
+      {
+        "id": "E00026",
+        "round": 1,
+        "kind": "personality_change",
+        "actor": "R03",
+        "target": "generosity",
+        "text": "R03's generosity changed from 1.000 to 1.016.",
+        "details": {
+          "before": 1.0,
+          "after": 1.016
+        }
+      }
+    ],
+    "aid": [
+      {
+        "id": "E00049",
+        "round": 2,
+        "kind": "aid",
+        "actor": "R07",
+        "target": "R08",
+        "text": "R07 gave one food to R08."
+      },
+      {
+        "id": "E00063",
+        "round": 3,
+        "kind": "aid",
+        "actor": "R08",
+        "target": "R07",
+        "text": "R08 gave one food to R07."
+      },
+      {
+        "id": "E00086",
+        "round": 4,
+        "kind": "aid",
+        "actor": "R07",
+        "target": "R08",
+        "text": "R07 gave one food to R08."
+      }
+    ],
+    "allocation_denied": [
+      {
+        "id": "E00092",
+        "round": 4,
+        "kind": "allocation_denied",
+        "actor": "R18",
+        "target": "station",
+        "text": "R18's energy request exceeded capacity."
+      },
+      {
+        "id": "E00097",
+        "round": 4,
+        "kind": "allocation_denied",
+        "actor": "R03",
+        "target": "station",
+        "text": "R03's energy request exceeded capacity."
+      },
+      {
+        "id": "E00139",
+        "round": 5,
+        "kind": "allocation_denied",
+        "actor": "R20",
+        "target": "station",
+        "text": "R20's energy request exceeded capacity."
+      }
+    ],
+    "death": [
+      {
+        "id": "E00432",
+        "round": 11,
+        "kind": "death",
+        "actor": "R05",
+        "target": "energy_shortage",
+        "text": "R05 died from energy shortage.",
+        "details": {
+          "cause": "energy_shortage",
+          "age": 26,
+          "group": "F-IRON"
+        }
+      },
+      {
+        "id": "E00434",
+        "round": 11,
+        "kind": "death",
+        "actor": "R06",
+        "target": "energy_shortage",
+        "text": "R06 died from energy shortage.",
+        "details": {
+          "cause": "energy_shortage",
+          "age": 26,
+          "group": "F-IRON"
+        }
+      },
+      {
+        "id": "E00436",
+        "round": 11,
+        "kind": "death",
+        "actor": "R07",
+        "target": "energy_shortage",
+        "text": "R07 died from energy shortage.",
+        "details": {
+          "cause": "energy_shortage",
+          "age": 26,
+          "group": "F-ARK"
+        }
+      }
+    ],
+    "alliance_joined": [
+      {
+        "id": "E00616",
+        "round": 16,
+        "kind": "alliance_joined",
+        "actor": "R31",
+        "target": "F-ARK",
+        "text": "R31 joined F-ARK."
+      },
+      {
+        "id": "E00802",
+        "round": 19,
+        "kind": "alliance_joined",
+        "actor": "R22",
+        "target": "F-ARK",
+        "text": "R22 joined F-ARK."
+      },
+      {
+        "id": "E00923",
+        "round": 21,
+        "kind": "alliance_joined",
+        "actor": "R26",
+        "target": "F-ARK",
+        "text": "R26 joined F-ARK."
+      }
+    ]
+  },
+  "decisions": {
+    "legal": 4469,
+    "outcome_applied": 3563,
+    "resident_decisions": 4433,
+    "chosen_produce": 1233,
+    "neural_current_trait_mismatches": 0,
+    "outcome_contested": 906,
+    "contested_collect": 422,
+    "chosen_collect": 489,
+    "low_mixed_menu": 431,
+    "low_chosen_share": 239,
+    "chosen_share": 1150,
+    "high_mixed_menu": 556,
+    "high_chosen_share": 272,
+    "neural_share": 1004,
+    "multi_recipient_share": 867,
+    "recipient_ties": 631,
+    "mid_mixed_menu": 333,
+    "mid_chosen_share": 127,
+    "chosen_claim": 1539,
+    "contested_claim": 484,
+    "chosen_deposit": 13,
+    "chosen_join": 9
+  },
+  "per_100_resident_decisions": {
+    "share": 25.941800135348522,
+    "join": 0.20302278366794496,
+    "produce": 27.81412136250846
+  },
+  "trait_changes": {
+    "cap_violations": 0,
+    "generosity_increase": 596,
+    "largest_step": 0.08000000000000007,
+    "compassion_increase": 363,
+    "affected_residents": 144
+  },
+  "recurrent_updates": 4433,
+  "memory_roundtrip": true,
+  "program_resident": 1773,
+  "neural_resident": 2660,
+  "council_neural": 36,
+  "forced_npc": 0,
+  "llm_calls": 0,
+  "memory_ablation": {
+    "sampled": 88,
+    "different_actions": 4,
+    "different_scores": 88,
+    "changed": [
+      {
+        "round": 25,
+        "resident": "R04",
+        "choice": "share:R03",
+        "reset": "produce",
+        "normal_scores": {
+          "produce": 0.33591991662979126,
+          "share:R01": 0.1239498108625412,
+          "share:R02": 0.01077909767627716,
+          "share:R03": 0.3436107933521271,
+          "share:R09": 0.3436107933521271,
+          "share:R10": 0.01077909767627716,
+          "share:R15": 0.01077909767627716,
+          "share:R16": 0.01077909767627716,
+          "share:R18": 0.01077909767627716,
+          "share:R22": 0.01077909767627716,
+          "share:R24": 0.01077909767627716,
+          "share:R26": 0.01077909767627716,
+          "share:R28": 0.1239498108625412,
+          "share:R29": 0.01077909767627716,
+          "share:R30": 0.01077909767627716,
+          "share:R31": 0.01077909767627716,
+          "share:R33": 0.01077909767627716,
+          "share:R34": 0.01077909767627716,
+          "share:R35": 0.01077909767627716,
+          "share:R36": 0.01077909767627716,
+          "share:R37": 0.01077909767627716,
+          "share:R38": 0.01077909767627716,
+          "share:R39": 0.01077909767627716,
+          "share:R40": 0.01077909767627716,
+          "share:R41": 0.01077909767627716,
+          "share:R42": 0.01077909767627716,
+          "share:R43": 0.01077909767627716,
+          "share:R44": 0.01077909767627716,
+          "share:R45": 0.01077909767627716,
+          "share:R46": 0.01077909767627716,
+          "share:R47": 0.01077909767627716,
+          "share:R48": 0.01077909767627716,
+          "share:R49": 0.01077909767627716,
+          "share:R50": 0.01077909767627716,
+          "share:R51": 0.01077909767627716,
+          "share:R52": 0.01077909767627716,
+          "share:R53": 0.01077909767627716,
+          "share:R54": 0.01077909767627716,
+          "share:R55": 0.01077909767627716,
+          "share:R56": 0.01077909767627716,
+          "share:R57": 0.01077909767627716,
+          "share:R58": 0.01077909767627716,
+          "share:R59": 0.01077909767627716,
+          "share:R60": 0.1239498108625412,
+          "share:R61": 0.1239498108625412,
+          "share:R62": 0.1239498108625412,
+          "share:R63": 0.1239498108625412,
+          "share:R64": 0.1239498108625412,
+          "collect:P030": 0.06565141677856445
+        },
+        "reset_scores": {
+          "produce": 0.34018057584762573,
+          "share:R01": 0.09471136331558228,
+          "share:R02": -0.009028792381286621,
+          "share:R03": 0.30916059017181396,
+          "share:R09": 0.30916059017181396,
+          "share:R10": -0.009028792381286621,
+          "share:R15": -0.009028792381286621,
+          "share:R16": -0.009028792381286621,
+          "share:R18": -0.009028792381286621,
+          "share:R22": -0.009028792381286621,
+          "share:R24": -0.009028792381286621,
+          "share:R26": -0.009028792381286621,
+          "share:R28": 0.09471136331558228,
+          "share:R29": -0.009028792381286621,
+          "share:R30": -0.009028792381286621,
+          "share:R31": -0.009028792381286621,
+          "share:R33": -0.009028792381286621,
+          "share:R34": -0.009028792381286621,
+          "share:R35": -0.009028792381286621,
+          "share:R36": -0.009028792381286621,
+          "share:R37": -0.009028792381286621,
+          "share:R38": -0.009028792381286621,
+          "share:R39": -0.009028792381286621,
+          "share:R40": -0.009028792381286621,
+          "share:R41": -0.009028792381286621,
+          "share:R42": -0.009028792381286621,
+          "share:R43": -0.009028792381286621,
+          "share:R44": -0.009028792381286621,
+          "share:R45": -0.009028792381286621,
+          "share:R46": -0.009028792381286621,
+          "share:R47": -0.009028792381286621,
+          "share:R48": -0.009028792381286621,
+          "share:R49": -0.009028792381286621,
+          "share:R50": -0.009028792381286621,
+          "share:R51": -0.009028792381286621,
+          "share:R52": -0.009028792381286621,
+          "share:R53": -0.009028792381286621,
+          "share:R54": -0.009028792381286621,
+          "share:R55": -0.009028792381286621,
+          "share:R56": -0.009028792381286621,
+          "share:R57": -0.009028792381286621,
+          "share:R58": -0.009028792381286621,
+          "share:R59": -0.009028792381286621,
+          "share:R60": 0.09471136331558228,
+          "share:R61": 0.09471136331558228,
+          "share:R62": 0.09471136331558228,
+          "share:R63": 0.09471136331558228,
+          "share:R64": 0.09471136331558228,
+          "collect:P030": 0.06829541176557541
+        },
+        "maximum_score_change": 0.03445020318031311
+      },
+      {
+        "round": 50,
+        "resident": "R63",
+        "choice": "claim",
+        "reset": "produce",
+        "normal_scores": {
+          "produce": 0.37316757440567017,
+          "claim": 0.40142983198165894,
+          "found": -0.006642013788223267,
+          "collect:P058": 0.24942287802696228
+        },
+        "reset_scores": {
+          "produce": 0.392048180103302,
+          "claim": 0.38675588369369507,
+          "found": 0.017533540725708008,
+          "collect:P058": 0.33959367871284485
+        },
+        "maximum_score_change": 0.09017080068588257
+      },
+      {
+        "round": 100,
+        "resident": "R131",
+        "choice": "share:R153",
+        "reset": "produce",
+        "normal_scores": {
+          "produce": 0.6751161217689514,
+          "share:R153": 0.7000707983970642,
+          "share:R172": 0.7000707983970642,
+          "collect:P109": 0.383703351020813
+        },
+        "reset_scores": {
+          "produce": 0.6893754005432129,
+          "share:R153": 0.6659634113311768,
+          "share:R172": 0.6659634113311768,
+          "collect:P109": 0.3949816823005676
+        },
+        "maximum_score_change": 0.03410738706588745
+      },
+      {
+        "round": 100,
+        "resident": "R139",
+        "choice": "share:R153",
+        "reset": "produce",
+        "normal_scores": {
+          "produce": 0.6935762166976929,
+          "share:R153": 0.6994020938873291,
+          "share:R172": 0.6994020938873291,
+          "collect:P109": 0.3899564743041992
+        },
+        "reset_scores": {
+          "produce": 0.6908673048019409,
+          "share:R153": 0.6333497166633606,
+          "share:R172": 0.6333497166633606,
+          "collect:P109": 0.3957318663597107
+        },
+        "maximum_score_change": 0.0660523772239685
+      }
+    ]
+  },
+  "boundary": {
+    "next_round": 101,
+    "world_sha256": "ea993ee698db3ba9539866fec346a8cf149a1f0f26a2e8a04a6c9506e790831a"
+  },
+  "timing": {
+    "core_seconds": 3.490490400021372,
+    "round_core": {
+      "n": 100,
+      "median_ms": 34.69225000299048,
+      "p95_ms": 47.4675000004936,
+      "within_budget": {
+        "1": 0,
+        "5": 0,
+        "10": 0,
+        "50": 97
+      }
+    },
+    "round_journal_seconds": 0.253238399993279,
+    "round_journal": {
+      "n": 100,
+      "median_ms": 2.366400003666058,
+      "p95_ms": 3.235500000300817,
+      "within_budget": {
+        "1": 0,
+        "5": 97,
+        "10": 100,
+        "50": 100
+      }
+    },
+    "resident_delegated": {
+      "n": 2660,
+      "median_ms": 0.382,
+      "p95_ms": 0.948,
+      "within_budget": {
+        "1": 2561,
+        "5": 2660,
+        "10": 2660,
+        "50": 2660
+      }
+    },
+    "cpu_seconds": 3.859375,
+    "wall_seconds": 4.01449909999792
+  }
+}

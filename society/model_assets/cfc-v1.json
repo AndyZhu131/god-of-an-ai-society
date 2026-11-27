@@ -1,0 +1,32 @@
+{
+  "version": "cfc-v1",
+  "feature_schema": "cfc-features-v1",
+  "weights_sha256": "893ecbf54e4c46851d5921a569c1a353c37e55bdd935ce5fc4731d21c12f5bc8",
+  "device": "cpu",
+  "hidden_size": 8,
+  "parameters": 1620,
+  "context_features": ["compassion", "generosity", "integrity", "adaptability", "initial_trust", "initial_affinity", "observed_direction", "scarcity", "food_pressure", "energy_pressure"],
+  "action_features": ["food", "energy", "benefit", "relief", "commitment", "group_value", "coordination", "future", "exposure", "recipient_need"],
+  "estimates": ["trust", "caution"],
+  "provenance": {
+    "checkpoint": "experiments/liquid_pocs/out/four-way/D_weights.pt",
+    "training": "experiments/liquid_pocs/four_way/data.py:fit_models",
+    "teacher": "experiments/liquid_pocs/cfc_data.py:teacher",
+    "original_save": "experiments/liquid_pocs/four_way/run.py:main",
+    "training_source_sha256": "4177a493e64f370c60cc59cf4226c5b701a368b64f9ef118c0e9bb0086ab7252",
+    "teacher_source_sha256": "a7adbe28a507cdd287b410e24edfb05833e3cce24cd8cf26e9e2d0f0598cecbf",
+    "model_source_sha256": "ae33a7c44adf1d8a3c3b549c05426d69f2fe1edfb41717f2067394d74412d5f5",
+    "python": "3.13.5",
+    "torch": "2.7.1+cpu",
+    "ncps": "1.0.1",
+    "numpy": "2.2.6",
+    "seed": 17,
+    "candidate_seeds": [101, 102, 103],
+    "trajectories": {"train": 288, "validation": 48, "test": 48},
+    "epochs": 32,
+    "batch_size": 32,
+    "optimizer": "Adam",
+    "learning_rate": 0.008,
+    "loss": "candidate utility MSE + 3 * synthetic trust/caution MSE"
+  }
+}

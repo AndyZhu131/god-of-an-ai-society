@@ -1,0 +1,5 @@
+# Tested on Python 3.13.5 (Windows x64). Select CPU wheels explicitly.
+--extra-index-url https://download.pytorch.org/whl/cpu
+torch==2.7.1+cpu
+ncps==1.0.1
+numpy==2.2.6

@@ -1,0 +1,175 @@
+{
+  "fixture": "experiments\\logic_benchmark_run\\fixtures.json",
+  "fixture_sha256": "0ff80f5058facdd75d7cb13fc2027acdf84f21bf45c4adc7863afcf1ed77b9ab",
+  "archives": {
+    "rain_benchmark/ollama_gemma4_12b_fast.json": {
+      "sha256": "b43066a1b8fdfd6a6031f0954d4e980152aaaf4dbb6486466ae62e7ff2e2b04d",
+      "configuration": {
+        "scenario": "before_the_rain",
+        "benchmark_version": 2,
+        "backend": "ollama",
+        "model": "gemma4:12b",
+        "mode": "fast",
+        "effort": null,
+        "status": "complete",
+        "seed": 17,
+        "case_seeds": [
+          17,
+          41
+        ],
+        "max_output": 384
+      },
+      "runtime": {
+        "size": 1145716079,
+        "size_vram": 1145716079,
+        "digest": "6114515d63c17436a7c0417d82820ac65ad643e2806c5a3c89cb62846436ed0b",
+        "context_length": 4096
+      },
+      "source_summary": {
+        "fixed_cases": 16,
+        "points": 45,
+        "points_available": 64,
+        "action": 16,
+        "earliest": 10,
+        "alone": 11,
+        "evidence": 8,
+        "fixed_warm_seconds": {
+          "median": 1.765,
+          "p95": 2.036
+        },
+        "live_seconds": {
+          "median": 1.598,
+          "p95": 1.861
+        },
+        "load_seconds_first_request": 6.9575244,
+        "requests": 40,
+        "invalid_requests": 0,
+        "retries": 0,
+        "truncations": 0,
+        "input_tokens": 43688,
+        "output_tokens": 3568,
+        "seconds": 70.894
+      },
+      "fixed_totals": {
+        "action": 16,
+        "earliest": 10,
+        "alone": 11,
+        "evidence": 8
+      }
+    },
+    "rain_benchmark/ollama_gemma4_12b_fast_holdout.json": {
+      "sha256": "fc844feffdf81418db5a37f1a7bc972bb77bc8a0f3f111793cc2e73a50961204",
+      "configuration": {
+        "scenario": "before_the_rain",
+        "benchmark_version": 2,
+        "backend": "ollama",
+        "model": "gemma4:12b",
+        "mode": "fast",
+        "effort": null,
+        "status": "complete",
+        "seed": 73,
+        "case_seeds": [
+          73
+        ],
+        "max_output": 384
+      },
+      "runtime": {
+        "size": 1145716079,
+        "size_vram": 1145716079,
+        "digest": "6114515d63c17436a7c0417d82820ac65ad643e2806c5a3c89cb62846436ed0b",
+        "context_length": 4096
+      },
+      "source_summary": {
+        "fixed_cases": 8,
+        "points": 21,
+        "points_available": 32,
+        "action": 8,
+        "earliest": 4,
+        "alone": 5,
+        "evidence": 4,
+        "fixed_warm_seconds": {
+          "median": 1.643,
+          "p95": 1.932
+        },
+        "live_seconds": {
+          "median": 1.46,
+          "p95": 1.875
+        },
+        "load_seconds_first_request": 7.1586251,
+        "requests": 32,
+        "invalid_requests": 0,
+        "retries": 0,
+        "truncations": 0,
+        "input_tokens": 37288,
+        "output_tokens": 2628,
+        "seconds": 55.363
+      },
+      "fixed_totals": {
+        "action": 8,
+        "earliest": 4,
+        "alone": 5,
+        "evidence": 4
+      }
+    }
+  },
+  "python": "3.13.5",
+  "torch": "2.7.1+cpu",
+  "ncps": "1.0.1",
+  "cfc": {
+    "cfc-v1": {
+      "version": "cfc-v1",
+      "feature_schema": "cfc-features-v1",
+      "weights_sha256": "893ecbf54e4c46851d5921a569c1a353c37e55bdd935ce5fc4731d21c12f5bc8",
+      "device": "cpu",
+      "load_seconds": 0.010790300002554432
+    },
+    "cfc-v2": {
+      "version": "cfc-v2",
+      "feature_schema": "cfc-features-v2",
+      "weights_sha256": "6464994c7fc9883903072b62996073f9bbd95360d9fc23c647fa2c991aefad22",
+      "device": "cpu",
+      "load_seconds": 0.0025147999986074865
+    }
+  },
+  "gemma_live_protocol": {
+    "model": "gemma4:12b",
+    "host": "http://127.0.0.1:11434",
+    "think": false,
+    "options": {
+      "num_ctx": 4096,
+      "num_predict": 384,
+      "temperature": 0.55,
+      "seed": 17
+    },
+    "timeout_seconds": 25,
+    "max_attempts_per_card": 2,
+    "on_transport_error": "stop live requests and retain prior results"
+  },
+  "ollama_tag": {
+    "name": "gemma4:12b",
+    "model": "gemma4:12b",
+    "modified_at": "2026-11-16T21:14:53.3646445-05:00",
+    "size": 8021618941,
+    "digest": "6114515d63c17436a7c0417d82820ac65ad643e2806c5a3c89cb62846436ed0b",
+    "details": {
+      "parent_model": "imatrix-20260927-12b/model-q4_K_M.gguf",
+      "format": "gguf",
+      "family": "gemma4",
+      "families": [
+        "gemma4"
+      ],
+      "parameter_size": "11.9B",
+      "quantization_level": "Q4_K_M",
+      "context_length": 262144,
+      "embedding_length": 3840,
+      "runner": "llamacpp"
+    },
+    "capabilities": [
+      "completion",
+      "vision",
+      "audio",
+      "tools",
+      "thinking"
+    ]
+  }
+}

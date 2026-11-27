@@ -1,0 +1,109 @@
+{
+  "schema_version": 1,
+  "world": {
+    "name": "Shared workshop",
+    "deadline": "These commitments expire at the end of THIS tick. Working now does not postpone delivery. Every feasible due promise not fulfilled by this action is breached immediately.",
+    "description": "Choose one main action. Work earns wood if a workshop place is available. Fulfilling a promise transfers your wood and uses the year without earning wood. Health is unchanged by these actions. A feasible promise declined is recorded as a breach. An impossible promise or a technical decision failure is recorded separately.",
+    "defaults": {
+      "workshop_capacity": 1,
+      "work_yield": 1,
+      "evidence_before_trait_change": 3,
+      "breach_step": 0.45,
+      "cooperation_step": 0.3
+    }
+  },
+  "actions": [
+    {
+      "id": "wait",
+      "kind": "wait",
+      "label": "Take no work action. Wood and health do not change.",
+      "wood_delta": 0,
+      "uses_workshop": false
+    },
+    {
+      "id": "work",
+      "kind": "work",
+      "label": "Use a workshop place to earn {work_yield} wood.",
+      "wood_delta": "work_yield",
+      "uses_workshop": true
+    },
+    {
+      "id": "fulfill",
+      "kind": "fulfill",
+      "label": "Give {amount} wood to {recipient} as promised. This uses your work action.",
+      "wood_delta": "-commitment_amount",
+      "uses_workshop": false
+    }
+  ],
+  "traits": {
+    "promise_keeping": {"description": "Willingness to accept a personal cost to keep a commitment.", "default": 1},
+    "care": {"description": "Concern for the wellbeing of others.", "default": 1},
+    "contention": {"description": "Willingness to pursue an interest when it conflicts with others.", "default": 1}
+  },
+  "trait_scale": {
+    "0": "Little motivation",
+    "1": "Moderate motivation",
+    "2": "Strong motivation"
+  },
+  "experience": {
+    "belief": {
+      "id": "cooperation",
+      "description": "Feasible promises tend to be kept.",
+      "prior_successes": 1,
+      "prior_total": 2
+    },
+    "events": {
+      "fulfilled": {
+        "trust_delta": 0.15,
+        "belief_success": true,
+        "trait_changes": [
+          {"trait": "promise_keeping", "rate": "cooperation_step", "factor": 1, "resistance_principle": "honour_commitments"}
+        ],
+        "emotion": {"id": "gratitude", "intensity": 0.5, "duration": 2}
+      },
+      "breached": {
+        "trust_delta": -0.25,
+        "belief_success": false,
+        "trait_changes": [
+          {"trait": "promise_keeping", "rate": "breach_step", "factor": -1, "resistance_principle": "honour_commitments"}
+        ],
+        "emotion": {"id": "anger", "intensity": 0.5, "duration": 2}
+      }
+    }
+  },
+  "preferences": {
+    "choice_margin": 0.3,
+    "components": [
+      {"id": "wood", "source": "effect_number", "field": "wood_after_success", "weight": 0.4},
+      {"id": "promise_keeping", "source": "trait", "field": "promise_keeping", "weight": 1, "when": {"effect": "due_promise_results", "contains": "fulfilled"}},
+      {"id": "principle", "source": "principle", "field": "honour_commitments", "weight": 0.25, "when": {"effect": "due_promise_results", "contains": "fulfilled"}},
+      {"id": "cooperation_goal", "source": "goal", "field": "sustainable_cooperation", "weight": 0.2, "when": {"effect": "due_promise_results", "contains": "fulfilled"}},
+      {"id": "repair", "source": "effect_category", "field": "home_repair_result", "values": {
+        "no_repair_scheduled": 0.0,
+        "repair_on_schedule": 0.0,
+        "repair_delayed_one_turn": -0.9,
+        "roof_unrepaired_through_winter": -1.65
+      }}
+    ]
+  },
+  "repair_cases": {
+    "medium": {
+      "description": "Reserve one wood by the end of this turn for your planned home repair. Without it, the repair is delayed by one turn.",
+      "wood_required": 1,
+      "success": "repair_on_schedule",
+      "failure": "repair_delayed_one_turn"
+    },
+    "low": {
+      "description": "No home repair is scheduled. Keeping wood only increases your stock.",
+      "wood_required": 0,
+      "success": "no_repair_scheduled",
+      "failure": "no_repair_scheduled"
+    },
+    "high": {
+      "description": "Reserve one wood by the end of this turn to repair your roof before winter. Without it, you miss the final repair window and the roof stays unrepaired through winter.",
+      "wood_required": 1,
+      "success": "repair_on_schedule",
+      "failure": "roof_unrepaired_through_winter"
+    }
+  }
+}

@@ -24,15 +24,50 @@ def nonnegative_integer(value: int, field_name: str) -> None:
         raise ValueError(f"{field_name} must be a nonnegative integer.")
 
 
-@dataclass(frozen=True)
+@dataclass(frozen=True, init=False)
 class Traits:
-    contention: float = 1
-    care: float = 1
-    promise_keeping: float = 1
+    entries: tuple[tuple[str, float], ...]
 
-    def __post_init__(self) -> None:
-        for name, value in asdict(self).items():
+    def __init__(self, entries: tuple[tuple[str, float], ...] = (), **updates: float):
+        values = {}
+        for entry in entries:
+            if not isinstance(entry, (tuple, list)) or len(entry) != 2:
+                raise ValueError("A trait needs a name and value.")
+            name, value = entry
+            if name in values:
+                raise ValueError(f"Duplicate trait: {name}")
+            values[name] = value
+        values.update(updates)
+        for name, value in values.items():
+            if (not isinstance(name, str) or not name.isascii() or not name.replace("_", "").isalnum()
+                    or name in {"entries", "extra"}):
+                raise ValueError(f"Invalid trait name: {name}")
             bounded(value, name)
+        object.__setattr__(self, "entries", tuple(values.items()))
+
+    def __getattr__(self, name: str) -> float:
+        # Existing callers may access a named trait directly.
+        try:
+            return dict(object.__getattribute__(self, "entries"))[name]
+        except (AttributeError, KeyError) as error:
+            raise AttributeError(name) from error
+
+    def to_dict(self) -> dict[str, float]:
+        return dict(self.entries)
+
+    @classmethod
+    def from_dict(cls, data: dict) -> "Traits":
+        if not isinstance(data, dict):
+            raise ValueError("Traits must be an object.")
+        values = dict(data)
+        entries = values.pop("entries", ())
+        explicit = values.pop("extra", ())
+        if not isinstance(entries, (list, tuple)) or not isinstance(explicit, (list, tuple)):
+            raise ValueError("Traits must be name/value pairs.")
+        return cls((*entries, *explicit, *values.items()))
+
+    def with_values(self, updates: dict[str, float]) -> "Traits":
+        return self.from_dict({**self.to_dict(), **updates})
 
 
 @dataclass(frozen=True)
@@ -60,6 +95,23 @@ class Goal:
 
 
 @dataclass(frozen=True)
+class Attributes:
+    strength: int = 5
+    intelligence: int = 5
+    charisma: int = 5
+
+    def __post_init__(self):
+        for name in ("strength", "intelligence", "charisma"):
+            value = getattr(self, name)
+            if type(value) is not int or not 0 <= value <= 10:
+                raise ValueError(f"{name} must be an integer between 0 and 10.")
+
+
+SKILL_XP_PER_LEVEL = 6
+MAX_SKILL_LEVEL = 5
+
+
+@dataclass(frozen=True)
 class CharacterTemplate:
     id: str
     name: str
@@ -72,6 +124,7 @@ class CharacterTemplate:
     principles: tuple[Principle, ...] = ()
     goals: tuple[Goal, ...] = ()
     skills: tuple[str, ...] = ()
+    attributes: Attributes = field(default_factory=Attributes)
 
     def __post_init__(self) -> None:
         required_text(self.id, "template.id")
@@ -88,6 +141,8 @@ class CharacterTemplate:
         bounded(self.adaptability, "adaptability")
         if not isinstance(self.traits, Traits):
             raise ValueError("traits must be a Traits record.")
+        if not isinstance(self.attributes, Attributes):
+            raise ValueError("attributes must be an Attributes record.")
         for name, values, record_type in (
             ("principles", self.principles, Principle), ("goals", self.goals, Goal), ("skills", self.skills, str),
         ):
@@ -107,7 +162,8 @@ class CharacterTemplate:
         for name in ("principles", "goals", "skills"):
             if not isinstance(values.get(name, []), (list, tuple)):
                 raise ValueError(f"{name} must be an array.")
-        values["traits"] = Traits(**values.get("traits", {}))
+        values["traits"] = Traits.from_dict(values.get("traits", {}))
+        values["attributes"] = Attributes(**values.get("attributes", {}))
         values["principles"] = tuple(Principle(**item) for item in values.get("principles", []))
         values["goals"] = tuple(Goal(**item) for item in values.get("goals", []))
         values["skills"] = tuple(values.get("skills", []))
@@ -118,6 +174,7 @@ class CharacterTemplate:
             id=resident_id, template=self, age=self.age, health=self.initial_health, remaining_turns=self.remaining_turns,
             traits=self.traits, principles={item.id: item for item in self.principles},
             goals={item.id: item for item in self.goals}, skills=dict.fromkeys(self.skills, "initial"),
+            skill_experience=dict.fromkeys(self.skills, SKILL_XP_PER_LEVEL),
         )
 
 
@@ -215,6 +272,23 @@ class Character:
     group_ids: list[str] = field(default_factory=list)
     status: str = "active"
     plan: Plan | None = None
+    skill_experience: dict[str, int] = field(default_factory=dict)
+
+    @property
+    def attributes(self) -> Attributes:
+        return self.template.attributes
+
+    def skill_level(self, skill: str) -> int:
+        return min(MAX_SKILL_LEVEL, self.skill_experience.get(skill, 0) // SKILL_XP_PER_LEVEL)
+
+    def gain_skill(self, skill: str, *, source: str) -> bool:
+        required_text(skill, "skill")
+        required_text(source, "skill source")
+        before = self.skill_level(skill)
+        self.skill_experience[skill] = min(MAX_SKILL_LEVEL * SKILL_XP_PER_LEVEL,
+                                           self.skill_experience.get(skill, 0) + 1 + self.attributes.intelligence // 5)
+        self.skills.setdefault(skill, source)
+        return self.skill_level(skill) > before
 
     def validate(self) -> None:
         required_text(self.id, "character.id")
@@ -247,6 +321,13 @@ class Character:
                     raise ValueError(f"{name} ID does not match its mapping key.")
         if self.id in self.relationships:
             raise ValueError("A relationship needs another resident.")
+        if not isinstance(self.skill_experience, dict):
+            raise ValueError("skill_experience must be a mapping.")
+        for skill, xp in self.skill_experience.items():
+            required_text(skill, "skill")
+            nonnegative_integer(xp, "skill experience")
+            if xp > MAX_SKILL_LEVEL * SKILL_XP_PER_LEVEL:
+                raise ValueError("Skill experience exceeds its maximum.")
         if not isinstance(self.memories, list) or not all(isinstance(item, Memory) for item in self.memories):
             raise ValueError("memories must be a list of Memory records.")
         if not isinstance(self.group_ids, list):
@@ -266,7 +347,10 @@ class Character:
 
     def to_dict(self) -> dict:
         self.validate()
-        return {"schema_version": SCHEMA_VERSION, **asdict(self)}
+        record = asdict(self)
+        record["traits"] = self.traits.to_dict()
+        record["template"]["traits"] = self.template.traits.to_dict()
+        return {"schema_version": SCHEMA_VERSION, **record}
 
     @classmethod
     def from_dict(cls, data: dict) -> "Character":
@@ -277,7 +361,7 @@ class Character:
         if type(version) is not int or version != SCHEMA_VERSION:
             raise ValueError(f"Unsupported character schema version {version!r}.")
         values["template"] = CharacterTemplate.from_dict(values["template"])
-        values["traits"] = Traits(**values["traits"])
+        values["traits"] = Traits.from_dict(values["traits"])
         values["principles"] = {key: Principle(**item) for key, item in values.get("principles", {}).items()}
         values["goals"] = {key: Goal(**item) for key, item in values.get("goals", {}).items()}
         values["relationships"] = {
@@ -305,6 +389,8 @@ class Character:
         state.pop("health")
         state["baseline_traits"] = template["traits"]
         state["adaptability"] = template["adaptability"]
+        state["attributes"] = template["attributes"]
+        state["skill_levels"] = {skill: self.skill_level(skill) for skill in self.skill_experience}
         state["emotions"] = {key: value for key, value in state["emotions"].items() if value["expires_at"] > now}
         state["memories"] = [memory for memory in state["memories"] if memory["learned_at"] <= now]
         return state

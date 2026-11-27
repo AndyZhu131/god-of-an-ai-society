@@ -1,0 +1,45 @@
+{
+  "premise": "Three established factions share a post-collapse settlement with unaffiliated residents. Factions manage separate reserves and public policies. Residents can join, leave, found a new group, or remain independent. Food and energy are needed every round.",
+  "council_interval": 3,
+  "election_interval": 6,
+  "dues_interval": 3,
+  "dues_reserve_floor": 2,
+  "attribute_range": [3, 8],
+  "research_cost": 3,
+  "research_bonus": 1,
+  "factions": [
+    {
+      "id": "F-MUTUAL",
+      "name": "The Last-Light Mutual Aid Society",
+      "doctrine": "Make emergency relief available to everyone when members are safe.",
+      "traits": {"compassion": 1.8, "generosity": 1.8, "integrity": 1.8},
+      "reserve_policy": "open",
+      "dues": 0,
+      "leader": "R01",
+      "reserve": 3,
+      "members": ["R01", "R02", "R03"]
+    },
+    {
+      "id": "F-IRON",
+      "name": "The Iron Compact",
+      "doctrine": "Prioritize members, independence, and competitive claims under public settlement rules.",
+      "traits": {"compassion": 0.3, "generosity": 0.3, "integrity": 0.7},
+      "reserve_policy": "members",
+      "dues": 0,
+      "leader": "R04",
+      "reserve": 3,
+      "members": ["R04", "R05", "R06"]
+    },
+    {
+      "id": "F-ARK",
+      "name": "The Ark Research Collective",
+      "doctrine": "Preserve knowledge, invest in long-term productivity, and maintain a self-sufficient community.",
+      "traits": {"compassion": 1, "generosity": 0.6, "integrity": 1.6},
+      "reserve_policy": "members",
+      "dues": 0,
+      "leader": "R07",
+      "reserve": 3,
+      "members": ["R07", "R08", "R09"]
+    }
+  ]
+}

@@ -1,0 +1,139 @@
+{
+  "torch": "2.7.1+cpu",
+  "python": "3.13.5",
+  "threads": 1,
+  "device": "cpu",
+  "social_epochs": 55,
+  "task_epochs": 15,
+  "dataset_seconds": 1.4008610000018962,
+  "life": {
+    "8": {
+      "seconds": 1.7406967000060831,
+      "parameters": 3195,
+      "splits": {
+        "train": {
+          "menus": 4096,
+          "top_agreement": 0.97216796875,
+          "centered_utility_mae": 0.018664604052901268,
+          "mental_mae": 0.014985257759690285
+        },
+        "validation": {
+          "menus": 768,
+          "top_agreement": 0.9635416865348816,
+          "centered_utility_mae": 0.023467939347028732,
+          "mental_mae": 0.021840909495949745
+        },
+        "test": {
+          "menus": 768,
+          "top_agreement": 0.9674479365348816,
+          "centered_utility_mae": 0.02319428138434887,
+          "mental_mae": 0.018454579636454582
+        }
+      },
+      "sha256": "bd6f2e7c831c77a648cfb63cbe18d1815b7aadf07d3f27dd76e2c839359f0628"
+    },
+    "32": {
+      "seconds": 1.976197999996657,
+      "parameters": 7179,
+      "splits": {
+        "train": {
+          "menus": 4096,
+          "top_agreement": 0.97509765625,
+          "centered_utility_mae": 0.017949307337403297,
+          "mental_mae": 0.01244068332016468
+        },
+        "validation": {
+          "menus": 768,
+          "top_agreement": 0.9622395634651184,
+          "centered_utility_mae": 0.022437408566474915,
+          "mental_mae": 0.018556984141469002
+        },
+        "test": {
+          "menus": 768,
+          "top_agreement": 0.9778645634651184,
+          "centered_utility_mae": 0.022102657705545425,
+          "mental_mae": 0.0157539714127779
+        }
+      },
+      "sha256": "f7bce60efc5b0216ba637045087915a4cafb7a418b4356924061ad166805c578"
+    }
+  },
+  "task": {
+    "small": {
+      "seconds": 1.031527700004517,
+      "parameters": 6089,
+      "splits": {
+        "train": {
+          "menus": 2816,
+          "candidates": 14235,
+          "top_agreement": 0.8064630681818182,
+          "mae_points": 2.1152970790863037
+        },
+        "validation": {
+          "menus": 414,
+          "candidates": 2073,
+          "top_agreement": 0.7922705314009661,
+          "mae_points": 2.6286518573760986
+        },
+        "synthetic_test": {
+          "menus": 415,
+          "candidates": 2132,
+          "top_agreement": 0.8216867469879519,
+          "mae_points": 2.672781467437744
+        }
+      },
+      "sha256": "476c086ec888cbba39d38bf1260be252c366c46356f506838578797b4d9d7d2f"
+    },
+    "wide": {
+      "seconds": 1.1228904000017792,
+      "parameters": 11969,
+      "splits": {
+        "train": {
+          "menus": 2816,
+          "candidates": 14235,
+          "top_agreement": 0.8284801136363636,
+          "mae_points": 1.9703072309494019
+        },
+        "validation": {
+          "menus": 414,
+          "candidates": 2073,
+          "top_agreement": 0.8260869565217391,
+          "mae_points": 2.5475003719329834
+        },
+        "synthetic_test": {
+          "menus": 415,
+          "candidates": 2132,
+          "top_agreement": 0.8433734939759037,
+          "mae_points": 2.661612033843994
+        }
+      },
+      "sha256": "d64a5f9556a5681c836ae5c6b7bdd0c8e5f2ec37068fb612b0496683d9afe66f"
+    },
+    "iterative": {
+      "seconds": 9.358898899998167,
+      "parameters": 11969,
+      "splits": {
+        "train": {
+          "menus": 2816,
+          "candidates": 14235,
+          "top_agreement": 0.8220880681818182,
+          "mae_points": 1.8655651807785034
+        },
+        "validation": {
+          "menus": 414,
+          "candidates": 2073,
+          "top_agreement": 0.821256038647343,
+          "mae_points": 2.652855634689331
+        },
+        "synthetic_test": {
+          "menus": 415,
+          "candidates": 2132,
+          "top_agreement": 0.8072289156626506,
+          "mae_points": 2.7834107875823975
+        }
+      },
+      "sha256": "357d25755d0d528aa05f0d0193b981a317a7a38caed94576693c354ab9448439"
+    }
+  },
+  "seconds": 18.57637170000089
+}

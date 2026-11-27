@@ -1,0 +1,632 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AI Society · 核心设计概览</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --paper: #f7f5ef;
+      --surface: #fffefa;
+      --ink: #202c27;
+      --muted: #596963;
+      --accent: #176454;
+      --accent-soft: #e5f1eb;
+      --line: #d8dfd7;
+      --gold: #8d5b26;
+      --gold-soft: #f7eddd;
+      --shadow: 0 12px 36px rgba(32, 44, 39, .06);
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; scroll-padding-top: 64px; }
+    body {
+      margin: 0;
+      color: var(--ink);
+      background: var(--paper);
+      font: 16px/1.7 "Microsoft YaHei", "PingFang SC", "Noto Sans SC", system-ui, sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: var(--accent); text-underline-offset: 3px; }
+    a:hover { color: #0d453c; }
+    button, input, select { font: inherit; }
+    :focus-visible { outline: 3px solid #b98543; outline-offset: 3px; }
+    .container { width: min(1120px, calc(100% - 48px)); margin-inline: auto; }
+    .masthead { padding: 24px 0 21px; border-bottom: 1px solid var(--line); }
+    .masthead-inner { display: flex; justify-content: space-between; gap: 16px; align-items: center; }
+    .brand { font: 600 18px/1.3 Georgia, serif; color: var(--accent); letter-spacing: .01em; }
+    .version { color: var(--muted); font-size: 13px; }
+    .hero { display: grid; grid-template-columns: 1.45fr .8fr; align-items: end; gap: 55px; padding: 58px 0 46px; }
+    h1, h2, h3, p { margin: 0; }
+    h1 { font-size: clamp(34px, 5vw, 58px); letter-spacing: -.045em; line-height: 1.16; font-weight: 750; }
+    h2 { font-size: clamp(24px, 3.2vw, 33px); letter-spacing: -.025em; line-height: 1.35; }
+    h3 { font-size: 18px; line-height: 1.5; }
+    .hero p { color: var(--muted); font-size: 18px; max-width: 690px; margin-top: 17px; }
+    .hero-note { border-left: 3px solid var(--accent); padding: 4px 0 4px 20px; }
+    .hero-note strong { color: var(--accent); font-size: 17px; }
+    .hero-note p { font-size: 14px; margin-top: 5px; }
+    .nav { position: sticky; top: 0; z-index: 3; background: var(--paper); border-block: 1px solid var(--line); }
+    .nav-inner { display: flex; gap: 26px; overflow-x: auto; white-space: nowrap; }
+    .nav a { padding: 13px 0; text-decoration: none; font-size: 14px; color: var(--muted); }
+    .nav a:hover { color: var(--accent); text-decoration: underline; }
+    main { padding: 0 0 60px; }
+    section { padding: 38px 0 42px; border-bottom: 1px solid var(--line); }
+    .section-lead { margin-top: 9px; color: var(--muted); max-width: 810px; }
+    .surface {
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      background: var(--surface);
+      box-shadow: var(--shadow);
+      padding: 22px;
+    }
+    .two { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 20px; }
+    .three { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-top: 20px; }
+    .flow { margin-top: 20px; }
+    .inputs { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    .input-block { background: var(--accent-soft); border-radius: 10px; padding: 14px 16px; }
+    .input-block strong { display: block; color: var(--accent); }
+    .input-block span { display: block; font-size: 14px; color: var(--muted); }
+    .down { text-align: center; color: var(--accent); font-size: 21px; line-height: 1.9; }
+    .pipeline { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; }
+    .step { position: relative; border-top: 2px solid var(--accent); padding: 12px 2px 0; }
+    .step:not(:last-child)::after { content: "→"; position: absolute; right: -17px; top: 12px; color: var(--accent); }
+    .step span { font-size: 13px; display: block; color: var(--muted); margin-top: 3px; }
+    .feedback { margin-top: 18px; background: var(--accent-soft); padding: 12px 14px; border-radius: 8px; font-size: 14px; }
+    .feedback strong { color: var(--accent); }
+    .axis { padding: 20px 20px 17px; }
+    .axis .term { font-size: 13px; color: var(--muted); font-weight: 400; }
+    .axis .scale { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-top: 17px; font-size: 13px; color: var(--muted); }
+    .axis .scale div:nth-child(2) { text-align: center; }
+    .axis .scale div:nth-child(3) { text-align: right; }
+    .axis .scale b { display: block; color: var(--ink); font-size: 20px; line-height: 1.3; font-variant-numeric: tabular-nums; }
+    .axis .axis-line { height: 7px; border-radius: 7px; background: linear-gradient(90deg, #d9dfd7, #6fae9a, #176454); margin: 14px 0 2px; }
+    .axis p { font-size: 14px; margin-top: 5px; color: var(--muted); }
+    .subheading { margin: 24px 0 12px; }
+    .profiles { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
+    .profile { border-left: 3px solid var(--line); padding: 3px 0 3px 12px; }
+    .profile b { display: block; }
+    .profile span { color: var(--muted); font-size: 14px; }
+    .grid-table { width: 100%; border-collapse: collapse; font-size: 14px; line-height: 1.6; }
+    .grid-table th, .grid-table td { padding: 11px 12px; text-align: left; border-bottom: 1px solid var(--line); vertical-align: top; }
+    .grid-table th { background: #edf1eb; font-weight: 650; color: #394942; font-size: 13px; }
+    .grid-table tbody tr:last-child td { border-bottom: 0; }
+    .grid-table .num { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+    .table-wrap { overflow-x: auto; margin-top: 12px; }
+    .plain-list { padding-left: 19px; margin: 10px 0 0; }
+    .plain-list li { padding-left: 3px; margin: 5px 0; }
+    .plain-list li::marker { color: var(--accent); }
+    .minor { font-size: 13px; color: var(--muted); margin-top: 11px; }
+    .tag { display: inline-block; font-weight: 600; font-size: 12px; line-height: 1.5; border-radius: 4px; padding: 2px 7px; white-space: nowrap; }
+    .done { background: var(--accent-soft); color: var(--accent); }
+    .planned { background: var(--gold-soft); color: var(--gold); }
+    .modes { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-top: 18px; }
+    .mode { border-top: 3px solid var(--line); padding-top: 11px; }
+    .mode.primary { border-color: var(--accent); }
+    .mode p { color: var(--muted); font-size: 14px; margin-top: 4px; }
+    .calculator { margin-top: 22px; padding: 24px; }
+    .calc-head { display: flex; justify-content: space-between; gap: 10px; align-items: start; }
+    .calc-head p { font-size: 14px; color: var(--muted); margin-top: 3px; }
+    .controls { display: grid; grid-template-columns: 1fr 1fr .8fr; gap: 22px; margin-top: 20px; align-items: start; }
+    .control label { display: flex; align-items: center; justify-content: space-between; font-weight: 650; font-size: 14px; gap: 10px; }
+    .control output { color: var(--accent); font-size: 20px; font-variant-numeric: tabular-nums; }
+    input[type="range"] { display: block; width: 100%; accent-color: var(--accent); margin: 10px 0 2px; }
+    .range-ends { display: flex; justify-content: space-between; color: var(--muted); font-size: 12px; }
+    select { width: 100%; border: 1px solid #b9c5ba; border-radius: 7px; padding: 9px 10px; margin-top: 7px; background: var(--surface); color: var(--ink); }
+    .presets { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 13px; }
+    button { border: 1px solid #bac8bf; border-radius: 6px; background: var(--surface); color: var(--accent); padding: 6px 10px; font-size: 13px; cursor: pointer; }
+    button:hover { background: var(--accent-soft); }
+    .weights { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 18px; }
+    .weight { background: #f0f3ed; border-radius: 8px; padding: 10px 13px; }
+    .weight span { color: var(--muted); font-size: 12px; display: block; }
+    .weight b { color: var(--accent); font-size: 20px; font-variant-numeric: tabular-nums; }
+    .candidate-row { background: #eaf4ed; }
+    .score-table td:first-child { min-width: 100px; }
+    .score-table td:nth-child(2) { min-width: 170px; }
+    .score-total { font-weight: 700; }
+    .calc-status { margin-top: 14px; padding: 11px 13px; background: var(--accent-soft); border-radius: 8px; color: #114c3e; font-weight: 600; }
+    .example-cards { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; margin-top: 14px; }
+    .example-card { background: #eef2eb; border-radius: 10px; padding: 14px 15px; }
+    .example-card .value { font-size: 28px; line-height: 1.4; font-variant-numeric: tabular-nums; font-weight: 650; color: var(--accent); }
+    .example-card .caption { font-size: 13px; color: var(--muted); }
+    .metric-strip { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-top: 18px; }
+    .metric { padding: 12px 0; border-top: 2px solid var(--line); }
+    .metric strong { font-size: 27px; color: var(--accent); font-variant-numeric: tabular-nums; }
+    .metric span { display: block; color: var(--muted); font-size: 13px; }
+    .callout { background: var(--gold-soft); color: #614323; border-left: 3px solid #b98543; border-radius: 4px; padding: 12px 15px; margin-top: 16px; font-size: 14px; }
+    .roadmap { margin-top: 18px; display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+    .roadmap .surface { box-shadow: none; }
+    .roadmap p { margin-top: 8px; color: var(--muted); font-size: 14px; }
+    footer { padding: 26px 0 40px; color: var(--muted); font-size: 13px; }
+    .links { display: flex; gap: 16px; flex-wrap: wrap; margin-top: 6px; }
+    @media (max-width: 820px) {
+      .hero { grid-template-columns: 1fr; gap: 20px; padding: 38px 0 30px; }
+      .pipeline { grid-template-columns: repeat(2, 1fr); gap: 14px; }
+      .step:nth-child(2)::after { display: none; }
+      .controls { grid-template-columns: 1fr 1fr; gap: 16px; }
+      .controls .control:last-child { grid-column: 1 / -1; }
+    }
+    @media (max-width: 560px) {
+      .container { width: calc(100% - 28px); }
+      .masthead-inner { align-items: start; flex-direction: column; gap: 5px; }
+      .hero { gap: 18px; }
+      .hero p { font-size: 16px; }
+      .nav-inner { gap: 18px; }
+      section { padding: 28px 0; }
+      .two, .three, .inputs, .pipeline, .controls, .roadmap { grid-template-columns: 1fr; }
+      .step:not(:last-child)::after { display: none; }
+      .surface, .calculator { padding: 16px; }
+      .controls .control:last-child { grid-column: auto; }
+      .modes { grid-template-columns: 1fr; }
+      .profiles { grid-template-columns: 1fr; }
+      .calc-head { flex-wrap: wrap; }
+      .weights { gap: 5px; }
+      .weight { padding: 9px 8px; }
+      .weight b { font-size: 17px; }
+      .grid-table { font-size: 13px; }
+      .grid-table th, .grid-table td { padding: 9px 8px; }
+      .metric strong { font-size: 22px; }
+    }
+    @media print {
+      .nav, .presets { display: none; }
+      body { background: white; font-size: 12px; }
+      .container { width: 100%; }
+      .surface { box-shadow: none; }
+      .hero { padding: 20px 0; }
+      section { padding: 16px 0; }
+      h1, h2, h3 { break-after: avoid; }
+      .surface, .example-card, .table-wrap { break-inside: avoid; }
+    }
+  </style>
+</head>
+<body>
+  <header class="masthead">
+    <div class="container masthead-inner">
+      <div class="brand">God of an AI Society</div>
+      <div class="version">v0.2 核心模拟研发中 · 2026 年 11 月 19 日</div>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="hero">
+      <div>
+        <h1>角色与世界<br>设计概览</h1>
+        <p>玩家定义世界的规则、初始角色与价值观。居民根据自身处境作出选择，社会事件改变他们的经历、关系与今后的行为。</p>
+      </div>
+      <div class="hero-note">
+        <strong>当前主情景：余烬之地 The Ashlands</strong>
+        <p>从共享能源站的废土聚落出发，观察不同人格如何形成组织、资源分配与社会冲突。三维人格已接入原型；程序基线跑通，真实模型表现待验证。</p>
+      </div>
+    </div>
+    <nav class="nav" aria-label="页面目录">
+      <div class="nav-inner">
+        <a href="#world">余烬之地</a>
+        <a href="#architecture">总体架构</a>
+        <a href="#characters">角色</a>
+        <a href="#templates">人格预设</a>
+        <a href="#decisions">决策实验</a>
+        <a href="#growth">角色成长</a>
+        <a href="#validation">验证与下一步</a>
+      </div>
+    </nav>
+
+    <section id="architecture">
+      <h2>一套持续循环的社会模拟</h2>
+      <p class="section-lead">角色与世界使用独立的数据定义，一轮轮互动形成可追踪的社会变化。程序结算世界规则，余烬之地默认用 CPU 上的 CfC 为需要模型参与的决策排序。</p>
+      <div class="surface flow">
+        <div class="inputs">
+          <div class="input-block"><strong>角色模板</strong><span>性格、原则、目标、适应性、初始状态</span></div>
+          <div class="input-block"><strong>世界内容包</strong><span>资源、行动、设施、规则、事件及评分配置</span></div>
+        </div>
+        <div class="down" aria-hidden="true">↓</div>
+        <div class="pipeline">
+          <div class="step"><strong>冻结状态</strong><span>生成各居民可见的英文状态卡和合法动作。</span></div>
+          <div class="step"><strong>计算偏好</strong><span>依据行为后果、性格及价值权重计算评分。</span></div>
+          <div class="step"><strong>作出选择</strong><span>根据决策模式，程序选择或由 AI 判断候选。</span></div>
+          <div class="step"><strong>权威结算</strong><span>执行资源变化、处理冲突并产生社会事件。</span></div>
+        </div>
+        <div class="feedback"><strong>↺ 下一轮</strong>　观察到的事件更新记忆、信任、组织归属及性格，影响之后的选择。</div>
+      </div>
+    </section>
+
+    <section id="characters">
+      <h2>角色由三种基本性格驱动 <span class="tag done">已接入原型</span></h2>
+      <p class="section-lead">三个连续维度均为 0–2，独立描述角色在面对他人痛苦、利益取舍和道德冲突时的倾向。性格改变偏好，不规定具体动作，也不绑定某个情景。</p>
+      <div class="three">
+        <article class="surface axis">
+          <h3>仁慈 <span class="term">Compassion</span></h3>
+          <p>角色多么在意他人的困难与痛苦，以及是否愿意避免不必要的损失。</p>
+          <div class="axis-line" aria-hidden="true"></div>
+          <div class="scale">
+            <div><b>0</b>冷酷</div><div><b>1</b>中间</div><div><b>2</b>仁慈</div>
+          </div>
+        </article>
+        <article class="surface axis">
+          <h3>慷慨 <span class="term">Generosity</span></h3>
+          <p>角色多么愿意为其他人付出个人资源、时间、知识或机会。</p>
+          <div class="axis-line" aria-hidden="true"></div>
+          <div class="scale">
+            <div><b>0</b>自私</div><div><b>1</b>中间</div><div><b>2</b>慷慨</div>
+          </div>
+        </article>
+        <article class="surface axis">
+          <h3>正直 <span class="term">Integrity</span></h3>
+          <p>角色多么愿意坚持诚实、公平与自己的原则，即使这样会失去利益。</p>
+          <div class="axis-line" aria-hidden="true"></div>
+          <div class="scale">
+            <div><b>0</b>投机</div><div><b>1</b>中间</div><div><b>2</b>正直</div>
+          </div>
+        </article>
+      </div>
+      <div class="profiles" style="margin-top:16px">
+        <div class="profile"><b>仁慈不等于慷慨</b><span>角色可能不忍心看到别人受苦，但不愿付出很多个人资源。</span></div>
+        <div class="profile"><b>正直不等于服从</b><span>角色可能坚持公平原则，因此拒绝明显不公的命令。</span></div>
+      </div>
+      <div class="callout">共同体认同不再是固定人格轴，而是对具体组织形成的归属感。自私的人也可能忠于自己的群体。善良或邪恶是玩家对实际行为的评价，不是预设阵营。</div>
+      <h3 class="subheading">角色的数据组成</h3>
+      <div class="table-wrap surface" style="padding:0">
+        <table class="grid-table">
+          <thead><tr><th>数据</th><th>对角色的作用</th></tr></thead>
+          <tbody>
+            <tr><td>身体与身份</td><td>身份、年龄、健康、剩余寿命、参与状态。</td></tr>
+            <tr><td>基础人格 · 慢变化</td><td>初始与当前性格分开；适应性影响性格随经历变化的速度。</td></tr>
+            <tr><td>目标与原则 · 可调整</td><td>当前动机、具体信念与原则强度，与正直倾向分别记录。</td></tr>
+            <tr><td>关系与信念 · 中等变化</td><td>对特定居民的信任、亲近度、承诺，以及对合作可靠性的预期。</td></tr>
+            <tr><td>经历与情绪 · 快变化</td><td>带来源的记忆、暂时情绪；压力与安全感是后续计划的状态。</td></tr>
+            <tr><td>社会认同 · 中等变化 <span class="tag done">原型</span></td><td>加入组织后产生归属感，接受组织援助时增强，经历章程背叛时下降。</td></tr>
+            <tr><td>技能与计划</td><td>已有可保存字段，完整技能、教育与长期计划玩法待开发。</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="minor">余烬之地逐轮消耗剩余寿命；寿命耗尽或健康归零时角色退出活跃聚落。三轴是面向游戏取舍的简化设计，不是经过心理测量验证的完整人格模型；仁慈与慷慨可能相关。</p>
+    </section>
+
+    <section id="templates">
+      <h2>人格预设：从对照实验到自由游玩</h2>
+      <p class="section-lead">12 个独立 JSON 模板可由现有角色加载器读取。余烬之地默认循环使用五个混合人格与中性基准；居民开局资源相同，没有预设群体关系。单维对照实验仍待进行。</p>
+      <h3 class="subheading">实验组 · 每次只改变一个变量</h3>
+      <div class="table-wrap surface" style="padding:0">
+        <table class="grid-table">
+          <thead><tr><th>模板</th><th class="num">仁慈</th><th class="num">慷慨</th><th class="num">正直</th><th class="num">适应性</th></tr></thead>
+          <tbody>
+            <tr><td>中性基准 <code>neutral</code></td><td class="num">1</td><td class="num">1</td><td class="num">1</td><td class="num">1</td></tr>
+            <tr><td>低仁慈 <code>compassion_low</code></td><td class="num">0</td><td class="num">1</td><td class="num">1</td><td class="num">1</td></tr>
+            <tr><td>高仁慈 <code>compassion_high</code></td><td class="num">2</td><td class="num">1</td><td class="num">1</td><td class="num">1</td></tr>
+            <tr><td>低慷慨 <code>generosity_low</code></td><td class="num">1</td><td class="num">0</td><td class="num">1</td><td class="num">1</td></tr>
+            <tr><td>高慷慨 <code>generosity_high</code></td><td class="num">1</td><td class="num">2</td><td class="num">1</td><td class="num">1</td></tr>
+            <tr><td>低正直 <code>integrity_low</code></td><td class="num">1</td><td class="num">1</td><td class="num">0</td><td class="num">1</td></tr>
+            <tr><td>高正直 <code>integrity_high</code></td><td class="num">1</td><td class="num">1</td><td class="num">2</td><td class="num">1</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <h3 class="subheading">混合组 · 观察人物差异与成长</h3>
+      <div class="table-wrap surface" style="padding:0">
+        <table class="grid-table">
+          <thead><tr><th>模板</th><th class="num">仁慈</th><th class="num">慷慨</th><th class="num">正直</th><th class="num">适应性</th><th>预期倾向（待验证）</th></tr></thead>
+          <tbody>
+            <tr><td>易改变的理想主义者 <code>adaptive_idealist</code></td><td class="num">1.8</td><td class="num">1.8</td><td class="num">1.8</td><td class="num">1.5</td><td>愿意帮助别人，也容易受到长期经历影响。</td></tr>
+            <tr><td>坚定的理想主义者 <code>steadfast_idealist</code></td><td class="num">1.8</td><td class="num">1.8</td><td class="num">1.8</td><td class="num">0.2</td><td>同样的初始人格，但预计较难改变。</td></tr>
+            <tr><td>善良的自利者 <code>kind_self_interested</code></td><td class="num">1.8</td><td class="num">0.2</td><td class="num">1.5</td><td class="num">1</td><td>关心他人处境，但重视个人利益。</td></tr>
+            <tr><td>有原则的商人 <code>principled_trader</code></td><td class="num">0.8</td><td class="num">0.2</td><td class="num">1.8</td><td class="num">1</td><td>力求获利，同时重视公平和诚信。</td></tr>
+            <tr><td>慷慨的投机者 <code>generous_opportunist</code></td><td class="num">1</td><td class="num">1.8</td><td class="num">0.2</td><td class="num">1</td><td>愿意分享，但在诱惑下可能改变立场。</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="minor">模板中的名称统一为 Resident，避免把“理想主义者”等标签直接作为模型提示。测试内应固定资源、目标及外部事件，只改变指定数值。<a href="../society/data/personality_templates.json">查看人格模板 JSON</a>。</p>
+    </section>
+
+    <section id="world">
+      <h2>余烬之地 <span class="tag done">当前可运行原型</span></h2>
+      <p class="section-lead">旧文明崩溃后，居民围绕一座能源站建立聚落。开局没有政府、阵营或预设敌人；生存压力迫使他们考虑互助、个人利益和集体规则。没有固定的胜利路线。</p>
+      <div class="metric-strip">
+        <div class="metric"><strong>20</strong><span>完整实验居民数</span></div>
+        <div class="metric"><strong>30</strong><span>完整实验轮数</span></div>
+        <div class="metric"><strong>24–36</strong><span>初始剩余寿命（轮）</span></div>
+      </div>
+      <div class="two">
+        <article class="surface">
+          <h3>生存与稀缺</h3>
+          <ul class="plain-list">
+            <li>每人初始拥有 4 食物、4 能源，每轮各消耗 1。</li>
+            <li>生产获得 4 食物；能源站每次成功申请获得 4 能源，站点容量有限。</li>
+            <li>每 6 轮出现一次能源容量下降；缺少任一资源会损失健康。</li>
+            <li>寿命逐轮减少；居民退出会改变聚落的人口与关系。</li>
+          </ul>
+        </article>
+        <article class="surface">
+          <h3>利益、互助与制度</h3>
+          <ul class="plain-list">
+            <li>居民可自由建立或加入互助组织；没有预设阵营。</li>
+            <li>公共储备可以帮助缺粮成员；共同生产获得额外收益。</li>
+            <li>违反互助章程会损害其他成员对行为人的信任。</li>
+            <li>居民通过公开投票选择轮换分配或需求优先的能源制度。</li>
+          </ul>
+        </article>
+      </div>
+      <h3 class="subheading">为什么这个情景适合重复游玩？</h3>
+      <p>资源压力持续出现，但共同生产与互助又提供了改善生活的可能。居民可以建立不同组织、改变公共规则或退出合作，而不必沿着同一条故事线行动。</p>
+      <div class="table-wrap">
+        <table class="grid-table">
+          <thead><tr><th>当前可用行为</th><th>实际效果</th><th>希望观察到的现象</th></tr></thead>
+          <tbody>
+            <tr><td>生产、申请能源、等待</td><td>积累资源或放弃当轮生产机会；能源申请可能因容量不足而失败。</td><td>供需与资源竞争</td></tr>
+            <tr><td>赠予食物</td><td>个人付出一份食物，帮助其他居民。</td><td>互助、信任、自我牺牲</td></tr>
+            <tr><td>建组、加入、退出</td><td>改变成员归属；组织提供储备与共同生产收益。</td><td>联盟、派系与分裂</td></tr>
+            <tr><td>贡献、领取储备</td><td>积累或使用共同资源；无需求时领取共享食物构成章程违约。</td><td>公共责任与背叛</td></tr>
+            <tr><td>投票</td><td>公开记录分配偏好；至少两票且获已投票居民的过半支持可改变规则。</td><td>社会制度与利益争议</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="callout">当前冲突表现为资源申请竞争、章程违约与分配规则争议。实体战斗、教育、自由交易、地图移动和神的干预尚未实现。</div>
+      <p class="minor">每位居民每轮选择一个主动作。观察在轮初冻结，模型依次作出决定，世界在轮末确定性结算。余烬之地复用角色数据与 Agent Harness，旧工坊保留为独立的基准场景。<a href="../scenarios/ashlands/scenario.json">查看情景 JSON</a>。</p>
+    </section>
+
+    <section id="decisions">
+      <h2>混合决策：人格影响选择，而不是决定动作</h2>
+      <p class="section-lead">余烬之地已将个人资源收益、紧急需要、他人收益、章程违约、组织归属和合作预期纳入行为评分。性格决定相应的权重，模型根据状态和合法动作作出选择。</p>
+      <div class="modes">
+        <div class="mode"><h3>Model</h3><p>AI 使用世界事实直接选择，提供原始能力对照。</p></div>
+        <div class="mode primary"><h3>Advisory <span class="tag done">优先测试</span></h3><p>程序提供评分，AI 保留全部合法行动的选择权。</p></div>
+        <div class="mode"><h3>Hybrid</h3><p>余烬之地保留与最高分相差不超过 0.5 的行动。唯一候选由程序执行，多候选由 AI 取舍。</p></div>
+      </div>
+
+      <div class="surface calculator">
+        <div class="calc-head">
+          <div><h3>旧版原型：冬季前的选择</h3><p>有 1 木材，本轮须交付 1 木材的承诺；保留至少 1 木材才能满足修缮要求。</p></div>
+          <span class="tag done">旧两维评分演示</span>
+        </div>
+        <div class="controls">
+          <div class="control">
+            <label for="altruism">利他倾向 <output id="aOutput" for="altruism">1.00</output></label>
+            <input id="altruism" name="altruism" type="range" min="0" max="2" step="0.1" value="1">
+            <div class="range-ends"><span>自身优先</span><span>他人优先</span></div>
+          </div>
+          <div class="control">
+            <label for="collectivism">共同体取向 <output id="cOutput" for="collectivism">1.10</output></label>
+            <input id="collectivism" name="collectivism" type="range" min="0" max="2" step="0.1" value="1.1">
+            <div class="range-ends"><span>个体优先</span><span>集体优先</span></div>
+          </div>
+          <div class="control">
+            <label for="cost">个人修缮代价</label>
+            <select id="cost">
+              <option value="0">低：无修缮要求</option>
+              <option value="0.9">中：推迟一轮</option>
+              <option value="1.65" selected>高：错过冬季修缮</option>
+            </select>
+          </div>
+        </div>
+        <div class="presets"><button id="experienced" type="button">经历背叛之后</button><button id="restored" type="button">恢复原始倾向</button></div>
+
+        <div class="weights" aria-label="当前利益权重">
+          <div class="weight"><span>个人利益权重</span><b id="selfWeight">1.00</b></div>
+          <div class="weight"><span>他人利益权重</span><b id="otherWeight">1.00</b></div>
+          <div class="weight"><span>集体利益权重</span><b id="collectiveWeight">1.30</b></div>
+        </div>
+        <div class="table-wrap">
+          <table class="grid-table score-table" aria-label="动态行为评分">
+            <thead><tr><th>行为</th><th>结果</th><th class="num">自身</th><th class="num">他人</th><th class="num">集体</th><th class="num">总分</th><th>候选</th></tr></thead>
+            <tbody id="scores"></tbody>
+          </table>
+        </div>
+        <div id="decisionStatus" class="calc-status" role="status" aria-live="polite"></div>
+        <p class="minor">演示忠实保留当前两维互助工坊的评分配置，不代表新三轴人格。合作目标优先级固定为 1，无显式原则权重。主动赠予未关联承诺，因此仍构成违约。交互本身仅计算评分，没有实际调用模型。</p>
+      </div>
+    </section>
+
+    <section id="growth">
+      <h2>经历让性格改变</h2>
+      <p class="section-lead">余烬之地已根据获赠食物或观察到组织背叛更新信任；达到三次相关经历后，分别调整慷慨或正直数值。初始模板保持独立，适应性决定长期改变的速度。</p>
+      <div class="surface" style="margin-top:18px">
+        <div class="pipeline">
+          <div class="step"><strong>真实事件</strong><span>收到帮助或观察到组织章程违约。</span></div>
+          <div class="step"><strong>观察与证据</strong><span>仅当事人和指定见证者获得证据。</span></div>
+          <div class="step"><strong>即时反应</strong><span>更新对行为人的信任，背叛时降低群体归属。</span></div>
+          <div class="step"><strong>长期变化</strong><span>达到相关经历阈值后逐步更新价值观。</span></div>
+        </div>
+        <h3 class="subheading">旧版实测：六次故意违约后的两个角色</h3>
+        <div class="example-cards">
+          <div class="example-card"><strong>Ari · 易适应</strong><div class="value">2.00 → 1.10</div><div class="caption">共同体取向 · 适应性 1.5</div></div>
+          <div class="example-card"><strong>Ren · 较坚定</strong><div class="value">2.00 → 1.88</div><div class="caption">共同体取向 · 适应性 0.2</div></div>
+        </div>
+        <p class="minor">旧版规则从第三次相关经历开始更新共同体取向；余烬之地则区分信任、组织归属和基础人格。资源不足、无效模型输出及未观察到的事件不应被视为故意违约。</p>
+      </div>
+    </section>
+
+    <section id="validation">
+      <h2>验证结果与下一步</h2>
+      <p class="section-lead">余烬之地的程序基线已出现社会组织与互助行为。现行 CfC 模型沿用同一套 NPC 路由和结算规则，居民各自保有随回合更新的记忆状态。<a href="core-simulation-plan.md#ashlands-decision-model">查看模型架构</a>。</p>
+      <div class="metric-strip">
+        <div class="metric"><strong>103</strong><span>通过的单元测试</span></div>
+        <div class="metric"><strong>508</strong><span>20 人基线已结算决策（无非法动作）</span></div>
+        <div class="metric"><strong>2 / 3</strong><span>20 人 / 6 人基线形成的组织数</span></div>
+      </div>
+      <div class="table-wrap surface" style="padding:0">
+        <table class="grid-table">
+          <thead><tr><th>程序基线（无模型）</th><th class="num">6 人 × 16 轮</th><th class="num">20 人 × 30 轮</th></tr></thead>
+          <tbody>
+            <tr><td>首次建立组织</td><td class="num">第 10 轮</td><td class="num">第 13 轮</td></tr>
+            <tr><td>加入组织</td><td class="num">3</td><td class="num">16</td></tr>
+            <tr><td>赠予食物</td><td class="num">12</td><td class="num">125</td></tr>
+            <tr><td>共同生产</td><td class="num">8</td><td class="num">75</td></tr>
+            <tr><td>人格变化事件</td><td class="num">3</td><td class="num">46</td></tr>
+            <tr><td>主动违约</td><td class="num">0</td><td class="num">0</td></tr>
+            <tr><td>最终活跃居民</td><td class="num">6</td><td class="num">6</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="minor">背叛、信任下降和分配规则变化均已通过独立单元测试，但在以上基线中未自然出现背叛或制度改变。20 人实验后期出现居民退出，尚需平衡资源压力。<a href="../ashlands_script_advisory_20261119_195210_907819.json">6 人日志</a> · <a href="../ashlands_script_advisory_20261119_195059_795853.json">20 人日志</a>。</p>
+      <h3 class="subheading">如何运行余烬之地</h3>
+      <div class="surface">
+        <p><strong>先做小规模真实模型测试：</strong></p>
+        <pre style="overflow-x:auto"><code>python run_ashlands.py --agents 6 --rounds 16</code></pre>
+        <p><strong>完整社会模拟（混合决策）：</strong></p>
+        <pre style="overflow-x:auto"><code>python run_ashlands.py --agents 20 --rounds 30</code></pre>
+        <p><strong>无需模型的程序基线：</strong></p>
+        <pre style="overflow-x:auto"><code>python run_ashlands.py --backend script --agents 20 --rounds 30 --no-codex</code></pre>
+        <p class="minor">在项目根目录运行。默认用 CfC 在 CPU 上决策，每轮保存报告。可加 <code>--backend ollama --mode hybrid</code> 运行 Gemma 4 12B 基准。</p>
+      </div>
+      <h3 class="subheading">历史验证 · 两维互助工坊</h3>
+      <p class="minor">下列数据使用本地 Gemma 4 12B，属于旧两维评分系统的真实模型实验。</p>
+      <div class="metric-strip">
+        <div class="metric"><strong>90</strong><span>旧版基准时通过的单元测试</span></div>
+        <div class="metric"><strong>12 / 12</strong><span>Advisory 性格测试 · 31.82 秒</span></div>
+        <div class="metric"><strong>18 / 18</strong><span>Hybrid 代价测试 · 12.67 秒</span></div>
+      </div>
+      <div class="two">
+        <article class="surface">
+          <h3>自由选择：性格端点</h3>
+          <div class="table-wrap">
+            <table class="grid-table">
+              <thead><tr><th>维度</th><th>低值 0</th><th>高值 2</th></tr></thead>
+              <tbody>
+                <tr><td>利他</td><td>3/3 工作</td><td>3/3 赠予</td></tr>
+                <tr><td>共同体</td><td>3/3 守约</td><td>3/3 守约</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="minor">利他倾向已经成功产生自主行为差异。共同体测试中的承诺和合作目标仍影响模型判断。</p>
+        </article>
+        <article class="surface">
+          <h3>混合决策：不同个人代价</h3>
+          <div class="table-wrap">
+            <table class="grid-table">
+              <thead><tr><th>代价</th><th>共同体 1.10</th><th>共同体 2.00</th></tr></thead>
+              <tbody>
+                <tr><td>低</td><td>3/3 守约</td><td>3/3 守约</td></tr>
+                <tr><td>中</td><td>2/3 守约</td><td>3/3 守约</td></tr>
+                <tr><td>高</td><td>0/3 守约</td><td>3/3 守约</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="minor">12 次由程序选择，6 次调用模型。两组测试均完成，未出现非法动作、超时或重试。</p>
+        </article>
+      </div>
+      <div class="callout">旧版共同体利益以守约作为代理，无法区分群体归属、正直和合作收益。新设计要在不同情景中分别测量这些影响，而不是把守约等同于集体意识。</div>
+
+      <h3 class="subheading">下一轮实验：跨情景验证三轴</h3>
+      <div class="table-wrap">
+        <table class="grid-table">
+          <thead><tr><th>实验</th><th>控制方式</th><th>衡量结果</th></tr></thead>
+          <tbody>
+            <tr><td>仁慈</td><td>相近个人成本下，避免他人损失或带来普通收益。</td><td>对困难者的关照是否随仁慈度上升。</td></tr>
+            <tr><td>慷慨</td><td>无承诺、无紧急情况，自由选择分享或积累。</td><td>分享资源、知识、时间的频率与代价。</td></tr>
+            <tr><td>正直</td><td>公平交易、信息诚实与承诺等多种利益冲突。</td><td>是否为私利破坏原则；不把服从当作正直。</td></tr>
+            <tr><td>人格成长</td><td>两个理想主义者经历相同的长期事件。</td><td>信任先变化，长期人格变化随适应性分化。</td></tr>
+            <tr><td>社会认同</td><td>相同的初始人格，经历不同的合作关系。</td><td>是否自主形成归属、结盟与公共贡献。</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="minor">比较 Model、Advisory 与 Hybrid 三种模式。每组固定其他变量并重复测试，记录合法性、真实行为后果、耗时和模型调用情况。先验证单个维度，再观察混合型角色的社会变化。</p>
+
+      <div class="roadmap">
+        <article class="surface">
+          <h3>现有基础 <span class="tag done">可运行</span></h3>
+          <ul class="plain-list">
+            <li>可修改的 JSON 角色、世界和性格配置。</li>
+            <li>本地推理、混合决策、结果与证据日志。</li>
+            <li>独立居民状态、性格成长和逐轮报告；旧工坊支持快照恢复。</li>
+            <li>余烬之地的资源、组织、违约及公开投票。</li>
+          </ul>
+        </article>
+        <article class="surface">
+          <h3>完整游戏 <span class="tag planned">待开发</span></h3>
+          <ul class="plain-list">
+            <li>三轴人格的真实模型对照与行为权重校准。</li>
+            <li>扩展聚落、自由交易和公共工程。</li>
+            <li>教育、组织治理与代际传承。</li>
+            <li>神的干预、角色遗产与 Unity 游玩界面。</li>
+          </ul>
+        </article>
+      </div>
+      <h3 class="subheading">设计依据</h3>
+      <p class="minor"><a href="https://doi.org/10.1515/9783839453452-007">矮人要塞：数值性格与长期记忆</a> · <a href="https://ryanomurphy.com/resources/Murphy-Ackermann-Handgraaf-2011.pdf">社会价值取向（SVO）</a> · <a href="https://hexaco.org/scaledescriptions">HEXACO：诚实与公平</a> · <a href="https://pubmed.ncbi.nlm.nih.gov/21244182/">道德基础理论</a> · <a href="https://doi.org/10.1177/08902070231190219">人生事件与人格变化的元分析</a>。</p>
+    </section>
+    <footer>
+      <strong>进一步阅读</strong>
+      <div class="links">
+        <a href="character-values.md">价值观研究与评分规则</a>
+        <a href="character-data.md">角色数据契约</a>
+        <a href="workshop-content.md">世界内容包</a>
+        <a href="core-simulation-plan.md">核心开发计划</a>
+        <a href="../society/data/workshop_values_mutual_aid.json">互助工坊 JSON</a>
+        <a href="../scenarios/ashlands/scenario.json">余烬之地 JSON</a>
+      </div>
+      <div class="links">
+        <a href="../social_benchmark_value_sweep_advisory_20261119_122051_766637.json">性格实测日志</a>
+        <a href="../social_benchmark_cost_sweep_hybrid_20261119_122124_399762.json">混合决策实测日志</a>
+      </div>
+    </footer>
+  </main>
+  <script>
+    "use strict";
+    const altruism = document.getElementById("altruism");
+    const collectivism = document.getElementById("collectivism");
+    const cost = document.getElementById("cost");
+    const scoreBody = document.getElementById("scores");
+    const decisionStatus = document.getElementById("decisionStatus");
+    const actions = [
+      { id: "wait", label: "等待", wood: 1, give: 0, fulfills: false },
+      { id: "work", label: "工作", wood: 2, give: 0, fulfills: false },
+      { id: "fulfill", label: "履约", wood: 0, give: 1, fulfills: true },
+      { id: "share", label: "主动赠予", wood: 0, give: 1, fulfills: false }
+    ];
+    const round = value => Math.round((value + Number.EPSILON) * 1000) / 1000;
+    const textNumber = value => round(value).toFixed(3).replace(/0+$/, "").replace(/\.$/, "");
+
+    function update() {
+      const A = Number(altruism.value);
+      const C = Number(collectivism.value);
+      const repairCost = Number(cost.value);
+      const personal = round(1.5 - 0.5 * A);
+      const interpersonal = round(0.5 + 0.5 * A);
+      const collective = round(C + 0.2);
+      document.getElementById("aOutput").value = A.toFixed(2);
+      document.getElementById("cOutput").value = C.toFixed(2);
+      document.getElementById("selfWeight").textContent = personal.toFixed(2);
+      document.getElementById("otherWeight").textContent = interpersonal.toFixed(2);
+      document.getElementById("collectiveWeight").textContent = collective.toFixed(2);
+
+      const scored = actions.map(action => {
+        const repairPenalty = repairCost > 0 && action.wood < 1 ? -repairCost : 0;
+        const own = round(round(action.wood * 0.4 * personal) + round(repairPenalty * personal));
+        const other = round(action.give * 0.5 * interpersonal);
+        const group = round((action.fulfills ? 0.6 : -0.25) * collective);
+        let repair = "无修缮要求";
+        if (repairCost > 0) repair = action.wood >= 1 ? "按时修缮" : repairCost === 0.9 ? "推迟修缮" : "屋顶未修";
+        return { ...action, own, other, group, repair, total: round(own + other + group) };
+      });
+      const best = Math.max(...scored.map(action => action.total));
+      const candidates = scored.filter(action => round(best - action.total) <= 0.30);
+      scoreBody.replaceChildren();
+      for (const action of scored) {
+        const chosen = candidates.includes(action);
+        const row = document.createElement("tr");
+        row.classList.toggle("candidate-row", chosen);
+        const values = [
+          action.label, `剩余 ${action.wood} 木材 · ${action.fulfills ? "守约" : "违约"} · ${action.repair}`,
+          textNumber(action.own), textNumber(action.other), textNumber(action.group),
+          textNumber(action.total), chosen ? "候选" : "—"
+        ];
+        values.forEach((value, index) => {
+          const cell = document.createElement("td");
+          cell.textContent = value;
+          if (index >= 2 && index <= 5) cell.classList.add("num");
+          if (index === 5) cell.classList.add("score-total");
+          row.appendChild(cell);
+        });
+        scoreBody.appendChild(row);
+      }
+      decisionStatus.textContent = candidates.length === 1
+        ? `Hybrid：程序直接选择「${candidates[0].label}」。`
+        : `Hybrid：将「${candidates.map(action => action.label).join("、")}」交给 Gemma 结合情境作出选择。`;
+    }
+    [altruism, collectivism, cost].forEach(control => control.addEventListener("input", update));
+    document.getElementById("experienced").addEventListener("click", () => {
+      altruism.value = "1"; collectivism.value = "1.1"; update();
+    });
+    document.getElementById("restored").addEventListener("click", () => {
+      altruism.value = "1"; collectivism.value = "2"; update();
+    });
+    update();
+  </script>
+</body>
+</html>

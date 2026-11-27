@@ -1,0 +1,6 @@
+{
+    "name": "AISociety.Replay.Tests",
+    "references": ["AISociety.Replay", "UnityEngine.UI"],
+    "includePlatforms": ["Editor"],
+    "optionalUnityReferences": ["TestAssemblies"]
+}

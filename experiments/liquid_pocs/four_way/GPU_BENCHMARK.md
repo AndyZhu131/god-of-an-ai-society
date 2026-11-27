@@ -1,0 +1,19 @@
+# Paired 40-round GPU benchmark
+
+Run from the AI Society repository root with the existing venv and local Ollama service. Supply a new output directory. Launch the runner when the GPU is idle and use a separate session for tests so test activity stays outside the measurements.
+
+```bash
+experiments/liquid_pocs/.venv/Scripts/python.exe -X utf8 -u -m experiments.liquid_pocs.four_way.gpu_benchmark --out experiments/liquid_pocs/out/gpu40-seed61 --panel
+```
+
+The runner uses seed 61 and the existing D checkpoint and A Gemma settings. D plays first. It prepares the same decision frames and lets the same engine and NPC routes resolve events. If Gemma already occupies memory, the wrapper sends its normal `keep_alive=0` request and checks `/api/ps` again before starting D. Baseline windows are three seconds, post-run windows are two seconds, and A's load-only warmup has its own phase. Both games target 40 settled rounds and retain the authoritative stop when the active population reaches zero. The comparison checks the shared initial-world hash. The existing round and attempt journals retain partial work and the exact outcome of a provider failure.
+
+`gpu-raw.csv` holds the unchanged timestamped NVIDIA samples for the first GPU, NVIDIA's requested polling interval of 100 ms, with raw columns `timestamp,memory.used,utilization.gpu,power.draw,temperature.gpu`. `phase-markers.jsonl` records the epoch boundaries, monotonic wall clock, and Python CPU counters. `python-ram.csv` records Windows working-set samples alongside received GPU rows. `telemetry.json` interprets NVIDIA's local timestamps with the captured UTC offset, records actual median cadence, rejected rows, missing values, and occupancy snapshots, and computes phase statistics. Game wall time includes the Python runner, all decisions, and durable journals. The matched panel runs after GPU measurement and permits at most three fresh Gemma requests on D contexts, under the original provider retry policy.
+
+Device means use trapezoidal time weighting over valid adjacent samples. Energy clips the trapezoids to the phase edges and skips missing power readings or sample gaps longer than 350 ms. It reports energy over covered time and the coverage fraction. The optional idle-adjusted figure subtracts baseline mean device power over the same covered time. The idle reference can drift. NVIDIA reports board-wide samples under WDDM, with rendering and other device activity included. Process visibility is limited. These measurements are separate from total workstation power and Ollama-specific energy. The Windows Python working-set peak is sampled for the experiment process only. Python CPU time excludes Ollama and sampler subprocesses. Short D runs have limited samples, and viewer-related GPU activity and sensor averaging can have a large relative effect on sub-second and few-second measurements.
+
+`comparison-040.json` contains journal-derived outcomes, inference statistics, resource normalization, and any common prefix if a mode ends early. `D-history-ablation.json` tests prior memory on fixed observed histories. `panel.json` contains original or reproduced choices on the same visible candidate list and prior state. It keeps A's actual explanation separate from D's numeric ranking. The independent action screen measures legality and concrete grounding constraints. Survival, deprivation, commitments, and cooperation are reviewed using settled event IDs.
+
+```bash
+experiments/liquid_pocs/.venv/Scripts/python.exe -X utf8 -m unittest experiments.liquid_pocs.four_way.test_gpu_telemetry experiments.liquid_pocs.four_way.test_long_horizon experiments.liquid_pocs.four_way.test_four_way experiments.liquid_pocs.test_liquid_pocs test_agents test_ashlands test_ashlands_governance test_ashlands_resource_points test_ashlands_social_dynamics test_ashlands_live
+```

@@ -1,0 +1,35 @@
+{
+  "name": "Orchard Commons",
+  "displayLabels": [
+    {"id": "compassion", "en": "Compassion", "zh": "仁慈"},
+    {"id": "generosity", "en": "Generosity", "zh": "慷慨"},
+    {"id": "integrity", "en": "Integrity", "zh": "正直"},
+    {"id": "independent", "en": "Independent residents", "zh": "独立居民"},
+    {"id": "open", "en": "Open", "zh": "对外开放救助"},
+    {"id": "members", "en": "Members", "zh": "仅救助成员"},
+    {"id": "growers", "zh": "果园种植合作社"}
+  ],
+  "population": 5,
+  "rounds": 3,
+  "questions": [
+    {
+      "id": "orchard-independents",
+      "lens": "independent_survival",
+      "label": {"en": "Can an Orchard independent stay unaffiliated and survive?", "zh": "果园的独立居民能不加入任何组织并存活吗？"}
+    }
+  ],
+  "starting_stock": 4,
+  "consumption": 1,
+  "production": 4,
+  "station_yield": 4,
+  "residents_per_station_slot": 4,
+  "shortage_interval": 6,
+  "starting_health": 3,
+  "lifespan": [24, 36],
+  "group_start_cost": 1,
+  "group_work_bonus": 1,
+  "experience_threshold": 3,
+  "experience_step": 0.08,
+  "choice_margin": 0.5,
+  "templates": ["adaptive_idealist", "steadfast_idealist", "kind_self_interested", "principled_trader", "neutral"]
+}

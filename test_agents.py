@@ -99,6 +99,23 @@ class AgentHarnessTests(unittest.TestCase):
         self.assertEqual(trace["decision"]["reason"], "I can wait.")
         self.assertNotIn("provider-internal text", json.dumps(trace))
 
+    def test_leader_limit_and_server_timing_are_recorded(self):
+        turn = Commons(2).snapshot("P01")
+        policy = OllamaPolicy(think=True, num_predict=2048, timeout=600)
+        truncated = {"message": {"content": ""}, "done_reason": "length", "total_duration": 2_000_000_000,
+                     "eval_duration": 1_800_000_000}
+        valid = {"message": {"content": '{"action_id":"wait","message":"","reason":"Wait."}'},
+                 "done_reason": "stop", "total_duration": 1_000_000_000, "eval_duration": 700_000_000}
+        with patch.object(policy, "chat", side_effect=[truncated, valid]):
+            self.assertEqual(policy(turn).action_id, "wait")
+        self.assertEqual(policy.build_request(turn)["options"]["num_predict"], 2048)
+        self.assertEqual(OllamaPolicy(think=True).build_request(turn)["options"]["num_predict"], 768)
+        self.assertEqual(policy.timeout, 600)
+        self.assertEqual(policy.stats.timed_responses, 2)
+        self.assertEqual(policy.stats.total_duration_ns, 3_000_000_000)
+        self.assertEqual(policy.stats.eval_duration_ns, 2_500_000_000)
+        self.assertEqual(policy.stats.length_limited, 1)
+
 
 if __name__ == "__main__":
     unittest.main()

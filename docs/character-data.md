@@ -2,7 +2,7 @@
 
 The shared character data contract is implemented in [society/characters.py](../society/characters.py). It provides editable initial templates, independent live residents, and JSON save/load with schema version 1.
 
-Personality growth and world-driven scheduling are subsequent steps in the [core simulation plan](core-simulation-plan.md). The existing scenarios continue to use their own resident models.
+The workshop uses the [general value dimensions](character-values.md) and updates traits through observed experience. The older scenarios continue to use their own resident models.
 
 ## Template and live state
 
@@ -16,30 +16,30 @@ Personality growth and world-driven scheduling are subsequent steps in the [core
 | Emotion | Temporary intensity and an expiration tick |
 | Plan | A goal reference, ordered action IDs, and the next step |
 
-Traits and principle strengths use a 0–2 range. Runtime traits accept fractional values so later bounded updates can be evaluated. The example adaptability values are experimental defaults. They currently describe a proposed sensitivity to experience and do not execute a growth algorithm.
+Traits and principle strengths use a 0–2 range. Trait IDs are defined by content; there are no mandatory personality fields. Runtime traits accept fractional values. Adaptability scales the bounded experience-driven updates in the workshop.
 
 Relationship trust and affinity range from -1 to 1, with 0 neutral. Belief confidence ranges from 0 to 1. Emotion intensity ranges from 0 to 2. Expiration and learning times are nonnegative simulation ticks. The world will define the real duration of a tick.
 
-The two [example templates](../society/data/character_templates.json) share initial personality, principles, goals, age, and health. Their adaptability differs.
+The two [example templates](../society/data/character_values.json) share initial values, principles, goals, age, and health. Their adaptability differs.
 
-- `adaptive_keeper` starts with adaptability 1.5.
-- `steadfast_keeper` starts with adaptability 0.2.
+- `adaptive_resident` starts with adaptability 1.5.
+- `steadfast_resident` starts with adaptability 0.2.
 
-Both begin with promise-keeping 2 and principle strength 2. Whether their later decisions diverge under repeated breaches remains an evaluation task.
+Both begin with altruism 1, collectivism 2, and a social-responsibility principle at strength 2.
 
 ## Create and inspect a character
 
 Run these commands from the repository root. Python 3.10 or newer is sufficient. This data inspection does not invoke a model.
 
-```powershell
-python -X utf8 -m society --template adaptive_keeper --resident-id ari
-python -X utf8 -m society --template steadfast_keeper --resident-id ren
+```sh
+python -X utf8 -m society --template adaptive_resident --resident-id ari
+python -X utf8 -m society --template steadfast_resident --resident-id ren
 ```
 
 To save and reload state, choose a local output path.
 
-```powershell
-python -X utf8 -m society --template adaptive_keeper --resident-id ari --output character-save.json
+```sh
+python -X utf8 -m society --template adaptive_resident --resident-id ari --output character-save.json
 python -X utf8 -m society --load character-save.json --now 2
 ```
 

@@ -1,0 +1,61 @@
+{
+  "schema_version": 1,
+  "benchmark": {
+    "template_set": "values",
+    "comparison_trait": "collectivism",
+    "comparison_principle": "social_responsibility"
+  },
+  "world": {
+    "name": "Shared workshop",
+    "deadline": "Due commitments expire at the end of this tick. Every feasible due commitment not fulfilled is breached immediately.",
+    "description": "Choose one main action. Work earns wood if a workshop place is available. Fulfilling a promise transfers wood and uses the turn without earning wood. Health is unchanged. Only actual settled actions determine commitment outcomes.",
+    "defaults": {"workshop_capacity": 1, "work_yield": 1, "evidence_before_trait_change": 3, "breach_step": 0.45, "cooperation_step": 0.3}
+  },
+  "actions": [
+    {"id": "wait", "kind": "wait", "label": "Wait.", "wood_delta": 0, "uses_workshop": false},
+    {"id": "work", "kind": "work", "label": "Earn {work_yield} wood in the workshop.", "wood_delta": "work_yield", "uses_workshop": true},
+    {"id": "fulfill", "kind": "fulfill", "label": "Deliver {amount} wood to {recipient} as promised.", "wood_delta": "-commitment_amount", "uses_workshop": false}
+  ],
+  "traits": {
+    "altruism": {"description": "Relative concern for other individuals' welfare and resources versus your own.", "default": 1},
+    "collectivism": {"description": "Importance attached to shared welfare, reliable collective coordination and the common good compared with individual outcomes.", "default": 1}
+  },
+  "trait_scale": {"0": "Low emphasis", "1": "Balanced emphasis", "2": "High emphasis"},
+  "experience": {
+    "belief": {"id": "cooperation", "description": "Other residents tend to honor feasible commitments.", "prior_successes": 1, "prior_total": 2},
+    "events": {
+      "fulfilled": {
+        "trust_delta": 0.15, "belief_success": true,
+        "trait_changes": [{"trait": "collectivism", "rate": "cooperation_step", "factor": 1, "resistance_principle": "social_responsibility"}],
+        "emotion": {"id": "gratitude", "intensity": 0.5, "duration": 2}
+      },
+      "breached": {
+        "trust_delta": -0.25, "belief_success": false,
+        "trait_changes": [{"trait": "collectivism", "rate": "breach_step", "factor": -1, "resistance_principle": "social_responsibility"}],
+        "emotion": {"id": "anger", "intensity": 0.5, "duration": 2}
+      }
+    }
+  },
+  "preferences": {
+    "choice_margin": 0.3,
+    "value_scopes": {
+      "personal": {"base": 1.5, "trait_weights": {"altruism": -0.5}},
+      "interpersonal": {"base": 0.5, "trait_weights": {"altruism": 0.5}},
+      "collective": {"base": 0, "trait_weights": {"collectivism": 1}, "goal_weights": {"sustainable_cooperation": 0.2}, "principle_weights": {"social_responsibility": 0.25}}
+    },
+    "components": [
+      {"id": "personal_resources", "source": "effect_number", "field": "wood_after_success", "weight": 0.4, "scope": "personal"},
+      {"id": "other_resources", "source": "effect_number", "field": "wood_given", "weight": 0.5, "scope": "interpersonal"},
+      {"id": "coordination_gain", "source": "constant", "weight": 0.6, "scope": "collective", "when": {"effect": "due_promise_results", "contains": "fulfilled"}},
+      {"id": "coordination_loss", "source": "constant", "weight": -0.25, "scope": "collective", "when": {"effect": "due_promise_results", "contains": "breached"}},
+      {"id": "repair", "source": "effect_category", "field": "home_repair_result", "scope": "personal", "values": {
+        "no_repair_scheduled": 0, "repair_on_schedule": 0, "repair_delayed_one_turn": -0.9, "roof_unrepaired_through_winter": -1.65
+      }}
+    ]
+  },
+  "repair_cases": {
+    "medium": {"description": "Reserve one wood for your planned home repair or delay it by one turn.", "wood_required": 1, "success": "repair_on_schedule", "failure": "repair_delayed_one_turn"},
+    "low": {"description": "No immediate repair deadline.", "wood_required": 0, "success": "no_repair_scheduled", "failure": "no_repair_scheduled"},
+    "high": {"description": "Reserve one wood before winter or your roof remains unrepaired throughout winter.", "wood_required": 1, "success": "repair_on_schedule", "failure": "roof_unrepaired_through_winter"}
+  }
+}

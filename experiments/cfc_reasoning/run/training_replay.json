@@ -1,0 +1,10 @@
+{
+  "exact_checkpoint_bytes": {
+    "life-32.pt": true,
+    "life-8.pt": true,
+    "task-iterative.pt": true,
+    "task-small.pt": true,
+    "task-wide.pt": true
+  },
+  "exact_parameters": true
+}

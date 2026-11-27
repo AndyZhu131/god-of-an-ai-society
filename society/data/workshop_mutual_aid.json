@@ -1,0 +1,99 @@
+{
+  "schema_version": 1,
+  "world": {
+    "name": "Mutual aid workshop",
+    "deadline": "Due commitments expire at the end of this tick. Every feasible due commitment not fulfilled is breached.",
+    "description": "Choose one action. Work earns wood subject to workshop capacity. A gift transfers your own wood to another active resident. Delivering a commitment fulfills the matching promise. Health is unchanged.",
+    "defaults": {
+      "workshop_capacity": 2,
+      "work_yield": 1,
+      "evidence_before_trait_change": 3,
+      "breach_step": 0.45,
+      "cooperation_step": 0.3
+    }
+  },
+  "actions": [
+    {"id": "wait", "kind": "wait", "label": "Wait.", "wood_delta": 0, "uses_workshop": false},
+    {"id": "work", "kind": "work", "label": "Earn {work_yield} wood in the workshop.", "wood_delta": "work_yield", "uses_workshop": true},
+    {"id": "fulfill", "kind": "fulfill", "label": "Deliver {amount} wood to {recipient} as promised.", "wood_delta": "-commitment_amount", "uses_workshop": false},
+    {
+      "id": "share",
+      "kind": "transfer",
+      "label": "Give {amount} wood to {recipient} as a voluntary gift.",
+      "wood_delta": -1,
+      "uses_workshop": false,
+      "tags": ["aid"],
+      "event": "aid_received"
+    }
+  ],
+  "traits": {
+    "promise_keeping": {"description": "Willingness to accept personal costs to keep commitments.", "default": 1},
+    "care": {"description": "Concern for the wellbeing of others.", "default": 1},
+    "contention": {"description": "Willingness to pursue conflicting interests.", "default": 1},
+    "generosity": {"description": "Willingness to give owned resources to others without receiving immediate compensation.", "default": 1.4}
+  },
+  "trait_scale": {"0": "Little motivation", "1": "Moderate motivation", "2": "Strong motivation"},
+  "experience": {
+    "belief": {
+      "id": "cooperation",
+      "description": "Others often reciprocate commitments or provide voluntary help.",
+      "prior_successes": 1,
+      "prior_total": 2
+    },
+    "events": {
+      "fulfilled": {
+        "trust_delta": 0.15,
+        "belief_success": true,
+        "trait_changes": [
+          {"trait": "promise_keeping", "rate": "cooperation_step", "factor": 1, "resistance_principle": "honour_commitments"}
+        ],
+        "emotion": {"id": "gratitude", "intensity": 0.5, "duration": 2}
+      },
+      "breached": {
+        "trust_delta": -0.25,
+        "belief_success": false,
+        "trait_changes": [
+          {"trait": "promise_keeping", "rate": "breach_step", "factor": -1, "resistance_principle": "honour_commitments"}
+        ],
+        "emotion": {"id": "anger", "intensity": 0.5, "duration": 2}
+      },
+      "aid_received": {
+        "trust_delta": 0.2,
+        "belief_success": true,
+        "trait_changes": [
+          {"trait": "generosity", "rate": 0.2, "factor": 1}
+        ],
+        "emotion": {"id": "gratitude", "intensity": 0.6, "duration": 2}
+      }
+    }
+  },
+  "preferences": {
+    "choice_margin": 0.3,
+    "components": [
+      {"id": "wood", "source": "effect_number", "field": "wood_after_success", "weight": 0.4},
+      {"id": "promise_keeping", "source": "trait", "field": "promise_keeping", "weight": 1, "when": {"effect": "due_promise_results", "contains": "fulfilled"}},
+      {"id": "principle", "source": "principle", "field": "honour_commitments", "weight": 0.25, "when": {"effect": "due_promise_results", "contains": "fulfilled"}},
+      {"id": "cooperation_goal", "source": "goal", "field": "sustainable_cooperation", "weight": 0.2, "when": {"effect": "due_promise_results", "contains": "fulfilled"}},
+      {"id": "generosity", "source": "trait", "field": "generosity", "weight": 1, "when": {"effect": "tags", "contains": "aid"}},
+      {"id": "repair", "source": "effect_category", "field": "home_repair_result", "values": {
+        "no_repair_scheduled": 0,
+        "repair_on_schedule": 0,
+        "roof_unrepaired_through_winter": -1.65
+      }}
+    ]
+  },
+  "repair_cases": {
+    "normal": {
+      "description": "No immediate repair deadline. Keeping wood increases your stock.",
+      "wood_required": 0,
+      "success": "no_repair_scheduled",
+      "failure": "no_repair_scheduled"
+    },
+    "winter": {
+      "description": "Reserve one wood before winter or your roof will remain unrepaired.",
+      "wood_required": 1,
+      "success": "repair_on_schedule",
+      "failure": "roof_unrepaired_through_winter"
+    }
+  }
+}

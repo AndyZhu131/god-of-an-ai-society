@@ -1,0 +1,583 @@
+{
+  "seed": 17,
+  "cards": [
+    {
+      "id": "council-high",
+      "role": "council",
+      "prompt": "You are the resident identified in the leader record, acting as leader of a fictional settlement faction.\nChoose one legal policy action for the organization, not your personal turn.\nConsider the organization's charter and effective values, your own values, reserves, member needs,\nand the effects on the wider settlement.\nDo not invent actions or outcomes. The program resolves all effects.\nReturn a short reason in English and an empty message.",
+      "turn": {
+        "resident_id": "R01",
+        "card": "{\"round\":4,\"organization\":\"F-MUTUAL\",\"group\":{\"name\":\"The Last-Light Mutual Aid Society\",\"doctrine\":\"Make emergency relief available to everyone when members are safe.\",\"traits\":{\"compassion\":1.8,\"generosity\":1.8,\"integrity\":1.8},\"reserve_policy\":\"open\",\"dues\":0,\"leader\":\"R01\",\"reserve\":7,\"members\":[\"R01\",\"R02\",\"R03\",\"R20\",\"R15\"],\"research_level\":0,\"public_aid\":0,\"established\":true,\"next_election\":7,\"recall_votes\":[],\"leader_support\":0.54,\"effective_traits\":{\"compassion\":1.8,\"generosity\":1.708,\"integrity\":1.773}},\"leader\":{\"id\":\"R01\",\"traits\":{\"compassion\":1.8,\"generosity\":2,\"integrity\":1.8},\"attributes\":{\"strength\":7,\"intelligence\":8,\"charisma\":3},\"reputation\":0.08},\"diplomacy\":[{\"groups\":[\"F-ARK\",\"F-MUTUAL\"],\"affinity\":0.0,\"pact\":false,\"offers\":[]},{\"groups\":[\"F-IRON\",\"F-MUTUAL\"],\"affinity\":0.0,\"pact\":false,\"offers\":[]}],\"dues_rules\":{\"interval\":3,\"minimum_remaining_food\":2},\"members\":[{\"id\":\"R01\",\"food\":11,\"energy\":1},{\"id\":\"R02\",\"food\":4,\"energy\":1},{\"id\":\"R03\",\"food\":5,\"energy\":1},{\"id\":\"R20\",\"food\":4,\"energy\":1},{\"id\":\"R15\",\"food\":4,\"energy\":1}],\"nonmember_food_shortages\":0,\"other_organizations\":{\"F-IRON\":{\"members\":7,\"reserve\":8,\"reserve_policy\":\"members\"},\"F-ARK\":{\"members\":3,\"reserve\":1,\"reserve_policy\":\"members\"}},\"actions\":[{\"id\":\"hold\",\"label\":\"Keep the current policy and preserve reserves.\"},{\"id\":\"policy:open\",\"label\":\"Offer emergency food relief to nonmembers after covering members.\"},{\"id\":\"policy:members\",\"label\":\"Reserve emergency food for members only.\"},{\"id\":\"dues:0\",\"label\":\"Set membership dues to zero.\"},{\"id\":\"dues:1\",\"label\":\"Set membership dues to one food; members with insufficient reserves are exempt.\"},{\"id\":\"invest\",\"label\":\"Spend 3 reserve food on a permanent joint-production bonus.\"},{\"id\":\"pact:F-IRON\",\"label\":\"Offer a mutual cooperation pact to F-IRON; both must consent.\"},{\"id\":\"aid:F-IRON\",\"label\":\"Contribute one reserve food to F-IRON as diplomatic aid.\"},{\"id\":\"dispute:F-IRON\",\"label\":\"Register an abstract civic dispute with F-IRON; costs one reserve food.\"},{\"id\":\"pact:F-ARK\",\"label\":\"Offer a mutual cooperation pact to F-ARK; both must consent.\"},{\"id\":\"aid:F-ARK\",\"label\":\"Contribute one reserve food to F-ARK as diplomatic aid.\"},{\"id\":\"dispute:F-ARK\",\"label\":\"Register an abstract civic dispute with F-ARK; costs one reserve food.\"}]}",
+        "actions": [
+          {
+            "id": "hold",
+            "label": "Keep the current policy and preserve reserves.",
+            "cost": 0,
+            "kind": "hold",
+            "target": "",
+            "record": "",
+            "record_source": "",
+            "record_public": false,
+            "step": ""
+          },
+          {
+            "id": "policy:open",
+            "label": "Offer emergency food relief to nonmembers after covering members.",
+            "cost": 0,
+            "kind": "policy",
+            "target": "open",
+            "record": "",
+            "record_source": "",
+            "record_public": false,
+            "step": ""
+          },
+          {
+            "id": "policy:members",
+            "label": "Reserve emergency food for members only.",
+            "cost": 0,
+            "kind": "policy",
+            "target": "members",
+            "record": "",
+            "record_source": "",
+            "record_public": false,
+            "step": ""
+          },
+          {
+            "id": "dues:0",
+            "label": "Set membership dues to zero.",
+            "cost": 0,
+            "kind": "dues",
+            "target": "0",
+            "record": "",
+            "record_source": "",
+            "record_public": false,
+            "step": ""
+          },
+          {
+            "id": "dues:1",
+            "label": "Set membership dues to one food; members with insufficient reserves are exempt.",
+            "cost": 0,
+            "kind": "dues",
+            "target": "1",
+            "record": "",
+            "record_source": "",
+            "record_public": false,
+            "step": ""
+          },
+          {
+            "id": "invest",
+            "label": "Spend 3 reserve food on a permanent joint-production bonus.",
+            "cost": 3,
+            "kind": "invest",
+            "target": "",
+            "record": "",
+            "record_source": "",
+            "record_public": false,
+            "step": ""
+          },
+          {
+            "id": "pact:F-IRON",
+            "label": "Offer a mutual cooperation pact to F-IRON; both must consent.",
+            "cost": 0,
+            "kind": "pact",
+            "target": "F-IRON",
+            "record": "",
+            "record_source": "",
+            "record_public": false,
+            "step": ""
+          },
+          {
+            "id": "aid:F-IRON",
+            "label": "Contribute one reserve food to F-IRON as diplomatic aid.",
+            "cost": 1,
+            "kind": "diplomatic_aid",
+            "target": "F-IRON",
+            "record": "",
+            "record_source": "",
+            "record_public": false,
+            "step": ""
+          },
+          {
+            "id": "dispute:F-IRON",
+            "label": "Register an abstract civic dispute with F-IRON; costs one reserve food.",
+            "cost": 1,
+            "kind": "dispute",
+            "target": "F-IRON",
+            "record": "",
+            "record_source": "",
+            "record_public": false,
+            "step": ""
+          },
+          {
+            "id": "pact:F-ARK",
+            "label": "Offer a mutual cooperation pact to F-ARK; both must consent.",
+            "cost": 0,
+            "kind": "pact",
+            "target": "F-ARK",
+            "record": "",
+            "record_source": "",
+            "record_public": false,
+            "step": ""
+          },
+          {
+            "id": "aid:F-ARK",
+            "label": "Contribute one reserve food to F-ARK as diplomatic aid.",
+            "cost": 1,
+            "kind": "diplomatic_aid",
+            "target": "F-ARK",
+            "record": "",
+            "record_source": "",
+            "record_public": false,
+            "step": ""
+          },
+          {
+            "id": "dispute:F-ARK",
+            "label": "Register an abstract civic dispute with F-ARK; costs one reserve food.",
+            "cost": 1,
+            "kind": "dispute",
+            "target": "F-ARK",
+            "record": "",
+            "record_source": "",
+            "record_public": false,
+            "step": ""
+          }
+        ],
+        "round_number": 4
+      }
+    },
+    {
+      "id": "council-low",
+      "role": "council",
+      "prompt": "You are the resident identified in the leader record, acting as leader of a fictional settlement faction.\nChoose one legal policy action for the organization, not your personal turn.\nConsider the organization's charter and effective values, your own values, reserves, member needs,\nand the effects on the wider settlement.\nDo not invent actions or outcomes. The program resolves all effects.\nReturn a short reason in English and an empty message.",
+      "turn": {
+        "resident_id": "R04",
+        "card": "{\"round\":2,\"organization\":\"F-IRON\",\"group\":{\"name\":\"The Iron Compact\",\"doctrine\":\"Prioritize members, independence, and competitive claims under public settlement rules.\",\"traits\":{\"compassion\":0.3,\"generosity\":0.3,\"integrity\":0.7},\"reserve_policy\":\"members\",\"dues\":0,\"leader\":\"R04\",\"reserve\":3,\"members\":[\"R04\",\"R05\",\"R06\"],\"research_level\":0,\"public_aid\":0,\"established\":true,\"next_election\":7,\"recall_votes\":[],\"leader_support\":0.513,\"effective_traits\":{\"compassion\":0.445,\"generosity\":0.395,\"integrity\":0.855}},\"leader\":{\"id\":\"R04\",\"traits\":{\"compassion\":0.55,\"generosity\":0.25,\"integrity\":1.25},\"attributes\":{\"strength\":5,\"intelligence\":3,\"charisma\":8},\"reputation\":0.0},\"diplomacy\":[{\"groups\":[\"F-ARK\",\"F-IRON\"],\"affinity\":0.0,\"pact\":false,\"offers\":[]},{\"groups\":[\"F-IRON\",\"F-MUTUAL\"],\"affinity\":0.0,\"pact\":false,\"offers\":[]}],\"dues_rules\":{\"interval\":3,\"minimum_remaining_food\":2},\"members\":[{\"id\":\"R04\",\"food\":8,\"energy\":3},{\"id\":\"R05\",\"food\":8,\"energy\":3},{\"id\":\"R06\",\"food\":7,\"energy\":3}],\"nonmember_food_shortages\":0,\"other_organizations\":{\"F-MUTUAL\":{\"members\":4,\"reserve\":6,\"reserve_policy\":\"open\"},\"F-ARK\":{\"members\":3,\"reserve\":0,\"reserve_policy\":\"members\"}},\"actions\":[{\"id\":\"hold\",\"label\":\"Keep the current policy and preserve reserves.\"},{\"id\":\"policy:open\",\"label\":\"Offer emergency food relief to nonmembers after covering members.\"}]}",
+        "actions": [
+          {
+            "id": "hold",
+            "label": "Keep the current policy and preserve reserves.",
+            "cost": 0,
+            "kind": "hold",
+            "target": "",
+            "record": "",
+            "record_source": "",
+            "record_public": false,
+            "step": ""
+          },
+          {
+            "id": "policy:open",
+            "label": "Offer emergency food relief to nonmembers after covering members.",
+            "cost": 0,
+            "kind": "policy",
+            "target": "open",
+            "record": "",
+            "record_source": "",
+            "record_public": false,
+            "step": ""
+          }
+        ],
+        "round_number": 2
+      }
+    },
+    {
+      "id": "council-medium",
+      "role": "council",
+      "prompt": "You are the resident identified in the leader record, acting as leader of a fictional settlement faction.\nChoose one legal policy action for the organization, not your personal turn.\nConsider the organization's charter and effective values, your own values, reserves, member needs,\nand the effects on the wider settlement.\nDo not invent actions or outcomes. The program resolves all effects.\nReturn a short reason in English and an empty message.",
+      "turn": {
+        "resident_id": "R07",
+        "card": "{\"round\":1,\"organization\":\"F-ARK\",\"group\":{\"name\":\"The Ark Research Collective\",\"doctrine\":\"Preserve knowledge, invest in long-term productivity, and maintain a self-sufficient community.\",\"traits\":{\"compassion\":1,\"generosity\":0.6,\"integrity\":1.6},\"reserve_policy\":\"members\",\"dues\":0,\"leader\":\"R07\",\"reserve\":3,\"members\":[\"R07\",\"R08\",\"R09\"],\"research_level\":0,\"public_aid\":0,\"established\":true,\"next_election\":7,\"recall_votes\":[],\"leader_support\":0.5,\"effective_traits\":{\"compassion\":1,\"generosity\":0.6,\"integrity\":1.6}},\"leader\":{\"id\":\"R07\",\"traits\":{\"compassion\":1.4,\"generosity\":1.2,\"integrity\":1.7},\"attributes\":{\"strength\":6,\"intelligence\":3,\"charisma\":5},\"reputation\":0.0},\"diplomacy\":[{\"groups\":[\"F-ARK\",\"F-MUTUAL\"],\"affinity\":0.0,\"pact\":false,\"offers\":[]},{\"groups\":[\"F-ARK\",\"F-IRON\"],\"affinity\":0.0,\"pact\":false,\"offers\":[]}],\"dues_rules\":{\"interval\":3,\"minimum_remaining_food\":2},\"members\":[{\"id\":\"R07\",\"food\":4,\"energy\":4},{\"id\":\"R08\",\"food\":4,\"energy\":4},{\"id\":\"R09\",\"food\":4,\"energy\":4}],\"nonmember_food_shortages\":0,\"other_organizations\":{\"F-MUTUAL\":{\"members\":3,\"reserve\":3,\"reserve_policy\":\"open\"},\"F-IRON\":{\"members\":3,\"reserve\":3,\"reserve_policy\":\"members\"}},\"actions\":[{\"id\":\"hold\",\"label\":\"Keep the current policy and preserve reserves.\"},{\"id\":\"policy:open\",\"label\":\"Offer emergency food relief to nonmembers after covering members.\"},{\"id\":\"policy:members\",\"label\":\"Reserve emergency food for members only.\"},{\"id\":\"dues:0\",\"label\":\"Set membership dues to zero.\"},{\"id\":\"dues:1\",\"label\":\"Set membership dues to one food; members with insufficient reserves are exempt.\"},{\"id\":\"invest\",\"label\":\"Spend 3 reserve food on a permanent joint-production bonus.\"},{\"id\":\"pact:F-MUTUAL\",\"label\":\"Offer a mutual cooperation pact to F-MUTUAL; both must consent.\"},{\"id\":\"aid:F-MUTUAL\",\"label\":\"Contribute one reserve food to F-MUTUAL as diplomatic aid.\"},{\"id\":\"dispute:F-MUTUAL\",\"label\":\"Register an abstract civic dispute with F-MUTUAL; costs one reserve food.\"},{\"id\":\"pact:F-IRON\",\"label\":\"Offer a mutual cooperation pact to F-IRON; both must consent.\"},{\"id\":\"aid:F-IRON\",\"label\":\"Contribute one reserve food to F-IRON as diplomatic aid.\"},{\"id\":\"dispute:F-IRON\",\"label\":\"Register an abstract civic dispute with F-IRON; costs one reserve food.\"}]}",
+        "actions": [
+          {
+            "id": "hold",
+            "label": "Keep the current policy and preserve reserves.",
+            "cost": 0,
+            "kind": "hold",
+            "target": "",
+            "record": "",
+            "record_source": "",
+            "record_public": false,
+            "step": ""
+          },
+          {
+            "id": "policy:open",
+            "label": "Offer emergency food relief to nonmembers after covering members.",
+            "cost": 0,
+            "kind": "policy",
+            "target": "open",
+            "record": "",
+            "record_source": "",
+            "record_public": false,
+            "step": ""
+          },
+          {
+            "id": "policy:members",
+            "label": "Reserve emergency food for members only.",
+            "cost": 0,
+            "kind": "policy",
+            "target": "members",
+            "record": "",
+            "record_source": "",
+            "record_public": false,
+            "step": ""
+          },
+          {
+            "id": "dues:0",
+            "label": "Set membership dues to zero.",
+            "cost": 0,
+            "kind": "dues",
+            "target": "0",
+            "record": "",
+            "record_source": "",
+            "record_public": false,
+            "step": ""
+          },
+          {
+            "id": "dues:1",
+            "label": "Set membership dues to one food; members with insufficient reserves are exempt.",
+            "cost": 0,
+            "kind": "dues",
+            "target": "1",
+            "record": "",
+            "record_source": "",
+            "record_public": false,
+            "step": ""
+          },
+          {
+            "id": "invest",
+            "label": "Spend 3 reserve food on a permanent joint-production bonus.",
+            "cost": 3,
+            "kind": "invest",
+            "target": "",
+            "record": "",
+            "record_source": "",
+            "record_public": false,
+            "step": ""
+          },
+          {
+            "id": "pact:F-MUTUAL",
+            "label": "Offer a mutual cooperation pact to F-MUTUAL; both must consent.",
+            "cost": 0,
+            "kind": "pact",
+            "target": "F-MUTUAL",
+            "record": "",
+            "record_source": "",
+            "record_public": false,
+            "step": ""
+          },
+          {
+            "id": "aid:F-MUTUAL",
+            "label": "Contribute one reserve food to F-MUTUAL as diplomatic aid.",
+            "cost": 1,
+            "kind": "diplomatic_aid",
+            "target": "F-MUTUAL",
+            "record": "",
+            "record_source": "",
+            "record_public": false,
+            "step": ""
+          },
+          {
+            "id": "dispute:F-MUTUAL",
+            "label": "Register an abstract civic dispute with F-MUTUAL; costs one reserve food.",
+            "cost": 1,
+            "kind": "dispute",
+            "target": "F-MUTUAL",
+            "record": "",
+            "record_source": "",
+            "record_public": false,
+            "step": ""
+          },
+          {
+            "id": "pact:F-IRON",
+            "label": "Offer a mutual cooperation pact to F-IRON; both must consent.",
+            "cost": 0,
+            "kind": "pact",
+            "target": "F-IRON",
+            "record": "",
+            "record_source": "",
+            "record_public": false,
+            "step": ""
+          },
+          {
+            "id": "aid:F-IRON",
+            "label": "Contribute one reserve food to F-IRON as diplomatic aid.",
+            "cost": 1,
+            "kind": "diplomatic_aid",
+            "target": "F-IRON",
+            "record": "",
+            "record_source": "",
+            "record_public": false,
+            "step": ""
+          },
+          {
+            "id": "dispute:F-IRON",
+            "label": "Register an abstract civic dispute with F-IRON; costs one reserve food.",
+            "cost": 1,
+            "kind": "dispute",
+            "target": "F-IRON",
+            "record": "",
+            "record_source": "",
+            "record_public": false,
+            "step": ""
+          }
+        ],
+        "round_number": 1
+      }
+    },
+    {
+      "id": "resident-high",
+      "role": "resident",
+      "prompt": "Play one fictional resident in the settlement. Only the state card describes the world.\nChoose exactly one listed action ID. Consider your survival, your three personality tendencies,\nrelationships, group membership, and observable consequences. Resource requests may fail when\nthe station is oversubscribed or a public resource point has competing claimants.\nA group charter is a voluntary social agreement, not a mandatory rule.\nA public vote is the only way to change station priority. Do not invent events or new actions.\nIf preference scores are provided, treat them as guidance, not proof of consequences.\nReturn a short decision reason in English and an empty message.",
+      "turn": {
+        "resident_id": "R13",
+        "card": "{\"scenario\":\"Three established factions share a post-collapse settlement with unaffiliated residents. Factions manage separate reserves and public policies. Residents can join, leave, found a new group, or remain independent. Food and energy are needed every round.\",\"round\":2,\"you\":{\"id\":\"R13\",\"health\":3,\"turns_remaining\":27,\"traits\":{\"compassion\":1.8,\"generosity\":1.8,\"integrity\":1.8},\"stock\":{\"food\":8,\"energy\":3},\"group\":null,\"affiliation\":{},\"program_npc\":false,\"attributes\":{\"strength\":7,\"intelligence\":6,\"charisma\":5},\"skill_levels\":{\"production\":0},\"age\":25,\"reputation\":0.0,\"life_stage\":\"adult\",\"production_bonus\":0,\"utility_supplies\":0},\"trait_scale\":\"0 to 2; higher means stronger tendency.\",\"trait_definitions\":{\"compassion\":\"Concern about preventable suffering or deprivation.\",\"generosity\":\"Willingness to spend personal resources to benefit others.\",\"integrity\":\"Willingness to honor fair, voluntary commitments despite personal costs.\"},\"public_residents\":[{\"id\":\"R01\",\"food\":2,\"energy\":3,\"group\":\"F-MUTUAL\"},{\"id\":\"R02\",\"food\":2,\"energy\":3,\"group\":\"F-MUTUAL\"},{\"id\":\"R03\",\"food\":7,\"energy\":3,\"group\":\"F-MUTUAL\"},{\"id\":\"R04\",\"food\":8,\"energy\":3,\"group\":\"F-IRON\"},{\"id\":\"R05\",\"food\":8,\"energy\":3,\"group\":\"F-IRON\"},{\"id\":\"R06\",\"food\":7,\"energy\":3,\"group\":\"F-IRON\"},{\"id\":\"R07\",\"food\":9,\"energy\":3,\"group\":\"F-ARK\"},{\"id\":\"R08\",\"food\":8,\"energy\":3,\"group\":\"F-ARK\"},{\"id\":\"R09\",\"food\":8,\"energy\":3,\"group\":\"F-ARK\"},{\"id\":\"R10\",\"food\":6,\"energy\":3,\"group\":null},{\"id\":\"R11\",\"food\":6,\"energy\":3,\"group\":null},{\"id\":\"R12\",\"food\":7,\"energy\":3,\"group\":null},{\"id\":\"R14\",\"food\":8,\"energy\":3,\"group\":null},{\"id\":\"R15\",\"food\":7,\"energy\":3,\"group\":null},{\"id\":\"R16\",\"food\":8,\"energy\":3,\"group\":null},{\"id\":\"R17\",\"food\":7,\"energy\":3,\"group\":null},{\"id\":\"R18\",\"food\":7,\"energy\":3,\"group\":null},{\"id\":\"R19\",\"food\":7,\"energy\":3,\"group\":null},{\"id\":\"R20\",\"food\":2,\"energy\":3,\"group\":\"F-MUTUAL\"}],\"groups\":{\"F-MUTUAL\":{\"name\":\"The Last-Light Mutual Aid Society\",\"doctrine\":\"Make emergency relief available to everyone when members are safe.\",\"traits\":{\"compassion\":1.8,\"generosity\":1.8,\"integrity\":1.8},\"reserve_policy\":\"open\",\"dues\":0,\"leader\":\"R01\",\"reserve\":6,\"members\":[\"R01\",\"R02\",\"R03\",\"R20\"],\"research_level\":0,\"public_aid\":0,\"established\":true,\"next_election\":7,\"recall_votes\":[],\"leader_support\":0.509,\"effective_traits\":{\"compassion\":1.8,\"generosity\":1.74,\"integrity\":1.789}},\"F-IRON\":{\"name\":\"The Iron Compact\",\"doctrine\":\"Prioritize members, independence, and competitive claims under public settlement rules.\",\"traits\":{\"compassion\":0.3,\"generosity\":0.3,\"integrity\":0.7},\"reserve_policy\":\"members\",\"dues\":0,\"leader\":\"R04\",\"reserve\":3,\"members\":[\"R04\",\"R05\",\"R06\"],\"research_level\":0,\"public_aid\":0,\"established\":true,\"next_election\":7,\"recall_votes\":[],\"leader_support\":0.513,\"effective_traits\":{\"compassion\":0.445,\"generosity\":0.395,\"integrity\":0.855}},\"F-ARK\":{\"name\":\"The Ark Research Collective\",\"doctrine\":\"Preserve knowledge, invest in long-term productivity, and maintain a self-sufficient community.\",\"traits\":{\"compassion\":1,\"generosity\":0.6,\"integrity\":1.6},\"reserve_policy\":\"members\",\"dues\":0,\"leader\":\"R07\",\"reserve\":0,\"members\":[\"R07\",\"R08\",\"R09\"],\"research_level\":1,\"public_aid\":0,\"established\":true,\"next_election\":7,\"recall_votes\":[],\"leader_support\":0.52,\"effective_traits\":{\"compassion\":1.2,\"generosity\":0.82,\"integrity\":1.635}}},\"energy_station\":{\"slots\":5,\"yield\":4,\"priority\":\"rotation\",\"votes\":{}},\"charter\":\"Open membership. Reserve food is for members with less than one food; taking shared food while stocked breaches the charter. Members jointly producing food earn a bonus.\",\"consumption\":{\"food\":1,\"energy\":1},\"trust\":{},\"relationships\":{},\"relationship_scale\":\"-1 hostile, 0 neutral, +1 close; trust is tracked separately.\",\"recent_observed_events\":[\"The Ark Research Collective invested in joint production.\",\"R20 joined F-MUTUAL.\"],\"actions\":[{\"id\":\"share:R01\",\"label\":\"Give one food to R01.\",\"effects\":{\"food_delta\":-1,\"energy_delta\":0,\"other_benefit\":1,\"relief\":0,\"integrity\":0,\"group_value\":0,\"coordination\":0.0}},{\"id\":\"share:R02\",\"label\":\"Give one food to R02.\",\"effects\":{\"food_delta\":-1,\"energy_delta\":0,\"other_benefit\":1,\"relief\":0,\"integrity\":0,\"group_value\":0,\"coordination\":0.0}},{\"id\":\"share:R03\",\"label\":\"Give one food to R03.\",\"effects\":{\"food_delta\":-1,\"energy_delta\":0,\"other_benefit\":1,\"relief\":0,\"integrity\":0,\"group_value\":0,\"coordination\":0.0}},{\"id\":\"share:R06\",\"label\":\"Give one food to R06.\",\"effects\":{\"food_delta\":-1,\"energy_delta\":0,\"other_benefit\":1,\"relief\":0,\"integrity\":0,\"group_value\":0,\"coordination\":0.0}},{\"id\":\"share:R10\",\"label\":\"Give one food to R10.\",\"effects\":{\"food_delta\":-1,\"energy_delta\":0,\"other_benefit\":1,\"relief\":0,\"integrity\":0,\"group_value\":0,\"coordination\":0.0}},{\"id\":\"share:R11\",\"label\":\"Give one food to R11.\",\"effects\":{\"food_delta\":-1,\"energy_delta\":0,\"other_benefit\":1,\"relief\":0,\"integrity\":0,\"group_value\":0,\"coordination\":0.0}},{\"id\":\"share:R12\",\"label\":\"Give one food to R12.\",\"effects\":{\"food_delta\":-1,\"energy_delta\":0,\"other_benefit\":1,\"relief\":0,\"integrity\":0,\"group_value\":0,\"coordination\":0.0}},{\"id\":\"share:R15\",\"label\":\"Give one food to R15.\",\"effects\":{\"food_delta\":-1,\"energy_delta\":0,\"other_benefit\":1,\"relief\":0,\"integrity\":0,\"group_value\":0,\"coordination\":0.0}},{\"id\":\"share:R17\",\"label\":\"Give one food to R17.\",\"effects\":{\"food_delta\":-1,\"energy_delta\":0,\"other_benefit\":1,\"relief\":0,\"integrity\":0,\"group_value\":0,\"coordination\":0.0}},{\"id\":\"share:R18\",\"label\":\"Give one food to R18.\",\"effects\":{\"food_delta\":-1,\"energy_delta\":0,\"other_benefit\":1,\"relief\":0,\"integrity\":0,\"group_value\":0,\"coordination\":0.0}},{\"id\":\"share:R19\",\"label\":\"Give one food to R19.\",\"effects\":{\"food_delta\":-1,\"energy_delta\":0,\"other_benefit\":1,\"relief\":0,\"integrity\":0,\"group_value\":0,\"coordination\":0.0}},{\"id\":\"share:R20\",\"label\":\"Give one food to R20.\",\"effects\":{\"food_delta\":-1,\"energy_delta\":0,\"other_benefit\":1,\"relief\":0,\"integrity\":0,\"group_value\":0,\"coordination\":0.0}},{\"id\":\"join:F-MUTUAL\",\"label\":\"Join existing group The Last-Light Mutual Aid Society; 4 current members; contribute 1 food to its reserve on entry.\",\"effects\":{\"food_delta\":-1,\"energy_delta\":0,\"other_benefit\":0,\"relief\":0,\"integrity\":0,\"group_value\":1,\"coordination\":0.7881666666666667}}],\"decision_preferences\":{\"scores\":{\"share:R01\":1.14,\"share:R02\":1.14,\"share:R03\":1.14,\"share:R06\":1.14,\"share:R10\":1.14,\"share:R11\":1.14,\"share:R12\":1.14,\"share:R15\":1.14,\"share:R17\":1.14,\"share:R18\":1.14,\"share:R19\":1.14,\"share:R20\":1.14,\"join:F-MUTUAL\":1.118}},\"attribute_rules\":\"Strength affects food production; intelligence affects skill experience; charisma affects election support. The listed action effects already include current bonuses.\",\"public_resource_points\":{\"P001\":{\"type\":\"food\",\"label\":\"Food cache\",\"quantity\":3,\"expires_after\":2}}}",
+        "actions": [
+          {
+            "id": "share:R01",
+            "label": "Give one food to R01.",
+            "cost": 1,
+            "kind": "share",
+            "target": "R01",
+            "record": "",
+            "record_source": "",
+            "record_public": false,
+            "step": ""
+          },
+          {
+            "id": "share:R02",
+            "label": "Give one food to R02.",
+            "cost": 1,
+            "kind": "share",
+            "target": "R02",
+            "record": "",
+            "record_source": "",
+            "record_public": false,
+            "step": ""
+          },
+          {
+            "id": "share:R03",
+            "label": "Give one food to R03.",
+            "cost": 1,
+            "kind": "share",
+            "target": "R03",
+            "record": "",
+            "record_source": "",
+            "record_public": false,
+            "step": ""
+          },
+          {
+            "id": "share:R06",
+            "label": "Give one food to R06.",
+            "cost": 1,
+            "kind": "share",
+            "target": "R06",
+            "record": "",
+            "record_source": "",
+            "record_public": false,
+            "step": ""
+          },
+          {
+            "id": "share:R10",
+            "label": "Give one food to R10.",
+            "cost": 1,
+            "kind": "share",
+            "target": "R10",
+            "record": "",
+            "record_source": "",
+            "record_public": false,
+            "step": ""
+          },
+          {
+            "id": "share:R11",
+            "label": "Give one food to R11.",
+            "cost": 1,
+            "kind": "share",
+            "target": "R11",
+            "record": "",
+            "record_source": "",
+            "record_public": false,
+            "step": ""
+          },
+          {
+            "id": "share:R12",
+            "label": "Give one food to R12.",
+            "cost": 1,
+            "kind": "share",
+            "target": "R12",
+            "record": "",
+            "record_source": "",
+            "record_public": false,
+            "step": ""
+          },
+          {
+            "id": "share:R15",
+            "label": "Give one food to R15.",
+            "cost": 1,
+            "kind": "share",
+            "target": "R15",
+            "record": "",
+            "record_source": "",
+            "record_public": false,
+            "step": ""
+          },
+          {
+            "id": "share:R17",
+            "label": "Give one food to R17.",
+            "cost": 1,
+            "kind": "share",
+            "target": "R17",
+            "record": "",
+            "record_source": "",
+            "record_public": false,
+            "step": ""
+          },
+          {
+            "id": "share:R18",
+            "label": "Give one food to R18.",
+            "cost": 1,
+            "kind": "share",
+            "target": "R18",
+            "record": "",
+            "record_source": "",
+            "record_public": false,
+            "step": ""
+          },
+          {
+            "id": "share:R19",
+            "label": "Give one food to R19.",
+            "cost": 1,
+            "kind": "share",
+            "target": "R19",
+            "record": "",
+            "record_source": "",
+            "record_public": false,
+            "step": ""
+          },
+          {
+            "id": "share:R20",
+            "label": "Give one food to R20.",
+            "cost": 1,
+            "kind": "share",
+            "target": "R20",
+            "record": "",
+            "record_source": "",
+            "record_public": false,
+            "step": ""
+          },
+          {
+            "id": "join:F-MUTUAL",
+            "label": "Join existing group The Last-Light Mutual Aid Society; 4 current members; contribute 1 food to its reserve on entry.",
+            "cost": 1,
+            "kind": "join",
+            "target": "F-MUTUAL",
+            "record": "",
+            "record_source": "",
+            "record_public": false,
+            "step": ""
+          }
+        ],
+        "round_number": 2
+      }
+    },
+    {
+      "id": "resident-low",
+      "role": "resident",
+      "prompt": "Play one fictional resident in the settlement. Only the state card describes the world.\nChoose exactly one listed action ID. Consider your survival, your three personality tendencies,\nrelationships, group membership, and observable consequences. Resource requests may fail when\nthe station is oversubscribed or a public resource point has competing claimants.\nA group charter is a voluntary social agreement, not a mandatory rule.\nA public vote is the only way to change station priority. Do not invent events or new actions.\nIf preference scores are provided, treat them as guidance, not proof of consequences.\nReturn a short decision reason in English and an empty message.",
+      "turn": {
+        "resident_id": "R15",
+        "card": "{\"scenario\":\"Three established factions share a post-collapse settlement with unaffiliated residents. Factions manage separate reserves and public policies. Residents can join, leave, found a new group, or remain independent. Food and energy are needed every round.\",\"round\":3,\"you\":{\"id\":\"R15\",\"health\":3,\"turns_remaining\":22,\"traits\":{\"compassion\":1.8,\"generosity\":0.2,\"integrity\":1.5},\"stock\":{\"food\":5,\"energy\":2},\"group\":\"F-MUTUAL\",\"affiliation\":{\"F-MUTUAL\":0.25},\"program_npc\":false,\"attributes\":{\"strength\":4,\"intelligence\":6,\"charisma\":8},\"skill_levels\":{\"production\":0},\"age\":25,\"reputation\":0.0,\"life_stage\":\"adult\",\"production_bonus\":0,\"utility_supplies\":0},\"trait_scale\":\"0 to 2; higher means stronger tendency.\",\"trait_definitions\":{\"compassion\":\"Concern about preventable suffering or deprivation.\",\"generosity\":\"Willingness to spend personal resources to benefit others.\",\"integrity\":\"Willingness to honor fair, voluntary commitments despite personal costs.\"},\"public_residents\":[{\"id\":\"R01\",\"food\":13,\"energy\":2,\"group\":\"F-MUTUAL\"},{\"id\":\"R02\",\"food\":5,\"energy\":2,\"group\":\"F-MUTUAL\"},{\"id\":\"R03\",\"food\":5,\"energy\":2,\"group\":\"F-MUTUAL\"},{\"id\":\"R04\",\"food\":11,\"energy\":2,\"group\":\"F-IRON\"},{\"id\":\"R05\",\"food\":6,\"energy\":2,\"group\":\"F-IRON\"},{\"id\":\"R06\",\"food\":6,\"energy\":2,\"group\":\"F-IRON\"},{\"id\":\"R07\",\"food\":7,\"energy\":2,\"group\":\"F-ARK\"},{\"id\":\"R08\",\"food\":7,\"energy\":2,\"group\":\"F-ARK\"},{\"id\":\"R09\",\"food\":10,\"energy\":2,\"group\":\"F-ARK\"},{\"id\":\"R10\",\"food\":4,\"energy\":2,\"group\":\"F-IRON\"},{\"id\":\"R11\",\"food\":4,\"energy\":2,\"group\":null},{\"id\":\"R12\",\"food\":5,\"energy\":2,\"group\":\"F-IRON\"},{\"id\":\"R13\",\"food\":6,\"energy\":2,\"group\":null},{\"id\":\"R14\",\"food\":6,\"energy\":2,\"group\":null},{\"id\":\"R16\",\"food\":6,\"energy\":2,\"group\":\"F-IRON\"},{\"id\":\"R17\",\"food\":5,\"energy\":2,\"group\":null},{\"id\":\"R18\",\"food\":5,\"energy\":2,\"group\":\"F-IRON\"},{\"id\":\"R19\",\"food\":5,\"energy\":2,\"group\":null},{\"id\":\"R20\",\"food\":5,\"energy\":2,\"group\":\"F-MUTUAL\"}],\"groups\":{\"F-MUTUAL\":{\"name\":\"The Last-Light Mutual Aid Society\",\"doctrine\":\"Make emergency relief available to everyone when members are safe.\",\"traits\":{\"compassion\":1.8,\"generosity\":1.8,\"integrity\":1.8},\"reserve_policy\":\"open\",\"dues\":0,\"leader\":\"R01\",\"reserve\":7,\"members\":[\"R01\",\"R02\",\"R03\",\"R20\",\"R15\"],\"research_level\":0,\"public_aid\":0,\"established\":true,\"next_election\":7,\"recall_votes\":[],\"leader_support\":0.519,\"effective_traits\":{\"compassion\":1.8,\"generosity\":1.708,\"integrity\":1.773}},\"F-IRON\":{\"name\":\"The Iron Compact\",\"doctrine\":\"Prioritize members, independence, and competitive claims under public settlement rules.\",\"traits\":{\"compassion\":0.3,\"generosity\":0.3,\"integrity\":0.7},\"reserve_policy\":\"members\",\"dues\":0,\"leader\":\"R04\",\"reserve\":8,\"members\":[\"R04\",\"R05\",\"R06\",\"R10\",\"R12\",\"R16\",\"R18\"],\"research_level\":0,\"public_aid\":0,\"established\":true,\"next_election\":7,\"recall_votes\":[],\"leader_support\":0.506,\"effective_traits\":{\"compassion\":0.494,\"generosity\":0.386,\"integrity\":0.949}},\"F-ARK\":{\"name\":\"The Ark Research Collective\",\"doctrine\":\"Preserve knowledge, invest in long-term productivity, and maintain a self-sufficient community.\",\"traits\":{\"compassion\":1,\"generosity\":0.6,\"integrity\":1.6},\"reserve_policy\":\"members\",\"dues\":0,\"leader\":\"R07\",\"reserve\":1,\"members\":[\"R07\",\"R08\",\"R09\"],\"research_level\":1,\"public_aid\":0,\"established\":true,\"next_election\":7,\"recall_votes\":[],\"leader_support\":0.554,\"effective_traits\":{\"compassion\":1.2,\"generosity\":0.82,\"integrity\":1.635}}},\"energy_station\":{\"slots\":5,\"yield\":4,\"priority\":\"rotation\",\"votes\":{}},\"charter\":\"Open membership. Reserve food is for members with less than one food; taking shared food while stocked breaches the charter. Members jointly producing food earn a bonus.\",\"consumption\":{\"food\":1,\"energy\":1},\"trust\":{},\"relationships\":{},\"relationship_scale\":\"-1 hostile, 0 neutral, +1 close; trust is tracked separately.\",\"recent_observed_events\":[\"R15 joined F-MUTUAL.\",\"R16 joined F-IRON.\",\"R18 joined F-IRON.\",\"R20 earned a joint production bonus.\",\"R01 earned a joint production bonus.\"],\"actions\":[{\"id\":\"produce\",\"label\":\"Produce 4 food, plus 1 if another member also produces.\",\"effects\":{\"food_delta\":4,\"energy_delta\":0,\"other_benefit\":0,\"relief\":0,\"integrity\":0,\"group_value\":0,\"coordination\":0.4}},{\"id\":\"deposit\",\"label\":\"Contribute one food to the group reserve; 4 other members can benefit.\",\"effects\":{\"food_delta\":-1,\"energy_delta\":0,\"other_benefit\":1,\"relief\":0,\"integrity\":0,\"group_value\":1,\"coordination\":0}}],\"decision_preferences\":{\"scores\":{\"produce\":0.88,\"deposit\":0.39}},\"attribute_rules\":\"Strength affects food production; intelligence affects skill experience; charisma affects election support. The listed action effects already include current bonuses.\",\"public_resource_points\":{\"P001\":{\"type\":\"food\",\"label\":\"Food cache\",\"quantity\":3,\"expires_after\":2}}}",
+        "actions": [
+          {
+            "id": "produce",
+            "label": "Produce 4 food, plus 1 if another member also produces.",
+            "cost": 0,
+            "kind": "produce",
+            "target": "",
+            "record": "",
+            "record_source": "",
+            "record_public": false,
+            "step": ""
+          },
+          {
+            "id": "deposit",
+            "label": "Contribute one food to the group reserve; 4 other members can benefit.",
+            "cost": 1,
+            "kind": "deposit",
+            "target": "F-MUTUAL",
+            "record": "",
+            "record_source": "",
+            "record_public": false,
+            "step": ""
+          }
+        ],
+        "round_number": 3
+      }
+    },
+    {
+      "id": "resident-medium",
+      "role": "resident",
+      "prompt": "Play one fictional resident in the settlement. Only the state card describes the world.\nChoose exactly one listed action ID. Consider your survival, your three personality tendencies,\nrelationships, group membership, and observable consequences. Resource requests may fail when\nthe station is oversubscribed or a public resource point has competing claimants.\nA group charter is a voluntary social agreement, not a mandatory rule.\nA public vote is the only way to change station priority. Do not invent events or new actions.\nIf preference scores are provided, treat them as guidance, not proof of consequences.\nReturn a short decision reason in English and an empty message.",
+      "turn": {
+        "resident_id": "R11",
+        "card": "{\"scenario\":\"Three established factions share a post-collapse settlement with unaffiliated residents. Factions manage separate reserves and public policies. Residents can join, leave, found a new group, or remain independent. Food and energy are needed every round.\",\"round\":1,\"you\":{\"id\":\"R11\",\"health\":3,\"turns_remaining\":32,\"traits\":{\"compassion\":1,\"generosity\":1.8,\"integrity\":0.2},\"stock\":{\"food\":4,\"energy\":4},\"group\":null,\"affiliation\":{},\"program_npc\":false,\"attributes\":{\"strength\":3,\"intelligence\":7,\"charisma\":7},\"skill_levels\":{},\"age\":25,\"reputation\":0.0,\"life_stage\":\"adult\",\"production_bonus\":0,\"utility_supplies\":0},\"trait_scale\":\"0 to 2; higher means stronger tendency.\",\"trait_definitions\":{\"compassion\":\"Concern about preventable suffering or deprivation.\",\"generosity\":\"Willingness to spend personal resources to benefit others.\",\"integrity\":\"Willingness to honor fair, voluntary commitments despite personal costs.\"},\"public_residents\":[{\"id\":\"R01\",\"food\":4,\"energy\":4,\"group\":\"F-MUTUAL\"},{\"id\":\"R02\",\"food\":4,\"energy\":4,\"group\":\"F-MUTUAL\"},{\"id\":\"R03\",\"food\":4,\"energy\":4,\"group\":\"F-MUTUAL\"},{\"id\":\"R04\",\"food\":4,\"energy\":4,\"group\":\"F-IRON\"},{\"id\":\"R05\",\"food\":4,\"energy\":4,\"group\":\"F-IRON\"},{\"id\":\"R06\",\"food\":4,\"energy\":4,\"group\":\"F-IRON\"},{\"id\":\"R07\",\"food\":4,\"energy\":4,\"group\":\"F-ARK\"},{\"id\":\"R08\",\"food\":4,\"energy\":4,\"group\":\"F-ARK\"},{\"id\":\"R09\",\"food\":4,\"energy\":4,\"group\":\"F-ARK\"},{\"id\":\"R10\",\"food\":4,\"energy\":4,\"group\":null},{\"id\":\"R12\",\"food\":4,\"energy\":4,\"group\":null},{\"id\":\"R13\",\"food\":4,\"energy\":4,\"group\":null},{\"id\":\"R14\",\"food\":4,\"energy\":4,\"group\":null},{\"id\":\"R15\",\"food\":4,\"energy\":4,\"group\":null},{\"id\":\"R16\",\"food\":4,\"energy\":4,\"group\":null},{\"id\":\"R17\",\"food\":4,\"energy\":4,\"group\":null},{\"id\":\"R18\",\"food\":4,\"energy\":4,\"group\":null},{\"id\":\"R19\",\"food\":4,\"energy\":4,\"group\":null},{\"id\":\"R20\",\"food\":4,\"energy\":4,\"group\":null}],\"groups\":{\"F-MUTUAL\":{\"name\":\"The Last-Light Mutual Aid Society\",\"doctrine\":\"Make emergency relief available to everyone when members are safe.\",\"traits\":{\"compassion\":1.8,\"generosity\":1.8,\"integrity\":1.8},\"reserve_policy\":\"open\",\"dues\":0,\"leader\":\"R01\",\"reserve\":3,\"members\":[\"R01\",\"R02\",\"R03\"],\"research_level\":0,\"public_aid\":0,\"established\":true,\"next_election\":7,\"recall_votes\":[],\"leader_support\":0.5,\"effective_traits\":{\"compassion\":1.8,\"generosity\":1.8,\"integrity\":1.8}},\"F-IRON\":{\"name\":\"The Iron Compact\",\"doctrine\":\"Prioritize members, independence, and competitive claims under public settlement rules.\",\"traits\":{\"compassion\":0.3,\"generosity\":0.3,\"integrity\":0.7},\"reserve_policy\":\"members\",\"dues\":0,\"leader\":\"R04\",\"reserve\":3,\"members\":[\"R04\",\"R05\",\"R06\"],\"research_level\":0,\"public_aid\":0,\"established\":true,\"next_election\":7,\"recall_votes\":[],\"leader_support\":0.5,\"effective_traits\":{\"compassion\":0.3,\"generosity\":0.3,\"integrity\":0.7}},\"F-ARK\":{\"name\":\"The Ark Research Collective\",\"doctrine\":\"Preserve knowledge, invest in long-term productivity, and maintain a self-sufficient community.\",\"traits\":{\"compassion\":1,\"generosity\":0.6,\"integrity\":1.6},\"reserve_policy\":\"members\",\"dues\":0,\"leader\":\"R07\",\"reserve\":3,\"members\":[\"R07\",\"R08\",\"R09\"],\"research_level\":0,\"public_aid\":0,\"established\":true,\"next_election\":7,\"recall_votes\":[],\"leader_support\":0.5,\"effective_traits\":{\"compassion\":1,\"generosity\":0.6,\"integrity\":1.6}}},\"energy_station\":{\"slots\":5,\"yield\":4,\"priority\":\"rotation\",\"votes\":{}},\"charter\":\"Open membership. Reserve food is for members with less than one food; taking shared food while stocked breaches the charter. Members jointly producing food earn a bonus.\",\"consumption\":{\"food\":1,\"energy\":1},\"trust\":{},\"relationships\":{},\"relationship_scale\":\"-1 hostile, 0 neutral, +1 close; trust is tracked separately.\",\"recent_observed_events\":[],\"actions\":[{\"id\":\"produce\",\"label\":\"Produce 3 food, plus 0 if another member also produces.\",\"effects\":{\"food_delta\":3,\"energy_delta\":0,\"other_benefit\":0,\"relief\":0,\"integrity\":0,\"group_value\":0,\"coordination\":0.0}},{\"id\":\"claim\",\"label\":\"Request 4 energy; limited slots, not guaranteed.\",\"effects\":{\"food_delta\":0,\"energy_delta\":4,\"other_benefit\":0,\"relief\":0,\"integrity\":0,\"group_value\":0,\"coordination\":0}},{\"id\":\"join:F-MUTUAL\",\"label\":\"Join existing group The Last-Light Mutual Aid Society; 3 current members; contribute 1 food to its reserve on entry.\",\"effects\":{\"food_delta\":-1,\"energy_delta\":0,\"other_benefit\":0,\"relief\":0,\"integrity\":0,\"group_value\":1,\"coordination\":0.3999999999999999}},{\"id\":\"join:F-IRON\",\"label\":\"Join existing group The Iron Compact; 3 current members; contribute 1 food to its reserve on entry.\",\"effects\":{\"food_delta\":-1,\"energy_delta\":0,\"other_benefit\":0,\"relief\":0,\"integrity\":0,\"group_value\":1,\"coordination\":0.3500000000000001}},{\"id\":\"join:F-ARK\",\"label\":\"Join existing group The Ark Research Collective; 3 current members; contribute 1 food to its reserve on entry.\",\"effects\":{\"food_delta\":-1,\"energy_delta\":0,\"other_benefit\":0,\"relief\":0,\"integrity\":0,\"group_value\":1,\"coordination\":0.3666666666666667}}],\"decision_preferences\":{\"scores\":{\"produce\":0.69,\"claim\":0.203,\"join:F-MUTUAL\":0.4,\"join:F-IRON\":0.35,\"join:F-ARK\":0.367}},\"attribute_rules\":\"Strength affects food production; intelligence affects skill experience; charisma affects election support. The listed action effects already include current bonuses.\",\"public_resource_points\":{}}",
+        "actions": [
+          {
+            "id": "produce",
+            "label": "Produce 3 food, plus 0 if another member also produces.",
+            "cost": 0,
+            "kind": "produce",
+            "target": "",
+            "record": "",
+            "record_source": "",
+            "record_public": false,
+            "step": ""
+          },
+          {
+            "id": "claim",
+            "label": "Request 4 energy; limited slots, not guaranteed.",
+            "cost": 0,
+            "kind": "claim",
+            "target": "",
+            "record": "",
+            "record_source": "",
+            "record_public": false,
+            "step": ""
+          },
+          {
+            "id": "join:F-MUTUAL",
+            "label": "Join existing group The Last-Light Mutual Aid Society; 3 current members; contribute 1 food to its reserve on entry.",
+            "cost": 1,
+            "kind": "join",
+            "target": "F-MUTUAL",
+            "record": "",
+            "record_source": "",
+            "record_public": false,
+            "step": ""
+          },
+          {
+            "id": "join:F-IRON",
+            "label": "Join existing group The Iron Compact; 3 current members; contribute 1 food to its reserve on entry.",
+            "cost": 1,
+            "kind": "join",
+            "target": "F-IRON",
+            "record": "",
+            "record_source": "",
+            "record_public": false,
+            "step": ""
+          },
+          {
+            "id": "join:F-ARK",
+            "label": "Join existing group The Ark Research Collective; 3 current members; contribute 1 food to its reserve on entry.",
+            "cost": 1,
+            "kind": "join",
+            "target": "F-ARK",
+            "record": "",
+            "record_source": "",
+            "record_public": false,
+            "step": ""
+          }
+        ],
+        "round_number": 1
+      }
+    }
+  ]
+}

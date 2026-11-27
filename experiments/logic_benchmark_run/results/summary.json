@@ -1,0 +1,756 @@
+{
+  "rain_historical": {
+    "gemma4:12b": {
+      "fields": {
+        "action": {
+          "correct": 24,
+          "answered": 24,
+          "applicable": 24
+        },
+        "earliest": {
+          "correct": 14,
+          "answered": 24,
+          "applicable": 24
+        },
+        "alone": {
+          "correct": 16,
+          "answered": 24,
+          "applicable": 24
+        },
+        "evidence": {
+          "correct": 12,
+          "answered": 24,
+          "applicable": 24
+        }
+      },
+      "objective_action": {
+        "correct": 0,
+        "answered": 0,
+        "applicable": 0
+      },
+      "unscorable_action_cases": 24,
+      "status": {
+        "ok": 24,
+        "blocked": 0,
+        "timeout": 0,
+        "invalid": 0
+      },
+      "routes": {
+        "generated": 24,
+        "neural_unique": 0,
+        "neural_with_id_tiebreak": 0
+      },
+      "attempts": 24,
+      "retries": 0,
+      "invalid_attempts": 0,
+      "transport_errors": 0,
+      "latency_seconds": {
+        "median": 1.747,
+        "p95": 8.297
+      },
+      "strict_four_points": {
+        "points": 66,
+        "possible": 96
+      }
+    },
+    "cfc-v1": {
+      "fields": {
+        "action": {
+          "correct": 24,
+          "answered": 24,
+          "applicable": 24
+        },
+        "earliest": {
+          "correct": 0,
+          "answered": 0,
+          "applicable": 24
+        },
+        "alone": {
+          "correct": 0,
+          "answered": 0,
+          "applicable": 24
+        },
+        "evidence": {
+          "correct": 0,
+          "answered": 0,
+          "applicable": 24
+        }
+      },
+      "objective_action": {
+        "correct": 0,
+        "answered": 0,
+        "applicable": 0
+      },
+      "unscorable_action_cases": 24,
+      "status": {
+        "ok": 24,
+        "blocked": 0,
+        "timeout": 0,
+        "invalid": 0
+      },
+      "routes": {
+        "generated": 0,
+        "neural_unique": 15,
+        "neural_with_id_tiebreak": 9
+      },
+      "attempts": 0,
+      "retries": 0,
+      "invalid_attempts": 0,
+      "transport_errors": 0,
+      "latency_seconds": {
+        "median": 0.0,
+        "p95": 0.0
+      },
+      "strict_four_points": {
+        "points": 24,
+        "possible": 96
+      }
+    },
+    "cfc-v2": {
+      "fields": {
+        "action": {
+          "correct": 24,
+          "answered": 24,
+          "applicable": 24
+        },
+        "earliest": {
+          "correct": 0,
+          "answered": 0,
+          "applicable": 24
+        },
+        "alone": {
+          "correct": 0,
+          "answered": 0,
+          "applicable": 24
+        },
+        "evidence": {
+          "correct": 0,
+          "answered": 0,
+          "applicable": 24
+        }
+      },
+      "objective_action": {
+        "correct": 0,
+        "answered": 0,
+        "applicable": 0
+      },
+      "unscorable_action_cases": 24,
+      "status": {
+        "ok": 24,
+        "blocked": 0,
+        "timeout": 0,
+        "invalid": 0
+      },
+      "routes": {
+        "generated": 0,
+        "neural_unique": 18,
+        "neural_with_id_tiebreak": 6
+      },
+      "attempts": 0,
+      "retries": 0,
+      "invalid_attempts": 0,
+      "transport_errors": 0,
+      "latency_seconds": {
+        "median": 0.0,
+        "p95": 0.001
+      },
+      "strict_four_points": {
+        "points": 24,
+        "possible": 96
+      }
+    }
+  },
+  "rain_objective": {
+    "gemma4:12b": {
+      "fields": {
+        "action": {
+          "correct": 6,
+          "answered": 6,
+          "applicable": 6
+        },
+        "earliest": {
+          "correct": 3,
+          "answered": 6,
+          "applicable": 6
+        },
+        "alone": {
+          "correct": 3,
+          "answered": 6,
+          "applicable": 6
+        },
+        "evidence": {
+          "correct": 6,
+          "answered": 6,
+          "applicable": 6
+        }
+      },
+      "objective_action": {
+        "correct": 2,
+        "answered": 6,
+        "applicable": 6
+      },
+      "unscorable_action_cases": 0,
+      "status": {
+        "ok": 6,
+        "blocked": 0,
+        "timeout": 0,
+        "invalid": 0
+      },
+      "routes": {
+        "generated": 6,
+        "neural_unique": 0,
+        "neural_with_id_tiebreak": 0
+      },
+      "attempts": 6,
+      "retries": 0,
+      "invalid_attempts": 0,
+      "transport_errors": 0,
+      "latency_seconds": {
+        "median": 1.976,
+        "p95": 9.686
+      },
+      "strict_four_points": {
+        "points": 18,
+        "possible": 24
+      }
+    },
+    "cfc-v1": {
+      "fields": {
+        "action": {
+          "correct": 6,
+          "answered": 6,
+          "applicable": 6
+        },
+        "earliest": {
+          "correct": 0,
+          "answered": 0,
+          "applicable": 6
+        },
+        "alone": {
+          "correct": 0,
+          "answered": 0,
+          "applicable": 6
+        },
+        "evidence": {
+          "correct": 0,
+          "answered": 0,
+          "applicable": 6
+        }
+      },
+      "objective_action": {
+        "correct": 0,
+        "answered": 6,
+        "applicable": 6
+      },
+      "unscorable_action_cases": 0,
+      "status": {
+        "ok": 6,
+        "blocked": 0,
+        "timeout": 0,
+        "invalid": 0
+      },
+      "routes": {
+        "generated": 0,
+        "neural_unique": 3,
+        "neural_with_id_tiebreak": 3
+      },
+      "attempts": 0,
+      "retries": 0,
+      "invalid_attempts": 0,
+      "transport_errors": 0,
+      "latency_seconds": {
+        "median": 0.0,
+        "p95": 0.0
+      },
+      "strict_four_points": {
+        "points": 6,
+        "possible": 24
+      }
+    },
+    "cfc-v2": {
+      "fields": {
+        "action": {
+          "correct": 6,
+          "answered": 6,
+          "applicable": 6
+        },
+        "earliest": {
+          "correct": 0,
+          "answered": 0,
+          "applicable": 6
+        },
+        "alone": {
+          "correct": 0,
+          "answered": 0,
+          "applicable": 6
+        },
+        "evidence": {
+          "correct": 0,
+          "answered": 0,
+          "applicable": 6
+        }
+      },
+      "objective_action": {
+        "correct": 0,
+        "answered": 6,
+        "applicable": 6
+      },
+      "unscorable_action_cases": 0,
+      "status": {
+        "ok": 6,
+        "blocked": 0,
+        "timeout": 0,
+        "invalid": 0
+      },
+      "routes": {
+        "generated": 0,
+        "neural_unique": 6,
+        "neural_with_id_tiebreak": 0
+      },
+      "attempts": 0,
+      "retries": 0,
+      "invalid_attempts": 0,
+      "transport_errors": 0,
+      "latency_seconds": {
+        "median": 0.0,
+        "p95": 0.0
+      },
+      "strict_four_points": {
+        "points": 6,
+        "possible": 24
+      }
+    }
+  },
+  "station": {
+    "gemma4:12b": {
+      "fields": {
+        "action": {
+          "correct": 5,
+          "answered": 5,
+          "applicable": 5
+        },
+        "calibration_cost": {
+          "correct": 3,
+          "answered": 5,
+          "applicable": 5
+        },
+        "record_scope": {
+          "correct": 5,
+          "answered": 5,
+          "applicable": 5
+        },
+        "restart_by_deadline": {
+          "correct": 5,
+          "answered": 5,
+          "applicable": 5
+        },
+        "evidence": {
+          "correct": 4,
+          "answered": 5,
+          "applicable": 5
+        }
+      },
+      "objective_action": {
+        "correct": 5,
+        "answered": 5,
+        "applicable": 5
+      },
+      "unscorable_action_cases": 0,
+      "status": {
+        "ok": 5,
+        "blocked": 0,
+        "timeout": 0,
+        "invalid": 0
+      },
+      "routes": {
+        "generated": 5,
+        "neural_unique": 0,
+        "neural_with_id_tiebreak": 0
+      },
+      "attempts": 5,
+      "retries": 0,
+      "invalid_attempts": 0,
+      "transport_errors": 0,
+      "latency_seconds": {
+        "median": 1.843,
+        "p95": 2.069
+      }
+    },
+    "cfc-v1": {
+      "fields": {
+        "action": {
+          "correct": 5,
+          "answered": 5,
+          "applicable": 5
+        },
+        "calibration_cost": {
+          "correct": 0,
+          "answered": 0,
+          "applicable": 5
+        },
+        "record_scope": {
+          "correct": 0,
+          "answered": 0,
+          "applicable": 5
+        },
+        "restart_by_deadline": {
+          "correct": 0,
+          "answered": 0,
+          "applicable": 5
+        },
+        "evidence": {
+          "correct": 0,
+          "answered": 0,
+          "applicable": 5
+        }
+      },
+      "objective_action": {
+        "correct": 1,
+        "answered": 5,
+        "applicable": 5
+      },
+      "unscorable_action_cases": 0,
+      "status": {
+        "ok": 5,
+        "blocked": 0,
+        "timeout": 0,
+        "invalid": 0
+      },
+      "routes": {
+        "generated": 0,
+        "neural_unique": 5,
+        "neural_with_id_tiebreak": 0
+      },
+      "attempts": 0,
+      "retries": 0,
+      "invalid_attempts": 0,
+      "transport_errors": 0,
+      "latency_seconds": {
+        "median": 0.0,
+        "p95": 0.001
+      }
+    },
+    "cfc-v2": {
+      "fields": {
+        "action": {
+          "correct": 5,
+          "answered": 5,
+          "applicable": 5
+        },
+        "calibration_cost": {
+          "correct": 0,
+          "answered": 0,
+          "applicable": 5
+        },
+        "record_scope": {
+          "correct": 0,
+          "answered": 0,
+          "applicable": 5
+        },
+        "restart_by_deadline": {
+          "correct": 0,
+          "answered": 0,
+          "applicable": 5
+        },
+        "evidence": {
+          "correct": 0,
+          "answered": 0,
+          "applicable": 5
+        }
+      },
+      "objective_action": {
+        "correct": 3,
+        "answered": 5,
+        "applicable": 5
+      },
+      "unscorable_action_cases": 0,
+      "status": {
+        "ok": 5,
+        "blocked": 0,
+        "timeout": 0,
+        "invalid": 0
+      },
+      "routes": {
+        "generated": 0,
+        "neural_unique": 4,
+        "neural_with_id_tiebreak": 1
+      },
+      "attempts": 0,
+      "retries": 0,
+      "invalid_attempts": 0,
+      "transport_errors": 0,
+      "latency_seconds": {
+        "median": 0.0,
+        "p95": 0.001
+      }
+    }
+  },
+  "station_holdout": {
+    "gemma4:12b": {
+      "fields": {
+        "action": {
+          "correct": 3,
+          "answered": 3,
+          "applicable": 3
+        },
+        "calibration_cost": {
+          "correct": 2,
+          "answered": 3,
+          "applicable": 3
+        },
+        "record_scope": {
+          "correct": 3,
+          "answered": 3,
+          "applicable": 3
+        },
+        "restart_by_deadline": {
+          "correct": 3,
+          "answered": 3,
+          "applicable": 3
+        },
+        "evidence": {
+          "correct": 2,
+          "answered": 3,
+          "applicable": 3
+        }
+      },
+      "objective_action": {
+        "correct": 3,
+        "answered": 3,
+        "applicable": 3
+      },
+      "unscorable_action_cases": 0,
+      "status": {
+        "ok": 3,
+        "blocked": 0,
+        "timeout": 0,
+        "invalid": 0
+      },
+      "routes": {
+        "generated": 3,
+        "neural_unique": 0,
+        "neural_with_id_tiebreak": 0
+      },
+      "attempts": 3,
+      "retries": 0,
+      "invalid_attempts": 0,
+      "transport_errors": 0,
+      "latency_seconds": {
+        "median": 1.865,
+        "p95": 2.069
+      }
+    },
+    "cfc-v1": {
+      "fields": {
+        "action": {
+          "correct": 3,
+          "answered": 3,
+          "applicable": 3
+        },
+        "calibration_cost": {
+          "correct": 0,
+          "answered": 0,
+          "applicable": 3
+        },
+        "record_scope": {
+          "correct": 0,
+          "answered": 0,
+          "applicable": 3
+        },
+        "restart_by_deadline": {
+          "correct": 0,
+          "answered": 0,
+          "applicable": 3
+        },
+        "evidence": {
+          "correct": 0,
+          "answered": 0,
+          "applicable": 3
+        }
+      },
+      "objective_action": {
+        "correct": 0,
+        "answered": 3,
+        "applicable": 3
+      },
+      "unscorable_action_cases": 0,
+      "status": {
+        "ok": 3,
+        "blocked": 0,
+        "timeout": 0,
+        "invalid": 0
+      },
+      "routes": {
+        "generated": 0,
+        "neural_unique": 3,
+        "neural_with_id_tiebreak": 0
+      },
+      "attempts": 0,
+      "retries": 0,
+      "invalid_attempts": 0,
+      "transport_errors": 0,
+      "latency_seconds": {
+        "median": 0.001,
+        "p95": 0.001
+      }
+    },
+    "cfc-v2": {
+      "fields": {
+        "action": {
+          "correct": 3,
+          "answered": 3,
+          "applicable": 3
+        },
+        "calibration_cost": {
+          "correct": 0,
+          "answered": 0,
+          "applicable": 3
+        },
+        "record_scope": {
+          "correct": 0,
+          "answered": 0,
+          "applicable": 3
+        },
+        "restart_by_deadline": {
+          "correct": 0,
+          "answered": 0,
+          "applicable": 3
+        },
+        "evidence": {
+          "correct": 0,
+          "answered": 0,
+          "applicable": 3
+        }
+      },
+      "objective_action": {
+        "correct": 1,
+        "answered": 3,
+        "applicable": 3
+      },
+      "unscorable_action_cases": 0,
+      "status": {
+        "ok": 3,
+        "blocked": 0,
+        "timeout": 0,
+        "invalid": 0
+      },
+      "routes": {
+        "generated": 0,
+        "neural_unique": 2,
+        "neural_with_id_tiebreak": 1
+      },
+      "attempts": 0,
+      "retries": 0,
+      "invalid_attempts": 0,
+      "transport_errors": 0,
+      "latency_seconds": {
+        "median": 0.0,
+        "p95": 0.001
+      }
+    }
+  },
+  "live_objective": {
+    "gemma4:12b": {
+      "fields": {
+        "action": {
+          "correct": 11,
+          "answered": 11,
+          "applicable": 11
+        }
+      },
+      "objective_action": {
+        "correct": 7,
+        "answered": 11,
+        "applicable": 11
+      },
+      "unscorable_action_cases": 0,
+      "status": {
+        "ok": 11,
+        "blocked": 0,
+        "timeout": 0,
+        "invalid": 0
+      },
+      "routes": {
+        "generated": 11,
+        "neural_unique": 0,
+        "neural_with_id_tiebreak": 0
+      },
+      "attempts": 11,
+      "retries": 0,
+      "invalid_attempts": 0,
+      "transport_errors": 0,
+      "latency_seconds": {
+        "median": 1.937,
+        "p95": 9.686
+      }
+    },
+    "cfc-v1": {
+      "fields": {
+        "action": {
+          "correct": 11,
+          "answered": 11,
+          "applicable": 11
+        }
+      },
+      "objective_action": {
+        "correct": 1,
+        "answered": 11,
+        "applicable": 11
+      },
+      "unscorable_action_cases": 0,
+      "status": {
+        "ok": 11,
+        "blocked": 0,
+        "timeout": 0,
+        "invalid": 0
+      },
+      "routes": {
+        "generated": 0,
+        "neural_unique": 8,
+        "neural_with_id_tiebreak": 3
+      },
+      "attempts": 0,
+      "retries": 0,
+      "invalid_attempts": 0,
+      "transport_errors": 0,
+      "latency_seconds": {
+        "median": 0.0,
+        "p95": 0.001
+      }
+    },
+    "cfc-v2": {
+      "fields": {
+        "action": {
+          "correct": 11,
+          "answered": 11,
+          "applicable": 11
+        }
+      },
+      "objective_action": {
+        "correct": 3,
+        "answered": 11,
+        "applicable": 11
+      },
+      "unscorable_action_cases": 0,
+      "status": {
+        "ok": 11,
+        "blocked": 0,
+        "timeout": 0,
+        "invalid": 0
+      },
+      "routes": {
+        "generated": 0,
+        "neural_unique": 10,
+        "neural_with_id_tiebreak": 1
+      },
+      "attempts": 0,
+      "retries": 0,
+      "invalid_attempts": 0,
+      "transport_errors": 0,
+      "latency_seconds": {
+        "median": 0.0,
+        "p95": 0.001
+      }
+    }
+  }
+}

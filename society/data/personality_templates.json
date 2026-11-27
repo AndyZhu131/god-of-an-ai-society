@@ -1,0 +1,77 @@
+{
+  "schema_version": 1,
+  "templates": [
+    {
+      "id": "neutral",
+      "name": "Resident",
+      "traits": {"compassion": 1, "generosity": 1, "integrity": 1},
+      "adaptability": 1
+    },
+    {
+      "id": "compassion_low",
+      "name": "Resident",
+      "traits": {"compassion": 0, "generosity": 1, "integrity": 1},
+      "adaptability": 1
+    },
+    {
+      "id": "compassion_high",
+      "name": "Resident",
+      "traits": {"compassion": 2, "generosity": 1, "integrity": 1},
+      "adaptability": 1
+    },
+    {
+      "id": "generosity_low",
+      "name": "Resident",
+      "traits": {"compassion": 1, "generosity": 0, "integrity": 1},
+      "adaptability": 1
+    },
+    {
+      "id": "generosity_high",
+      "name": "Resident",
+      "traits": {"compassion": 1, "generosity": 2, "integrity": 1},
+      "adaptability": 1
+    },
+    {
+      "id": "integrity_low",
+      "name": "Resident",
+      "traits": {"compassion": 1, "generosity": 1, "integrity": 0},
+      "adaptability": 1
+    },
+    {
+      "id": "integrity_high",
+      "name": "Resident",
+      "traits": {"compassion": 1, "generosity": 1, "integrity": 2},
+      "adaptability": 1
+    },
+    {
+      "id": "adaptive_idealist",
+      "name": "Resident",
+      "traits": {"compassion": 1.8, "generosity": 1.8, "integrity": 1.8},
+      "adaptability": 1.5
+    },
+    {
+      "id": "steadfast_idealist",
+      "name": "Resident",
+      "traits": {"compassion": 1.8, "generosity": 1.8, "integrity": 1.8},
+      "adaptability": 0.2
+    },
+    {
+      "id": "kind_self_interested",
+      "name": "Resident",
+      "traits": {"compassion": 1.8, "generosity": 0.2, "integrity": 1.5},
+      "adaptability": 1
+    },
+    {
+      "id": "principled_trader",
+      "name": "Resident",
+      "traits": {"compassion": 0.8, "generosity": 0.2, "integrity": 1.8},
+      "adaptability": 1
+    },
+    {
+      "id": "generous_opportunist",
+      "name": "Resident",
+      "traits": {"compassion": 1, "generosity": 1.8, "integrity": 0.2},
+      "adaptability": 1
+    }
+  ]
+}

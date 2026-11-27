@@ -1,0 +1,55 @@
+{
+  "targeted": {
+    "exit_code": 0,
+    "tests": 18,
+    "seconds": 0.502,
+    "skips": []
+  },
+  "production": {
+    "exit_code": 0,
+    "tests": 203,
+    "seconds": 5.518,
+    "skips": [
+      "test_loopback_socket_accepts_step (test_ashlands_live.AshlandsLiveTests.test_loopback_socket_accepts_step) ... skipped 'Loopback connection is denied: [WinError 10013] An attempt was made to access a socket in a way forbidden by its access permissions'"
+    ]
+  },
+  "evaluation_case_repeat_exact": true,
+  "historical_v2_pressure_checkpoint_exact": true,
+  "pressure_replay": {
+    "v2": {
+      "matches": true,
+      "rounds": 100
+    },
+    "small": {
+      "matches": true,
+      "rounds": 100
+    },
+    "wide": {
+      "matches": true,
+      "rounds": 100
+    }
+  },
+  "training_replay": {
+    "exact_checkpoint_bytes": {
+      "life-32.pt": true,
+      "life-8.pt": true,
+      "task-iterative.pt": true,
+      "task-small.pt": true,
+      "task-wide.pt": true
+    },
+    "exact_parameters": true
+  },
+  "sha256": {
+    "PROTOCOL.md": "a5c75ed277a21f59d262255c2c094c0b8bd91660926544c530f301e59f93b351",
+    "fixtures.json": "8d908918b48f073176ebc25531c4c5c4971350e5fc982de2482eeabf8796596c",
+    "adapters.py": "5983029b1f8ab1d78f0004ece8a892c6da1f3a4473eca23b6a560c04bece2082",
+    "evaluate.py": "fc7ce411c85110b0ba04bd6d22ab82d509815326b42737e87814c1e3e26d9c0c",
+    "freeze.py": "b314d2c36fc4ec4ed0838a0c2e8d1a1fb2ea94fd1645a051784569de60e4840c",
+    "game.py": "5900638bcb76f4883d8094f2115edea67d5bc9659ad2f579302fcc7b7f4e32d3",
+    "model.py": "d3ee9817df4d3eb3eb318285ef288d8c7be5e115d34daf2e3ed723b49b91aad7",
+    "pressure.py": "ea7d449cf255f30304043dd6901d35450da8ee8062625e5580c19465d27701f3",
+    "test_reasoning.py": "f5b05712676053245282bfd62c5270306b5497c0423240ffb6f31354201029d8",
+    "train.py": "556723cdd654a5ebb0d700ddaa93b37cf3cc15463d9630cc19e61a16cd975ada",
+    "run/evaluation_verified.json": "648da0b172208d60809c66464823f52a905168447ff40274df9a33a2a6bf97e2"
+  }
+}

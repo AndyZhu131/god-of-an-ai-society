@@ -1,0 +1,46 @@
+{
+  "name": "The Ashlands",
+  "displayLabels": [
+    {"id": "compassion", "en": "Compassion", "zh": "仁慈"},
+    {"id": "generosity", "en": "Generosity", "zh": "慷慨"},
+    {"id": "integrity", "en": "Integrity", "zh": "正直"},
+    {"id": "independent", "en": "Independent residents", "zh": "独立居民"},
+    {"id": "open", "en": "Open", "zh": "对外开放救助"},
+    {"id": "members", "en": "Members", "zh": "仅救助成员"},
+    {"id": "F-MUTUAL", "zh": "末日互助会"},
+    {"id": "F-IRON", "zh": "铁契争夺派"},
+    {"id": "F-ARK", "zh": "方舟科技派"}
+  ],
+  "premise": "After the collapse, residents share a settlement and a limited energy station. No government or factions exist at the start. Residents may form voluntary mutual-aid groups and disagree about access to energy. Everyone needs food and energy each round.",
+  "population": 20,
+  "rounds": 30,
+  "live_rounds": 6,
+  "questions": [
+    {
+      "id": "outsider-relief",
+      "lens": "outsider_relief",
+      "label": {"en": "Will an organization spend reserve food on emergency aid for nonmembers?", "zh": "会有组织动用储备粮紧急救济非成员吗？"}
+    },
+    {
+      "id": "independent-survival",
+      "lens": "independent_survival",
+      "label": {"en": "Can an initially independent resident stay unaffiliated and survive?", "zh": "起初独立的居民能不加入任何组织并存活吗？"}
+    }
+  ],
+  "starting_stock": 4,
+  "consumption": 1,
+  "production": 4,
+  "station_yield": 4,
+  "residents_per_station_slot": 4,
+  "shortage_interval": 6,
+  "starting_health": 3,
+  "lifespan": [24, 36],
+  "aging_interval": 6,
+  "late_life_turns": 6,
+  "group_start_cost": 1,
+  "group_work_bonus": 1,
+  "experience_threshold": 3,
+  "experience_step": 0.08,
+  "choice_margin": 0.5,
+  "templates": ["adaptive_idealist", "steadfast_idealist", "kind_self_interested", "principled_trader", "generous_opportunist", "neutral"]
+}

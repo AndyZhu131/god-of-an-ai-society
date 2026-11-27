@@ -8,7 +8,50 @@ Run the scripted demo with `python -X utf8 play.py` using Python 3.10 or later. 
 
 [Agent harness and decision logs](docs/agents.md) explains what each resident sees, how the model submits an action, and how to trace the result.
 
-Development has started on the shared [character data contract](docs/character-data.md). Use `python -X utf8 -m society --template adaptive_keeper --resident-id ari` to inspect an example resident.
+The shared [character data contract](docs/character-data.md) now supports [general character values](docs/character-values.md). Use `python -X utf8 -m society --template adaptive_resident --resident-id ari` to inspect an example resident.
+
+The [social validation benchmark](docs/social-validation.md) checks repeated breaches, principled consistency, and influence on witnesses in a small workshop world. Run `python -X utf8 -m society.social_benchmark` for the programmatic control, or add `--backend ollama` to evaluate choices with Gemma 4 12B in fast mode.
+
+For a quick local check, run `python run_social_test.py`. It starts Ollama if needed, uses the installed Gemma model, and saves four decisions to a timestamped JSON log.
+
+The shared workshop now loads [editable content packs](docs/workshop-content.md), including a mutual-aid example that uses the same general values for voluntary gifts and commitments. Run `python run_social_test.py --value-sweep --decision-mode advisory` to compare both personality dimensions.
+
+## Run Ashlands
+
+Ashlands defaults to CfC on CPU for delegated resident and council decisions. It uses the
+tested hybrid routing, including the existing scripted NPCs and clear single-candidate turns.
+The standard run uses program summaries in English and Chinese.
+
+```bash
+python -m venv .venv
+source .venv/Scripts/activate
+python -m pip install -r requirements-cfc.txt
+python smoke_ashlands.py
+python run_ashlands.py --factions --resources --seed 61 --rounds 40 --no-view --no-codex --out ashlands_seed61.json --cfc-state-out ashlands_seed61_state.json
+python -m unittest discover
+```
+
+These setup commands use Windows Git Bash and Python 3.13.5. With the environment active,
+use `python run_ashlands_live.py` to start the six-round Unity chapter. The original
+scripted path uses `--backend script`. Use `--backend ollama --mode hybrid` for the local
+Gemma benchmark and retain `--model`, `--leader-model`, and the existing reasoning flags.
+Use `--summarize` to opt into local Ollama narration and translation. The Orchard Commons live
+fixture still defaults to script. Other scenarios and benchmarks keep their existing backends.
+See the [model architecture and checkpoint instructions](docs/core-simulation-plan.md#ashlands-decision-model).
+
+With resources enabled, Ashlands keeps an active-resident cap of 24 and schedules up to
+three arrivals every four settled rounds when fewer than 20 residents are active. Random
+arrival points also reserve active slots. New arrivals are eligible for CfC starting in
+the next round. See the [population settings and seed-61 pressure test](docs/ashlands-population-pressure.md)
+for the 100-round command and the historical comparison configuration.
+
+## Play a short chapter in Unity
+
+Open `unity-client/Assets/Scenes/SampleScene.unity` and select **Live** in Play Mode. Choose a seed and a question, then **Start with selected setup**, or **Use current setup** to play the displayed chapter. Inspect a district, resource, or resident directly on the map. **Advance without intervention** is available from the latest round, including while inspecting a resident. To spend influence, select **Intervene**, choose a power and any required source record, then select an eligible destination. Review the cost and access terms before **Confirm & advance**. After settlement, read the round chronicle or open its receipt. While browsing earlier rounds, select **Latest** to play again.
+
+Open **Ending** to review the question's findings and their evidence. Save one keepsake, then use **New Chapter** to replay the same seed or try another seed and question. This replaces the active Live replay and retains the last saved keepsake for this server session. **Archive** opens the bundled replay at any time.
+
+Use `--rounds` to change the chapter length. The Orchard Commons fixture defaults to three rounds. See the [Unity walkthrough](unity-client/README.md).
 
 ## 焚船之后
 
@@ -78,21 +121,20 @@ python -X utf8 play.py --private-archive
 
 ## 让本地模型决策
 
-打开 [Ollama for Windows](https://ollama.com/download/windows)。使用便携版且模型已存放在 D 盘时，在第一个 PowerShell 窗口启动服务，并保持窗口打开。
+安装 [Ollama for Windows](https://ollama.com/download/windows)。如果使用 D 盘便携版，可以在 Git Bash 中手动启动服务，并保持窗口打开。
 
-```powershell
-$env:OLLAMA_MODELS = 'D:\AI-Society\ollama-models'
-$env:OLLAMA_HOST = '127.0.0.1:11434'
-& 'D:\AI-Society\ollama\ollama.exe' serve
+```sh
+OLLAMA_MODELS='D:/AI-Society/ollama-models' OLLAMA_HOST='127.0.0.1:11434' \
+  /d/AI-Society/ollama/ollama.exe serve
 ```
 
-新开一个 PowerShell 窗口，进入项目根目录。先确认服务可连接且已识别模型。
+在另一个终端窗口进入项目根目录，确认服务可连接且已识别模型。
 
-```powershell
-(Invoke-RestMethod 'http://127.0.0.1:11434/api/tags').models.name
+```sh
+curl -fsS http://127.0.0.1:11434/api/tags
 ```
 
-如果列表里缺少 `phi4-mini:3.8b`，用 `ollama pull phi4-mini:3.8b` 下载。便携版可将这条命令里的 `ollama` 换成 `& 'D:\AI-Society\ollama\ollama.exe'`。
+如果列表里缺少 `phi4-mini:3.8b`，用 `ollama pull phi4-mini:3.8b` 下载。使用便携版时，在 Git Bash 运行 `/d/AI-Society/ollama/ollama.exe pull phi4-mini:3.8b`。
 
 ### 只跑第一轮
 

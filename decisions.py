@@ -2,6 +2,7 @@
 
 import json
 from dataclasses import dataclass
+from http.client import IncompleteRead
 from urllib.error import HTTPError, URLError
 from urllib.request import Request, urlopen
 
@@ -10,6 +11,7 @@ from agents import Decision, Turn
 
 DEFAULT_MODEL = "phi4-mini:3.8b"
 DEFAULT_THINK_MODEL = "gemma4:12b"
+OLLAMA_URL = "http://127.0.0.1:11434"
 SCHEMA_RETRY_FEEDBACK = "Return one valid JSON object using the required schema."
 PILOT_PROMPT = """Play the resident on the state card. Consider your goal, habits, visible evidence,
 escape options, and who has accepted a cost for whom. You may wait, take risks, keep or break a promise,
@@ -28,23 +30,40 @@ class ModelUnavailable(RuntimeError):
     """The inference server or model could not be reached."""
 
 
+class RetryableModelError(ModelUnavailable):
+    """A temporary transport or server failure."""
+
+
 @dataclass
 class ModelStats:
     calls: int = 0
+    attempts: int = 0
+    timeouts: int = 0
+    missing_token_counts: int = 0
+    completed_decisions: int = 0
+    decision_seconds: float = 0
     invalid: int = 0
     retries: int = 0
     prompt_tokens: int = 0
     generated_tokens: int = 0
+    timed_responses: int = 0
+    total_duration_ns: int = 0
+    eval_duration_ns: int = 0
+    length_limited: int = 0
 
 
 class OllamaPolicy:
-    def __init__(self, model=None, *, think=False, timeout=120, seed=None, prompt=PILOT_PROMPT):
+    def __init__(self, model=None, *, think=False, timeout=120, seed=None, prompt=PILOT_PROMPT, num_predict=None):
         self.model = model if model is not None else (DEFAULT_THINK_MODEL if think else DEFAULT_MODEL)
         self.think = think
         self.timeout = timeout
         self.seed = seed
         self.prompt = prompt
+        self.num_predict = (768 if think else 256) if num_predict is None else num_predict
+        if type(self.num_predict) is not int or self.num_predict < 1:
+            raise ValueError("num_predict must be a positive integer.")
         self.stats = ModelStats()
+        self.on_attempt = None
 
     def build_request(self, turn: Turn) -> dict:
         request = {
@@ -52,7 +71,7 @@ class OllamaPolicy:
             "stream": False,
             "think": self.think,
             "keep_alive": "5m",
-            "options": {"num_ctx": 4096, "num_predict": 768 if self.think else 256, "temperature": 0.55},
+            "options": {"num_ctx": 4096, "num_predict": self.num_predict, "temperature": 0.55},
             "format": {
                 "type": "object",
                 "properties": {
@@ -86,10 +105,20 @@ class OllamaPolicy:
     def __call__(self, turn: Turn) -> Decision:
         request = self.build_request(turn)
         for attempt in range(2):
+            self.stats.attempts += 1
+            if self.on_attempt:
+                self.on_attempt()
             response = self.chat(request)
             self.stats.calls += 1
+            self.stats.missing_token_counts += int(any(response.get(key) is None
+                                                       for key in ("prompt_eval_count", "eval_count")))
             self.stats.prompt_tokens += response.get("prompt_eval_count") or 0
             self.stats.generated_tokens += response.get("eval_count") or 0
+            if response.get("total_duration") is not None:
+                self.stats.timed_responses += 1
+                self.stats.total_duration_ns += response["total_duration"]
+                self.stats.eval_duration_ns += response.get("eval_duration") or 0
+            self.stats.length_limited += int(response.get("done_reason") == "length")
             try:
                 decision = self.decode_decision(json.loads(response["message"]["content"]))
                 feedback = self.validation_error(turn, decision)
@@ -105,18 +134,25 @@ class OllamaPolicy:
         return Decision("")
 
     def chat(self, body: dict) -> dict:
-        request = Request("http://127.0.0.1:11434/api/chat",
+        request = Request(f"{OLLAMA_URL}/api/chat",
                           data=json.dumps(body, ensure_ascii=False).encode("utf-8"),
                           headers={"Content-Type": "application/json"})
         try:
             with urlopen(request, timeout=self.timeout) as response:
                 return json.load(response)
         except HTTPError as error:
+            self.stats.timeouts += int(error.code in {408, 504})
             if error.code == 404:
                 raise ModelUnavailable(f"找不到模型。请先运行 ollama pull {self.model}。") from error
+            if error.code in {408, 429, 500, 502, 503, 504}:
+                raise RetryableModelError(f"Ollama 请求失败（HTTP {error.code}）。") from error
             raise ModelUnavailable(f"Ollama 请求失败（HTTP {error.code}）。") from error
-        except (URLError, TimeoutError) as error:
-            raise ModelUnavailable("无法连接本机 Ollama 或请求超时。请确认 Ollama 已启动。") from error
+        except (OSError, IncompleteRead, json.JSONDecodeError) as error:
+            cause = error.reason if isinstance(error, URLError) else error
+            if isinstance(cause, TimeoutError):
+                self.stats.timeouts += 1
+                raise RetryableModelError(f"Ollama 请求超时（{self.timeout} 秒）。") from error
+            raise RetryableModelError(f"Ollama 连接中断（{cause}）。") from error
 
 
 class ScriptedPolicy:

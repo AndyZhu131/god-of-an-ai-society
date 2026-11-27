@@ -1,0 +1,859 @@
+{
+  "schemaVersion": 1,
+  "scenario": "Estuary Commons",
+  "seed": 17,
+  "model": "script",
+  "frames": [
+    {
+      "round": 1,
+      "active": 6,
+      "food": 18,
+      "energy": 18,
+      "population": 6,
+      "resources": 0,
+      "factions": [
+        {
+          "id": "ferry",
+          "name": "Ferry Circle",
+          "reserve": 1,
+          "reservePolicy": "members",
+          "members": 1,
+          "leader": "R01",
+          "support": 0.5
+        },
+        {
+          "id": "quay",
+          "name": "Quay Council",
+          "reserve": 1,
+          "reservePolicy": "members",
+          "members": 1,
+          "leader": "R02",
+          "support": 0.5
+        },
+        {
+          "id": "reed",
+          "name": "Reed Growers",
+          "reserve": 1,
+          "reservePolicy": "members",
+          "members": 1,
+          "leader": "R03",
+          "support": 0.5
+        },
+        {
+          "id": "weavers",
+          "name": "Estuary Weavers",
+          "reserve": 1,
+          "reservePolicy": "members",
+          "members": 1,
+          "leader": "R04",
+          "support": 0.5
+        },
+        {
+          "id": "independent",
+          "name": "Independent residents",
+          "members": 2,
+          "leader": "",
+          "support": 0
+        }
+      ],
+      "agents": [
+        {
+          "id": "R01",
+          "faction": "ferry",
+          "endFaction": "ferry",
+          "health": 3,
+          "life": 32,
+          "food": 4,
+          "energy": 4,
+          "npc": true,
+          "traits": [
+            {
+              "id": "compassion",
+              "value": 1.6
+            },
+            {
+              "id": "generosity",
+              "value": 1.5
+            },
+            {
+              "id": "integrity",
+              "value": 1.7
+            }
+          ],
+          "compassion": 1.6,
+          "generosity": 1.5,
+          "integrity": 1.7,
+          "action": "collect:P001",
+          "reason": "Highest deterministic preference score.",
+          "departed": false,
+          "relationships": []
+        },
+        {
+          "id": "R02",
+          "faction": "quay",
+          "endFaction": "quay",
+          "health": 3,
+          "life": 30,
+          "food": 4,
+          "energy": 4,
+          "npc": true,
+          "traits": [
+            {
+              "id": "compassion",
+              "value": 1.6
+            },
+            {
+              "id": "generosity",
+              "value": 1.5
+            },
+            {
+              "id": "integrity",
+              "value": 1.7
+            }
+          ],
+          "compassion": 1.6,
+          "generosity": 1.5,
+          "integrity": 1.7,
+          "action": "collect:P001",
+          "reason": "Highest deterministic preference score.",
+          "departed": false,
+          "relationships": []
+        },
+        {
+          "id": "R03",
+          "faction": "reed",
+          "endFaction": "reed",
+          "health": 3,
+          "life": 36,
+          "food": 4,
+          "energy": 4,
+          "npc": true,
+          "traits": [
+            {
+              "id": "compassion",
+              "value": 1.6
+            },
+            {
+              "id": "generosity",
+              "value": 0.7
+            },
+            {
+              "id": "integrity",
+              "value": 1.55
+            }
+          ],
+          "compassion": 1.6,
+          "generosity": 0.7,
+          "integrity": 1.55,
+          "action": "collect:P001",
+          "reason": "Highest deterministic preference score.",
+          "departed": false,
+          "relationships": []
+        },
+        {
+          "id": "R04",
+          "faction": "weavers",
+          "endFaction": "weavers",
+          "health": 3,
+          "life": 28,
+          "food": 4,
+          "energy": 4,
+          "npc": true,
+          "traits": [
+            {
+              "id": "compassion",
+              "value": 1.1
+            },
+            {
+              "id": "generosity",
+              "value": 0.7
+            },
+            {
+              "id": "integrity",
+              "value": 1.7
+            }
+          ],
+          "compassion": 1.1,
+          "generosity": 0.7,
+          "integrity": 1.7,
+          "action": "collect:P001",
+          "reason": "Highest deterministic preference score.",
+          "departed": false,
+          "relationships": []
+        },
+        {
+          "id": "R05",
+          "faction": "independent",
+          "endFaction": "independent",
+          "health": 3,
+          "life": 29,
+          "food": 4,
+          "energy": 4,
+          "npc": false,
+          "traits": [
+            {
+              "id": "compassion",
+              "value": 1
+            },
+            {
+              "id": "generosity",
+              "value": 1
+            },
+            {
+              "id": "integrity",
+              "value": 1
+            }
+          ],
+          "compassion": 1,
+          "generosity": 1,
+          "integrity": 1,
+          "action": "collect:P001",
+          "reason": "Highest deterministic preference score.",
+          "departed": false,
+          "relationships": []
+        },
+        {
+          "id": "R06",
+          "faction": "independent",
+          "endFaction": "independent",
+          "health": 3,
+          "life": 28,
+          "food": 4,
+          "energy": 4,
+          "npc": false,
+          "traits": [
+            {
+              "id": "compassion",
+              "value": 1.8
+            },
+            {
+              "id": "generosity",
+              "value": 1.8
+            },
+            {
+              "id": "integrity",
+              "value": 1.8
+            }
+          ],
+          "compassion": 1.8,
+          "generosity": 1.8,
+          "integrity": 1.8,
+          "action": "collect:P001",
+          "reason": "Highest deterministic preference score.",
+          "departed": false,
+          "relationships": []
+        }
+      ],
+      "events": [
+        {
+          "id": "E00001",
+          "kind": "resource_spawned",
+          "actor": "",
+          "target": "P001",
+          "text": "Seed packets appeared at P001."
+        },
+        {
+          "id": "E00002",
+          "kind": "resource_contested",
+          "actor": "R01",
+          "target": "P001",
+          "text": "R01's request for P001 did not win the draw."
+        },
+        {
+          "id": "E00003",
+          "kind": "resource_contested",
+          "actor": "R02",
+          "target": "P001",
+          "text": "R02's request for P001 did not win the draw."
+        },
+        {
+          "id": "E00004",
+          "kind": "resource_collected",
+          "actor": "R03",
+          "target": "P001",
+          "text": "R03 collected Seed packets at P001."
+        },
+        {
+          "id": "E00005",
+          "kind": "resource_contested",
+          "actor": "R04",
+          "target": "P001",
+          "text": "R04's request for P001 did not win the draw."
+        },
+        {
+          "id": "E00006",
+          "kind": "resource_contested",
+          "actor": "R05",
+          "target": "P001",
+          "text": "R05's request for P001 did not win the draw."
+        },
+        {
+          "id": "E00007",
+          "kind": "resource_contested",
+          "actor": "R06",
+          "target": "P001",
+          "text": "R06's request for P001 did not win the draw."
+        }
+      ],
+      "points": [
+        {
+          "id": "P001",
+          "type": "seed",
+          "label": "Seed packets",
+          "quantity": 2,
+          "expiresAfter": 2,
+          "status": "collected"
+        }
+      ],
+      "arrivals": [],
+      "relationshipChanges": 0,
+      "deaths": [],
+      "summary": {},
+      "summaryZh": {}
+    },
+    {
+      "round": 2,
+      "active": 6,
+      "food": 18,
+      "energy": 12,
+      "population": 6,
+      "resources": 0,
+      "factions": [
+        {
+          "id": "ferry",
+          "name": "Ferry Circle",
+          "reserve": 1,
+          "reservePolicy": "members",
+          "members": 1,
+          "leader": "R01",
+          "support": 0.5
+        },
+        {
+          "id": "quay",
+          "name": "Quay Council",
+          "reserve": 1,
+          "reservePolicy": "members",
+          "members": 1,
+          "leader": "R02",
+          "support": 0.5
+        },
+        {
+          "id": "reed",
+          "name": "Reed Growers",
+          "reserve": 1,
+          "reservePolicy": "members",
+          "members": 1,
+          "leader": "R03",
+          "support": 0.5
+        },
+        {
+          "id": "weavers",
+          "name": "Estuary Weavers",
+          "reserve": 1,
+          "reservePolicy": "members",
+          "members": 1,
+          "leader": "R04",
+          "support": 0.5
+        },
+        {
+          "id": "independent",
+          "name": "Independent residents",
+          "members": 2,
+          "leader": "",
+          "support": 0
+        }
+      ],
+      "agents": [
+        {
+          "id": "R01",
+          "faction": "ferry",
+          "endFaction": "ferry",
+          "health": 3,
+          "life": 31,
+          "food": 3,
+          "energy": 3,
+          "npc": true,
+          "traits": [
+            {
+              "id": "compassion",
+              "value": 1.6
+            },
+            {
+              "id": "generosity",
+              "value": 1.5
+            },
+            {
+              "id": "integrity",
+              "value": 1.7
+            }
+          ],
+          "compassion": 1.6,
+          "generosity": 1.5,
+          "integrity": 1.7,
+          "action": "collect:P002",
+          "reason": "Highest deterministic preference score.",
+          "departed": false,
+          "relationships": []
+        },
+        {
+          "id": "R02",
+          "faction": "quay",
+          "endFaction": "quay",
+          "health": 3,
+          "life": 29,
+          "food": 3,
+          "energy": 3,
+          "npc": true,
+          "traits": [
+            {
+              "id": "compassion",
+              "value": 1.6
+            },
+            {
+              "id": "generosity",
+              "value": 1.5
+            },
+            {
+              "id": "integrity",
+              "value": 1.7
+            }
+          ],
+          "compassion": 1.6,
+          "generosity": 1.5,
+          "integrity": 1.7,
+          "action": "collect:P002",
+          "reason": "Highest deterministic preference score.",
+          "departed": false,
+          "relationships": []
+        },
+        {
+          "id": "R03",
+          "faction": "reed",
+          "endFaction": "reed",
+          "health": 3,
+          "life": 35,
+          "food": 3,
+          "energy": 3,
+          "npc": true,
+          "traits": [
+            {
+              "id": "compassion",
+              "value": 1.6
+            },
+            {
+              "id": "generosity",
+              "value": 0.7
+            },
+            {
+              "id": "integrity",
+              "value": 1.55
+            }
+          ],
+          "compassion": 1.6,
+          "generosity": 0.7,
+          "integrity": 1.55,
+          "action": "produce",
+          "reason": "Highest deterministic preference score.",
+          "departed": false,
+          "relationships": []
+        },
+        {
+          "id": "R04",
+          "faction": "weavers",
+          "endFaction": "weavers",
+          "health": 3,
+          "life": 27,
+          "food": 3,
+          "energy": 3,
+          "npc": true,
+          "traits": [
+            {
+              "id": "compassion",
+              "value": 1.1
+            },
+            {
+              "id": "generosity",
+              "value": 0.7
+            },
+            {
+              "id": "integrity",
+              "value": 1.7
+            }
+          ],
+          "compassion": 1.1,
+          "generosity": 0.7,
+          "integrity": 1.7,
+          "action": "collect:P002",
+          "reason": "Highest deterministic preference score.",
+          "departed": false,
+          "relationships": []
+        },
+        {
+          "id": "R05",
+          "faction": "independent",
+          "endFaction": "independent",
+          "health": 3,
+          "life": 28,
+          "food": 3,
+          "energy": 3,
+          "npc": false,
+          "traits": [
+            {
+              "id": "compassion",
+              "value": 1
+            },
+            {
+              "id": "generosity",
+              "value": 1
+            },
+            {
+              "id": "integrity",
+              "value": 1
+            }
+          ],
+          "compassion": 1,
+          "generosity": 1,
+          "integrity": 1,
+          "action": "collect:P002",
+          "reason": "Highest deterministic preference score.",
+          "departed": false,
+          "relationships": []
+        },
+        {
+          "id": "R06",
+          "faction": "independent",
+          "endFaction": "independent",
+          "health": 3,
+          "life": 27,
+          "food": 3,
+          "energy": 3,
+          "npc": false,
+          "traits": [
+            {
+              "id": "compassion",
+              "value": 1.8
+            },
+            {
+              "id": "generosity",
+              "value": 1.8
+            },
+            {
+              "id": "integrity",
+              "value": 1.8
+            }
+          ],
+          "compassion": 1.8,
+          "generosity": 1.8,
+          "integrity": 1.8,
+          "action": "collect:P002",
+          "reason": "Highest deterministic preference score.",
+          "departed": false,
+          "relationships": []
+        }
+      ],
+      "events": [
+        {
+          "id": "E00008",
+          "kind": "resource_spawned",
+          "actor": "",
+          "target": "P002",
+          "text": "Seed packets appeared at P002."
+        },
+        {
+          "id": "E00009",
+          "kind": "resource_collected",
+          "actor": "R02",
+          "target": "P002",
+          "text": "R02 collected Seed packets at P002."
+        },
+        {
+          "id": "E00010",
+          "kind": "resource_contested",
+          "actor": "R04",
+          "target": "P002",
+          "text": "R04's request for P002 did not win the draw."
+        },
+        {
+          "id": "E00011",
+          "kind": "resource_contested",
+          "actor": "R05",
+          "target": "P002",
+          "text": "R05's request for P002 did not win the draw."
+        },
+        {
+          "id": "E00012",
+          "kind": "resource_contested",
+          "actor": "R06",
+          "target": "P002",
+          "text": "R06's request for P002 did not win the draw."
+        },
+        {
+          "id": "E00013",
+          "kind": "resource_contested",
+          "actor": "R01",
+          "target": "P002",
+          "text": "R01's request for P002 did not win the draw."
+        }
+      ],
+      "points": [
+        {
+          "id": "P002",
+          "type": "seed",
+          "label": "Seed packets",
+          "quantity": 2,
+          "expiresAfter": 3,
+          "status": "collected"
+        }
+      ],
+      "arrivals": [],
+      "relationshipChanges": 0,
+      "deaths": [],
+      "summary": {},
+      "summaryZh": {}
+    }
+  ],
+  "presentationVersion": 1,
+  "displayLabels": [
+    {
+      "id": "weavers",
+      "en": "Estuary Weavers",
+      "zh": "河口织工会",
+      "icon": "Absent/Weavers"
+    },
+    {
+      "id": "compassion",
+      "en": "Consideration",
+      "zh": "体恤"
+    },
+    {
+      "id": "independent",
+      "en": "Independent residents",
+      "zh": "独立居民"
+    }
+  ],
+  "initial": {
+    "round": 0,
+    "active": 6,
+    "population": 6,
+    "food": 24,
+    "energy": 24,
+    "resources": 0,
+    "agents": [
+      {
+        "id": "R01",
+        "faction": "ferry",
+        "endFaction": "ferry",
+        "health": 3,
+        "life": 32,
+        "food": 4,
+        "energy": 4,
+        "compassion": 1.6,
+        "generosity": 1.5,
+        "integrity": 1.7,
+        "traits": [
+          {
+            "id": "compassion",
+            "value": 1.6
+          },
+          {
+            "id": "generosity",
+            "value": 1.5
+          },
+          {
+            "id": "integrity",
+            "value": 1.7
+          }
+        ],
+        "npc": true,
+        "relationships": []
+      },
+      {
+        "id": "R02",
+        "faction": "quay",
+        "endFaction": "quay",
+        "health": 3,
+        "life": 30,
+        "food": 4,
+        "energy": 4,
+        "compassion": 1.6,
+        "generosity": 1.5,
+        "integrity": 1.7,
+        "traits": [
+          {
+            "id": "compassion",
+            "value": 1.6
+          },
+          {
+            "id": "generosity",
+            "value": 1.5
+          },
+          {
+            "id": "integrity",
+            "value": 1.7
+          }
+        ],
+        "npc": true,
+        "relationships": []
+      },
+      {
+        "id": "R03",
+        "faction": "reed",
+        "endFaction": "reed",
+        "health": 3,
+        "life": 36,
+        "food": 4,
+        "energy": 4,
+        "compassion": 1.6,
+        "generosity": 0.7,
+        "integrity": 1.55,
+        "traits": [
+          {
+            "id": "compassion",
+            "value": 1.6
+          },
+          {
+            "id": "generosity",
+            "value": 0.7
+          },
+          {
+            "id": "integrity",
+            "value": 1.55
+          }
+        ],
+        "npc": true,
+        "relationships": []
+      },
+      {
+        "id": "R04",
+        "faction": "weavers",
+        "endFaction": "weavers",
+        "health": 3,
+        "life": 28,
+        "food": 4,
+        "energy": 4,
+        "compassion": 1.1,
+        "generosity": 0.7,
+        "integrity": 1.7,
+        "traits": [
+          {
+            "id": "compassion",
+            "value": 1.1
+          },
+          {
+            "id": "generosity",
+            "value": 0.7
+          },
+          {
+            "id": "integrity",
+            "value": 1.7
+          }
+        ],
+        "npc": true,
+        "relationships": []
+      },
+      {
+        "id": "R05",
+        "faction": "independent",
+        "endFaction": "independent",
+        "health": 3,
+        "life": 29,
+        "food": 4,
+        "energy": 4,
+        "compassion": 1,
+        "generosity": 1,
+        "integrity": 1,
+        "traits": [
+          {
+            "id": "compassion",
+            "value": 1
+          },
+          {
+            "id": "generosity",
+            "value": 1
+          },
+          {
+            "id": "integrity",
+            "value": 1
+          }
+        ],
+        "npc": false,
+        "relationships": []
+      },
+      {
+        "id": "R06",
+        "faction": "independent",
+        "endFaction": "independent",
+        "health": 3,
+        "life": 28,
+        "food": 4,
+        "energy": 4,
+        "compassion": 1.8,
+        "generosity": 1.8,
+        "integrity": 1.8,
+        "traits": [
+          {
+            "id": "compassion",
+            "value": 1.8
+          },
+          {
+            "id": "generosity",
+            "value": 1.8
+          },
+          {
+            "id": "integrity",
+            "value": 1.8
+          }
+        ],
+        "npc": false,
+        "relationships": []
+      }
+    ],
+    "factions": [
+      {
+        "id": "ferry",
+        "name": "Ferry Circle",
+        "members": 1,
+        "leader": "R01",
+        "reserve": 1,
+        "reservePolicy": "members"
+      },
+      {
+        "id": "quay",
+        "name": "Quay Council",
+        "members": 1,
+        "leader": "R02",
+        "reserve": 1,
+        "reservePolicy": "members"
+      },
+      {
+        "id": "reed",
+        "name": "Reed Growers",
+        "members": 1,
+        "leader": "R03",
+        "reserve": 1,
+        "reservePolicy": "members"
+      },
+      {
+        "id": "weavers",
+        "name": "Estuary Weavers",
+        "members": 1,
+        "leader": "R04",
+        "reserve": 1,
+        "reservePolicy": "members"
+      },
+      {
+        "id": "independent",
+        "name": "Independent residents",
+        "members": 2
+      }
+    ],
+    "points": [],
+    "events": [],
+    "arrivals": [],
+    "deaths": [],
+    "relationshipChanges": 0,
+    "premise": "Four cooperatives share the settlement with independent residents.",
+    "stationSlots": 2,
+    "stationYield": 4
+  }
+}

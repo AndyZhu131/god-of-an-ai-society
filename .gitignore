@@ -7,10 +7,24 @@ __pycache__/
 !.env.example
 
 # Local simulation outputs
+/.social-test-codex.json
+/social_benchmark*.json
+/social_benchmark*.json.tmp
 /character-save.json
 /after_the_bounty.json
 /after_the_bounty_*.json
 /archive_*.json
+/ashlands_*.json
+/ashlands_*.json.tmp
+/ashlands_*_chronicle.html
+/ashlands_*_chronicle.html.tmp
+/ashlands_cfc_v2_pressure_seed61*/
+/ashlands_cfc_v2_reproduction_weights/
+/experiments/cfc_reasoning/run/evaluation*.json
+/experiments/cfc_reasoning/run/*/rounds.jsonl
+/experiments/cfc_reasoning/run/*/world.json
+/experiments/cfc_reasoning/run/*/memory.json
+/experiments/cfc_reasoning/run/replay-*/summary.json
 /commons_*.json
 /decision_*.json
 /gemma_*.json

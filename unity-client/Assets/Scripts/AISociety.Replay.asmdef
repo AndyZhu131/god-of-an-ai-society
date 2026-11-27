@@ -1,0 +1,4 @@
+{
+    "name": "AISociety.Replay",
+    "references": ["Unity.InputSystem", "UnityEngine.UI"]
+}

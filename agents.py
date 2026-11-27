@@ -72,9 +72,11 @@ class DecisionTrace:
     legal: bool
     seconds: float
     outcome: ActionOutcome | None = None
+    details: dict[str, object] = field(default_factory=dict)
 
     def to_dict(self) -> dict:
         return {
+            **self.details,
             "round": self.turn.round_number,
             "resident": self.turn.resident_id,
             "card": json.loads(self.turn.card),
@@ -94,6 +96,8 @@ class AgentHarness:
         self.policy = policy
         self.record = record
         self.on_decision = on_decision
+        self.on_window = None
+        self.trace_details = None
         self.agents: dict[str, Agent] = {}
         self.traces: list[DecisionTrace] = []
         self._round_traces: dict[str, DecisionTrace] = {}
@@ -104,6 +108,8 @@ class AgentHarness:
 
     def collect(self, observations: Iterable[Turn]) -> dict[str, Decision]:
         frozen = tuple(observations)
+        if self.on_window:
+            self.on_window(len(frozen))
         self._round_traces = {}
         return {turn.resident_id: self.decide(turn) for turn in frozen}
 
@@ -116,7 +122,8 @@ class AgentHarness:
         decision = agent.decide(turn)
         if self.record or self.on_decision:
             trace = DecisionTrace(turn, decision, turn.action_for(decision) is not None,
-                                  round(perf_counter() - started, 3))
+                                  round(perf_counter() - started, 6),
+                                  details=self.trace_details() if self.trace_details else {})
             if self.record:
                 self.traces.append(trace)
                 self._round_traces[turn.resident_id] = trace

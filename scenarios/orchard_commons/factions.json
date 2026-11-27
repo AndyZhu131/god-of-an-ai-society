@@ -1,0 +1,23 @@
+{
+  "premise": "Five residents share an orchard and a limited energy station. A growers' cooperative and independent residents gather food and energy. Members share food through a separate cooperative reserve. A seed opportunity, when available, can improve a resident's future food production.",
+  "council_interval": null,
+  "election_interval": 6,
+  "dues_interval": 3,
+  "dues_reserve_floor": 2,
+  "attribute_range": [3, 8],
+  "research_cost": 3,
+  "research_bonus": 1,
+  "factions": [
+    {
+      "id": "growers",
+      "name": "Orchard Growers' Cooperative",
+      "doctrine": "Share work and help members meet their needs.",
+      "traits": {"compassion": 1.4, "generosity": 1.2, "integrity": 1.6},
+      "reserve_policy": "members",
+      "dues": 0,
+      "leader": "R01",
+      "reserve": 1,
+      "members": ["R01", "R02"]
+    }
+  ]
+}

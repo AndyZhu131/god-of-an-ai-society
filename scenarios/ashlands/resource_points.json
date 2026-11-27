@@ -1,0 +1,15 @@
+{
+  "maximum_active_points": 2,
+  "point_lifetime": 2,
+  "maximum_population": 24,
+  "newcomer_stock": 2,
+  "population_replenishment": {"target": 20, "interval": 4, "maximum_arrivals": 3},
+  "maximum_seed_bonus": 2,
+  "maximum_equipment": 1,
+  "types": {
+    "food": {"label": "Food cache", "quantity": 3, "weight": 4},
+    "seed": {"label": "Seed parcel", "quantity": 1, "weight": 3},
+    "equipment": {"label": "Utility supplies", "quantity": 1, "weight": 2},
+    "population": {"label": "New arrival", "quantity": 1, "weight": 2}
+  }
+}

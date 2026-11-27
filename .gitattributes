@@ -1,0 +1,30 @@
+# Preserve byte-level checksums for the frozen logic benchmark and its source inputs.
+/agents.py -text
+/decisions.py -text
+/scenario.py -text
+/station.py -text
+/scenarios/before_the_rain/cases.py -text
+/scenarios/before_the_rain/engine.py -text
+/scenarios/before_the_rain/providers.py -text
+/society/cfc.py -text
+/society/decision_features.py -text
+/society/model_assets/cfc-v1.json -text
+/society/model_assets/cfc-v2.json -text
+/experiments/logic_adapter.py -text
+/experiments/logic_benchmark.py -text
+/experiments/logic_cases.py -text
+/experiments/logic_benchmark_run/fixtures.json -text
+/rain_benchmark/ollama_gemma4_12b_fast.json -text
+/rain_benchmark/ollama_gemma4_12b_fast_holdout.json -text
+
+# Preserve the frozen CfC reasoning inputs and the recorded training and verification hashes.
+/ashlands_cfc_v2_controlled.json -text
+/scenarios/ashlands/experience_v2.json -text
+/scenarios/ashlands/resource_points_pressure.json -text
+/experiments/cfc_reasoning/*.py -text
+/experiments/cfc_reasoning/PROTOCOL.md -text
+/experiments/cfc_reasoning/fixtures.json -text
+/experiments/cfc_v2_train.py -text
+/experiments/liquid_pocs/cfc_data.py -text
+/experiments/liquid_pocs/four_way/data.py -text
+/experiments/liquid_pocs/four_way/model.py -text

@@ -1,0 +1,22 @@
+{
+  "charges": 2,
+  "powers": [
+    {
+      "id": "relief-cache",
+      "label": {"en": "Relief Cache", "zh": "救济物资"},
+      "resource": "food",
+      "amount": 3,
+      "cost": 1,
+      "targets": [
+        {"id": "F-MUTUAL", "kind": "faction_food_reserve", "access": "reserve"},
+        {"id": "F-IRON", "kind": "faction_food_reserve", "access": "reserve"},
+        {"id": "F-ARK", "kind": "faction_food_reserve", "access": "reserve"},
+        {"id": "public-relief", "label": "Settlement relief table", "kind": "resource_opportunity", "access": "public"}
+      ]
+    },
+    {"id": "reserve-hearing", "kind": "reserve_hearing", "cost": 1,
+     "label": {"en": "Reserve Hearing", "zh": "储备政策听证"}},
+    {"id": "verified-account", "kind": "verified_account", "cost": 1,
+     "label": {"en": "Verified Account", "zh": "核实记录"}}
+  ]
+}

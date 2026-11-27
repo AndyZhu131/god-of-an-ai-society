@@ -1,0 +1,9 @@
+{
+  "maximum_active_points": 2,
+  "point_lifetime": 2,
+  "random_spawns": false,
+  "maximum_seed_bonus": 2,
+  "types": {
+    "seed": {"label": "Seed packets", "quantity": 2, "weight": 1}
+  }
+}

@@ -9,7 +9,7 @@ from tempfile import TemporaryDirectory
 from society.characters import (
     Belief, Character, CharacterTemplate, Emotion, Memory, Plan, Relationship, Traits, load_templates,
 )
-from society.__main__ import TEMPLATES
+from society.__main__ import LEGACY_TEMPLATES as TEMPLATES
 
 
 class CharacterDataTests(unittest.TestCase):

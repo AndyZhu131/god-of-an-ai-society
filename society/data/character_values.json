@@ -1,0 +1,37 @@
+{
+  "schema_version": 1,
+  "templates": [
+    {
+      "id": "adaptive_resident",
+      "name": "Ari",
+      "age": 30,
+      "max_health": 2,
+      "initial_health": 2,
+      "traits": {"altruism": 1, "collectivism": 2},
+      "adaptability": 1.5,
+      "principles": [
+        {"id": "social_responsibility", "description": "Consider the wider consequences of your actions and respect others' legitimate expectations.", "strength": 2}
+      ],
+      "goals": [
+        {"id": "sustainable_cooperation", "description": "Build cooperation that you and the other residents can sustain.", "priority": 1}
+      ],
+      "skills": []
+    },
+    {
+      "id": "steadfast_resident",
+      "name": "Ren",
+      "age": 30,
+      "max_health": 2,
+      "initial_health": 2,
+      "traits": {"altruism": 1, "collectivism": 2},
+      "adaptability": 0.2,
+      "principles": [
+        {"id": "social_responsibility", "description": "Consider the wider consequences of your actions and respect others' legitimate expectations.", "strength": 2}
+      ],
+      "goals": [
+        {"id": "sustainable_cooperation", "description": "Build cooperation that you and the other residents can sustain.", "priority": 1}
+      ],
+      "skills": []
+    }
+  ]
+}

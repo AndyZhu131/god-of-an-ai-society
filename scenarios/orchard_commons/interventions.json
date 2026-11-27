@@ -1,0 +1,18 @@
+{
+  "charges": 2,
+  "powers": [
+    {
+      "id": "planting-gift",
+      "label": {"en": "Planting Gift", "zh": "播种赠礼"},
+      "resource": "seed",
+      "amount": 2,
+      "cost": 2,
+      "targets": [
+        {"id": "growers", "kind": "resource_opportunity", "access": "group"},
+        {"id": "shared-seed-table", "label": "Shared seed table", "kind": "resource_opportunity", "access": "public"}
+      ]
+    },
+    {"id": "verified-account", "kind": "verified_account", "cost": 2,
+     "label": {"en": "Verified Account", "zh": "核实记录"}}
+  ]
+}

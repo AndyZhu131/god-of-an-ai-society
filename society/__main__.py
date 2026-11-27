@@ -9,13 +9,14 @@ from tempfile import NamedTemporaryFile
 from .characters import Character, load_templates
 
 
-TEMPLATES = Path(__file__).parent / "data" / "character_templates.json"
+TEMPLATES = Path(__file__).parent / "data" / "character_values.json"
+LEGACY_TEMPLATES = TEMPLATES.with_name("character_templates.json")
 
 
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     source = parser.add_mutually_exclusive_group()
-    source.add_argument("--template", default="adaptive_keeper", help="Initial character template ID.")
+    source.add_argument("--template", help="Initial character template ID (defaults to the first template).")
     source.add_argument("--load", type=Path, help="Inspect a saved character.")
     parser.add_argument("--templates", type=Path, default=TEMPLATES, help="JSON file containing character templates.")
     parser.add_argument("--resident-id", help="Stable ID for a newly created resident.")
@@ -28,10 +29,13 @@ def main() -> None:
         if args.load:
             resident = Character.from_dict(json.loads(args.load.read_text(encoding="utf8")))
         else:
-            templates = load_templates(args.templates)
-            if args.template not in templates:
+            template_path = (LEGACY_TEMPLATES if args.templates == TEMPLATES and
+                             args.template in {"adaptive_keeper", "steadfast_keeper"} else args.templates)
+            templates = load_templates(template_path)
+            template_id = args.template or next(iter(templates))
+            if template_id not in templates:
                 parser.error(f"Choose a template from {', '.join(templates)}.")
-            resident = templates[args.template].create(args.resident_id or "resident-001")
+            resident = templates[template_id].create(args.resident_id or "resident-001")
         view = resident.model_state(args.now)
         if args.output:
             pending = None

@@ -1,6 +1,6 @@
 # Core simulation plan
 
-Status — Proposed development plan. The first [character data contract](character-data.md) is implemented on the development branch. World data, experience-driven growth, and a general simulation core remain planned.
+Status — Proposed development plan with implemented workshop and Ashlands prototypes. The [character data contract](character-data.md), [controlled workshop validation](social-validation.md), and [declarative workshop content](workshop-content.md) cover configurable actions, personality scores, event visibility, commitments, bounded trait updates, and workshop save/load. Ashlands uses the decision model described below.
 
 ## Objective
 
@@ -16,6 +16,67 @@ Begin with character templates, live character state, world state, and their sha
 - [Player sessions](../scenarios/after_the_bounty/player.py) provide objectives, influence cards, interventions, and evidence-backed carryover.
 - Existing personality tests have shown weak or inconsistent control of model actions. The proposed growth system needs its own evaluation.
 
+## Ashlands decision model
+
+[CfC](../society/cfc.py) shares one read-only set of CPU weights across runs and gives each
+resident a separate eight-value recurrent vector. The [released manifest](../society/model_assets/cfc-v1.json)
+records the ordered feature schema, exact weight checksum, training seeds, source files and settings.
+The weights were fitted offline to a hand-written synthetic teacher for action utility and for trust and
+caution estimates. The seed-61 measurement establishes parity for that run. General decision quality,
+cross-scenario transfer and the reliability of choices outside the teacher's coverage remain unestablished.
+
+The engine owns traits, relationships, event visibility, legal menus and settlement. At each round
+boundary before resources, interventions or council activity, the [Ashlands adapter](../scenarios/ashlands/cfc_policy.py)
+uses baseline template traits, stock pressure and each resident's observed events from the prior round.
+The resident and council turns share that recurrent update. The first observation uses an all-zero
+vector and elapsed time from the clock origin, including for arrivals. Dead residents retain their
+last state and stop receiving updates. New chapters start with an empty memory bank.
+The adapter divides baseline traits by two and normalizes adaptability by 1.5. Initial trust
+and affinity slots are zero in Ashlands. Recent evidence is the mean of signed observations.
+Each stock pressure is `clamp(1 - stock / (4 * consumption), 0, 1)` and their mean gives scarcity.
+The adapter clips the ten signed candidate features to `[-1, 1]`.
+
+Resident turns use the existing deterministic routing for NPCs and singleton shortlists. CfC ranks
+the remaining legal shortlists and full legal council menus. It ranks effect features, using the
+action ID only for mapping the result and breaking exact ties. Learned trust and caution are
+internal estimates distinct from the engine's directed relationship values and current traits.
+Parameters stay fixed during play. Local batch traces record learned estimates, candidate scores
+and selected score contributions. Unity receives the existing visible replay plus aggregate
+backend, CPU, decision and update counts.
+
+For another scenario, project that scenario's authorized observations and legal menus into
+[`DecisionContext` and `ActionCandidate`](../society/decision_features.py), then update and rank through
+`CfCMemory`. Match the feature order, scales and meanings in the manifest. Verify the adapter on
+frozen cards before enabling it for a scenario. Existing workshop and language-model experiments
+keep their own policies and input contracts.
+
+### Export and resume recurrent state
+
+`run_ashlands.py --cfc-state-out path/to/state.json` writes a local model sidecar once the run
+settles. It contains the model identity, world fingerprint, next round, and each sampled
+resident's last round, timestamp and hidden vector. The Ashlands report and Unity replay are
+viewing formats. Full Ashlands world save/load is unavailable.
+
+To resume in Python, use the original seed, scenario, templates, factions and resource configuration.
+Reconstruct the world by replaying the report's settled resident and council actions through
+`world.advance` in order. For any intervened round, replay the original intervention and its
+round-setup settings too. Verify the same settled outcomes. Then create a fresh CfC policy for
+that world, call `policy.load_state(world, path)`, and continue each round with the same harness
+and policy. The loader verifies the world fingerprint (including resource RNG state), round,
+model identity and every resident's state before installing the checkpoint.
+
+```python
+from agents import AgentHarness
+from scenarios.ashlands.cfc_policy import CfCPolicy, decision_round
+
+# world is the engine instance reconstructed up to the checkpoint boundary.
+policy = CfCPolicy(world.npc_ids)
+policy.load_state(world, "ashlands_seed61_state.json")
+residents, council = AgentHarness(policy), AgentHarness(policy.council)
+with decision_round(world, residents):
+    world.advance(residents, council)
+```
+
 ## Phase 1 — Define the shared data contracts
 
 ### Character templates
@@ -27,7 +88,7 @@ A template specifies initial conditions for creating residents. A running reside
 | Identity | Template ID, display text, optional background |
 | Physical setup | Initial age, health with explicit maximum, lifespan policy |
 | Capabilities | Initial skills and available ordinary activities |
-| Disposition | Contention, care, and promise-keeping baselines |
+| Disposition | Configured general value dimensions; altruism and collectivism in the first default |
 | Principles | A small set of concrete principles, each with an initial commitment strength |
 | Adaptability | How strongly repeated relevant experiences can affect a disposition or principle |
 | Motivation | Initial goals and priorities |

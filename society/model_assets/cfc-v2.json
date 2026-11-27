@@ -1,0 +1,111 @@
+{
+  "version": "cfc-v2",
+  "feature_schema": "cfc-features-v2",
+  "device": "cpu",
+  "context_features": [
+    "core_compassion",
+    "core_generosity",
+    "core_integrity",
+    "current_compassion",
+    "current_generosity",
+    "current_integrity",
+    "adaptability",
+    "food_pressure",
+    "energy_pressure",
+    "affiliation",
+    "direct_positive",
+    "direct_negative",
+    "observed_positive",
+    "observed_negative",
+    "honored_commitment",
+    "broken_commitment"
+  ],
+  "action_features": [
+    "food_gain",
+    "food_cost",
+    "energy_gain",
+    "energy_cost",
+    "benefit",
+    "relief",
+    "commitment",
+    "group_value",
+    "coordination",
+    "future",
+    "exposure",
+    "recipient_need",
+    "target_trust",
+    "target_affinity",
+    "target_obligation",
+    "shared_affiliation",
+    "assistance_cost"
+  ],
+  "estimates": [
+    "cooperation",
+    "reliability"
+  ],
+  "hidden_size": 8,
+  "parameters": 3195,
+  "weights_sha256": "6464994c7fc9883903072b62996073f9bbd95360d9fc23c647fa2c991aefad22",
+  "provenance": {
+    "training": "experiments/cfc_v2_train.py:train",
+    "teacher": "experiments/cfc_v2_train.py:teacher,advance_teacher",
+    "training_source_sha256": "011c377e4ccd97d3512078ef1181d87027cdb1f5ae895a9d64f3ad2d652b2d21",
+    "model_source_sha256": "ec9680ce3ac66484b0351767118a9d3ce266b20379b833ba2fc84575b7bf85f3",
+    "python": "3.13.5",
+    "torch": "2.7.1+cpu",
+    "ncps": "1.0.1",
+    "numpy": "2.2.6",
+    "model_seed": 90371,
+    "shuffle_seed": 81461,
+    "splits": {
+      "train": {
+        "seed": 27917,
+        "paired_families": 256,
+        "trajectories": 512
+      },
+      "validation": {
+        "seed": 48901,
+        "paired_families": 48,
+        "trajectories": 96
+      },
+      "test": {
+        "seed": 63527,
+        "paired_families": 48,
+        "trajectories": 96
+      }
+    },
+    "epochs": 55,
+    "batch_size": 96,
+    "learning_rate": 0.005,
+    "loss": "centered utility MSE + 2.5 * synthetic mental target MSE",
+    "synthetic_teacher_fit": {
+      "train": {
+        "menus": 4096,
+        "clear_menus": 3549,
+        "top_choice_agreement": 0.97216796875,
+        "clear_top_choice_agreement": 0.997182309627533,
+        "centered_utility_mae": 0.018664604052901268,
+        "mental_target_mae": 0.014985257759690285,
+        "teacher_winner_assistance_fraction": 0.3984375
+      },
+      "validation": {
+        "menus": 768,
+        "clear_menus": 647,
+        "top_choice_agreement": 0.9635416865348816,
+        "clear_top_choice_agreement": 0.9969087839126587,
+        "centered_utility_mae": 0.023467939347028732,
+        "mental_target_mae": 0.021840909495949745,
+        "teacher_winner_assistance_fraction": 0.4231770932674408
+      },
+      "test": {
+        "menus": 768,
+        "clear_menus": 669,
+        "top_choice_agreement": 0.9674479365348816,
+        "clear_top_choice_agreement": 1.0,
+        "centered_utility_mae": 0.02319428138434887,
+        "mental_target_mae": 0.018454579636454582,
+        "teacher_winner_assistance_fraction": 0.4153645932674408
+      }
+    }
+  }
+}
